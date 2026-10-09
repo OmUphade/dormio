@@ -11,31 +11,31 @@
 | Metric               | Count   |
 | -------------------- | ------- |
 | **Total tasks**      | **149** |
-| ✅ Completed         | 23      |
+| ✅ Completed         | 30      |
 | 🔄 In progress       | 0       |
-| ⬜ Not started       | 126     |
+| ⬜ Not started       | 119     |
 | ⏸ Blocked            | 0       |
-| **Overall progress** | **15%** |
+| **Overall progress** | **20%** |
 
-| Phase | Name                                          | Tasks   | Done  | In progress | Release |
-| ----- | --------------------------------------------- | ------- | ----- | ----------- | ------- |
-| 0     | Planning & Documentation                      | 7       | 7     | 0           | —       |
-| 1     | Project Setup & Agent Tooling                 | 10      | 10    | 0           | 🅰       |
-| 2     | UI Foundation via UI UX Pro Max               | 9       | 2     | 0           | 🅰       |
-| 3     | Auth, Accounts & Access Control               | 9       | 0     | 0           | 🅰       |
-| 4     | Owner Onboarding & Listing Management         | 11      | 0     | 0           | 🅰       |
-| 5     | Marketplace Discovery (Hostels & PGs)         | 12      | 4     | 0           | 🅰       |
-| 6     | Mess Marketplace & Mess Management            | 12      | 0     | 0           | 🅱       |
-| 7     | Booking & Stay Lifecycle                      | 9       | 0     | 0           | 🅱       |
-| 8     | Rent & Payments (UPI-direct)                  | 9       | 0     | 0           | 🅱       |
-| 9     | Communication & Complaints                    | 10      | 0     | 0           | 🅱       |
-| 10    | Security, Entry/Exit & CCTV (optional module) | 11      | 0     | 0           | 🅱/🏁    |
-| 11    | Reviews, Ratings & Trust                      | 7       | 0     | 0           | 🅱       |
-| 12    | Dashboards, Analytics & Reports               | 6       | 0     | 0           | 🏁      |
-| 13    | AI Layer                                      | 12      | 0     | 0           | 🅱/🏁    |
-| 14    | PWA, Push & Performance                       | 4       | 0     | 0           | 🏁      |
-| 15    | Testing, Hardening & Launch                   | 11      | 0     | 0           | 🏁      |
-|       | **Total**                                     | **149** | **9** | **0**       |         |
+| Phase | Name                                          | Tasks   | Done   | In progress | Release |
+| ----- | --------------------------------------------- | ------- | ------ | ----------- | ------- |
+| 0     | Planning & Documentation                      | 7       | 7      | 0           | —       |
+| 1     | Project Setup & Agent Tooling                 | 10      | 10     | 0           | 🅰       |
+| 2     | UI Foundation via UI UX Pro Max               | 9       | 9      | 0           | 🅰       |
+| 3     | Auth, Accounts & Access Control               | 9       | 0      | 0           | 🅰       |
+| 4     | Owner Onboarding & Listing Management         | 11      | 0      | 0           | 🅰       |
+| 5     | Marketplace Discovery (Hostels & PGs)         | 12      | 4      | 0           | 🅰       |
+| 6     | Mess Marketplace & Mess Management            | 12      | 0      | 0           | 🅱       |
+| 7     | Booking & Stay Lifecycle                      | 9       | 0      | 0           | 🅱       |
+| 8     | Rent & Payments (UPI-direct)                  | 9       | 0      | 0           | 🅱       |
+| 9     | Communication & Complaints                    | 10      | 0      | 0           | 🅱       |
+| 10    | Security, Entry/Exit & CCTV (optional module) | 11      | 0      | 0           | 🅱/🏁    |
+| 11    | Reviews, Ratings & Trust                      | 7       | 0      | 0           | 🅱       |
+| 12    | Dashboards, Analytics & Reports               | 6       | 0      | 0           | 🏁      |
+| 13    | AI Layer                                      | 12      | 0      | 0           | 🅱/🏁    |
+| 14    | PWA, Push & Performance                       | 4       | 0      | 0           | 🏁      |
+| 15    | Testing, Hardening & Launch                   | 11      | 0      | 0           | 🏁      |
+|       | **Total**                                     | **149** | **30** | **0**       |         |
 
 **Suggested build order:** 0 → 1 → 2 → 3 → 4 → 5 (Alpha: marketplace live) → 8 → 7 → 9 → 6 → 11 → 10 → 12 → 13 → 14 → 15.
 Reason: owners and seekers must meet first (listings + search), then money and stays, then daily-living features, then AI.

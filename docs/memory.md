@@ -144,6 +144,23 @@ Lessons learned: _(append)_
 
 ## 11. Session Log (newest first)
 
+### 2026-10-09 — Phase 2 UI Foundation via UI UX Pro Max Complete
+
+- **Done:**
+  - Implemented design tokens from `design-system/dormio/MASTER.md` into Tailwind config (`packages/config/tailwind.config.js`) and CSS variables (`apps/web/src/styles/tokens.css`): brand palette (Terracotta `#EA580C`, Tangerine `#F97316`, Action Blue `#2563EB`, Linen Canvas `#FFF7ED`, Slate Navy `#0F172A`), module accent hues (Mess `#059669`, Payment `#0D9488`, Security `#0369A1`), shape language (Arch radius `16px`, Pill `9999px`), and soft elevation shadows.
+  - Loaded Google Fonts `Outfit` (Headings) and `Plus Jakarta Sans` (Body) via `next/font/google` in `apps/web/src/app/layout.jsx`.
+  - Restyled 8 shadcn UI primitives to Dormio tokens in `apps/web/src/components/ui/`: `Button` (touch target >= 44px, flat solid fills), `Input` & `Select`, `Badge` (pill categories), `Accordion`, `Dialog` (accessible non-black warm tint overlay), `Tabs`, and `Table`.
+  - Built 5 dedicated app shells in `apps/web/src/components/layout/`: `MarketplaceShell`, `StayShell` (resident mobile dock), `ManageShell` (operator sidebar), `GuardShell` (gate kiosk), and `AdminShell`.
+  - Built shared domain components in `apps/web/src/components/`: `ListingCard` (Hostel/PG and Mess variants), `FilterBar`, `Chips`, `PhotoCollageGallery` (5-photo architectural collage with mobile carousel), `RatingBreakdown`, `TrustBadges`, `DataTable` (searchable/sortable/paginated), `KpiStrip` (module KPI metrics), `FileUpload`, `LoadingSkeleton`, `EmptyState`, and `ErrorState`.
+  - Created component showcase page at `/dev/components` (`apps/web/src/app/dev/components/page.jsx`) showcasing all tokens, primitives, components, and app shells.
+  - Captured Playwright baseline screenshots at 1280px, 768px, and 360px viewports in `design-system/dormio/screenshots/components/` and visually verified.
+  - Added automated Axe-core accessibility testing (`scripts/check-accessibility.js` via `@axe-core/playwright`, npm script `test:a11y`); verified zero critical WCAG violations.
+  - Verified CI gate checks: `bash scripts/check-ui-rules.sh`, `bash scripts/check-ui-provenance.sh`, `bash scripts/check-no-typescript.sh`, `pnpm lint`, and `pnpm test` all passing.
+- **Decisions:** Registered all 13 new components in `design-system/dormio/COMPONENTS.md`; added `/dev/components` to `scripts/ui-hex-allowlist.txt` for color swatch hex documentation; used non-black warm overlay `bg-slate-900/40` for Dialog.
+- **Problems / bugs:** Resolved arbitrary Tailwind class violations (`text-[10px]` -> `text-xs`); added defensive fallback handling in `ListingCard`, `DataTable`, `Chips`, and `PhotoCollageGallery`.
+- **Next session:** Phase 3: Auth, Accounts & Access Control (Task 3.1: Signup / login / logout with argon2 and JWT) or Marketplace Discovery (P-04d: Mess detail page `/[kind]/[slug]`).
+- **Notes for next agent:** Zero TypeScript policy remains active (`check-no-typescript.sh`). App Router route groups and UI Gate rules are enforced by CI.
+
 ### 2026-10-09 — Phase 1 Monorepo & Backend Foundation Complete
 
 - **Done:**
