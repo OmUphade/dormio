@@ -16,6 +16,9 @@ export default {
           DEFAULT: '#2563EB',
           foreground: '#FFFFFF',
         },
+        background: {
+          DEFAULT: '#FFF7ED',
+        },
         canvas: {
           DEFAULT: '#FFF7ED',
         },
@@ -23,6 +26,10 @@ export default {
           DEFAULT: '#0F172A',
         },
         card: {
+          DEFAULT: '#FFFFFF',
+          foreground: '#0F172A',
+        },
+        surface: {
           DEFAULT: '#FFFFFF',
           foreground: '#0F172A',
         },
@@ -35,6 +42,18 @@ export default {
         },
         ring: {
           DEFAULT: '#EA580C',
+        },
+        success: {
+          DEFAULT: '#16A34A',
+          foreground: '#FFFFFF',
+        },
+        warning: {
+          DEFAULT: '#D97706',
+          foreground: '#FFFFFF',
+        },
+        destructive: {
+          DEFAULT: '#DC2626',
+          foreground: '#FFFFFF',
         },
         hostel: '#EA580C',
         mess: '#059669',
@@ -53,6 +72,12 @@ export default {
       fontFamily: {
         heading: ['var(--font-outfit)', 'sans-serif'],
         body: ['var(--font-jakarta)', 'sans-serif'],
+      },
+      boxShadow: {
+        sm: '0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px 0 rgba(15, 23, 42, 0.03)',
+        md: '0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05)',
+        lg: '0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04)',
+        card: '0 2px 8px 0 rgba(234, 88, 12, 0.06)',
       },
     },
   },

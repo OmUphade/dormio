@@ -23,6 +23,8 @@ export default function PhotoCollageGallery({ photos = [], title = 'Property Gal
     setMobileIndex((curr) => (curr === photos.length - 1 ? 0 : curr + 1));
   };
 
+  const getPhotoUrl = (p) => (typeof p === 'string' ? p : p?.url || '');
+
   return (
     <div className="w-full">
       {/* Desktop & Tablet: 5-Photo Architectural Collage */}
@@ -30,7 +32,7 @@ export default function PhotoCollageGallery({ photos = [], title = 'Property Gal
         {/* Main Hero Photo (Takes 2 cols & full height) */}
         <div className="col-span-2 relative h-full bg-muted overflow-hidden group">
           <Image
-            src={photos[0]}
+            src={getPhotoUrl(photos[0])}
             alt={`${title} - Primary room view`}
             fill
             sizes="(max-width: 1024px) 50vw, 600px"
@@ -44,7 +46,7 @@ export default function PhotoCollageGallery({ photos = [], title = 'Property Gal
         <div className="grid grid-rows-2 gap-3 h-full">
           <div className="relative h-full bg-muted overflow-hidden group">
             <Image
-              src={photos[1] || photos[0]}
+              src={getPhotoUrl(photos[1]) || getPhotoUrl(photos[0])}
               alt={`${title} - Study space`}
               fill
               sizes="(max-width: 1024px) 25vw, 300px"
@@ -54,7 +56,7 @@ export default function PhotoCollageGallery({ photos = [], title = 'Property Gal
           </div>
           <div className="relative h-full bg-muted overflow-hidden group">
             <Image
-              src={photos[2] || photos[0]}
+              src={getPhotoUrl(photos[2]) || getPhotoUrl(photos[0])}
               alt={`${title} - Washroom or amenities`}
               fill
               sizes="(max-width: 1024px) 25vw, 300px"
@@ -68,7 +70,7 @@ export default function PhotoCollageGallery({ photos = [], title = 'Property Gal
         <div className="grid grid-rows-2 gap-3 h-full">
           <div className="relative h-full bg-muted overflow-hidden group">
             <Image
-              src={photos[3] || photos[0]}
+              src={getPhotoUrl(photos[3]) || getPhotoUrl(photos[0])}
               alt={`${title} - Common lounge`}
               fill
               sizes="(max-width: 1024px) 25vw, 300px"
@@ -78,7 +80,7 @@ export default function PhotoCollageGallery({ photos = [], title = 'Property Gal
           </div>
           <div className="relative h-full bg-muted overflow-hidden group">
             <Image
-              src={photos[4] || photos[0]}
+              src={getPhotoUrl(photos[4]) || getPhotoUrl(photos[0])}
               alt={`${title} - Dining hall`}
               fill
               sizes="(max-width: 1024px) 25vw, 300px"
@@ -99,7 +101,7 @@ export default function PhotoCollageGallery({ photos = [], title = 'Property Gal
       {/* Mobile: Carousel with Counter */}
       <div className="sm:hidden relative h-64 w-full rounded-lg overflow-hidden bg-muted">
         <Image
-          src={photos[mobileIndex]}
+          src={getPhotoUrl(photos[mobileIndex])}
           alt={`${title} - Photo ${mobileIndex + 1}`}
           fill
           sizes="100vw"

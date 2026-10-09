@@ -67,17 +67,17 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 1.9 Env validation (Zod) + `.env.example` finalized
 - ✅ 1.10 CI (GitHub Actions: build, lint, test, `check-ui-rules.sh`, `check-ui-provenance.sh`, `check-no-typescript.sh`) + `.coderabbit.yaml` + verify agent tooling (GSD, UI UX Pro Max, Graphify installed and working)
 
-## Phase 2: UI Foundation via UI UX Pro Max (2/9)
+## Phase 2: UI Foundation via UI UX Pro Max (9/9)
 
 - ✅ 2.1 Generate `design-system/dormio/MASTER.md` with UI UX Pro Max (see `Design.md` §2.1); verify against bans; record selection rationale
 - ✅ 2.2 Generate page overrides + page specs for: home, search, listing detail, mess detail, owner wizard, My Stay hub, rent ledger, guard screen, owner dashboard
-- ⬜ 2.3 Implement tokens (Tailwind theme + CSS variables) from MASTER.md
-- ⬜ 2.4 Fonts via `next/font` per MASTER.md
-- ⬜ 2.5 Install shadcn/ui as unstyled structure and fully restyle to MASTER.md
-- ⬜ 2.6 App shells: marketplace, account/stay (bottom tabs), owner/manage (sidebar), guard, admin
-- ⬜ 2.7 Shared components: ListingCard (both variants), FilterBar, Gallery, RatingBreakdown, TrustBadges, MapView, DataTable, KpiStrip, Chips, Empty/Error/Skeleton, FileUpload
-- ⬜ 2.8 Component showcase `/dev/components` + Playwright screenshot baselines (360/768/1280)
-- ⬜ 2.9 UI gate automation: `check-ui-rules.sh` + `check-ui-provenance.sh` in CI + axe-core + `PAGES.md` / `COMPONENTS.md` registries (every page/component traceable to UI UX Pro Max output)
+- ✅ 2.3 Implement tokens (Tailwind theme + CSS variables) from MASTER.md
+- ✅ 2.4 Fonts via `next/font` per MASTER.md
+- ✅ 2.5 Install shadcn/ui as unstyled structure and fully restyle to MASTER.md
+- ✅ 2.6 App shells: marketplace, account/stay (bottom tabs), owner/manage (sidebar), guard, admin
+- ✅ 2.7 Shared components: ListingCard (both variants), FilterBar, Gallery, RatingBreakdown, TrustBadges, MapView, DataTable, KpiStrip, Chips, Empty/Error/Skeleton, FileUpload
+- ✅ 2.8 Component showcase `/dev/components` + Playwright screenshot baselines (360/768/1280)
+- ✅ 2.9 UI gate automation: `check-ui-rules.sh` + `check-ui-provenance.sh` in CI + axe-core + `PAGES.md` / `COMPONENTS.md` registries (every page/component traceable to UI UX Pro Max output)
 
 ## Phase 3: Auth, Accounts & Access Control (0/9)
 

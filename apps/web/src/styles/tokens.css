@@ -1,20 +1,37 @@
 :root {
+  /* Brand Core */
   --color-primary: #ea580c;
+  --color-on-primary: #ffffff;
   --color-primary-foreground: #ffffff;
   --color-secondary: #f97316;
+  --color-on-secondary: #ffffff;
   --color-secondary-foreground: #ffffff;
   --color-accent: #2563eb;
+  --color-on-accent: #ffffff;
   --color-accent-foreground: #ffffff;
+
+  /* Surfaces & Typography (Strictly Non-Black) */
+  --color-background: #fff7ed; /* Warm Linen */
   --color-canvas: #fff7ed;
-  --color-foreground: #0f172a;
+  --color-foreground: #0f172a; /* Deep Slate Navy */
   --color-card: #ffffff;
   --color-card-foreground: #0f172a;
-  --color-muted: #fdf4f0;
-  --color-muted-foreground: #475569;
-  --color-border: #fceae1;
+  --color-surface: #ffffff;
+  --color-surface-foreground: #0f172a;
+  --color-muted: #fdf4f0; /* Tinted Muted Surface */
+  --color-muted-foreground: #475569; /* Accessible Slate */
+  --color-border: #fceae1; /* Warm Tinted Border */
   --color-ring: #ea580c;
 
-  /* Module specific colors */
+  /* Semantic Feedback */
+  --color-success: #16a34a;
+  --color-on-success: #ffffff;
+  --color-warning: #d97706;
+  --color-on-warning: #ffffff;
+  --color-destructive: #dc2626;
+  --color-on-destructive: #ffffff;
+
+  /* Module Specific Hues */
   --color-hostel: #ea580c;
   --color-mess: #059669;
   --color-payment: #0d9488;
@@ -22,10 +39,28 @@
   --color-notice: #d97706;
   --color-ai: #2563eb;
 
-  /* Shape tokens */
+  /* Spacing Scale (4-px rhythm) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Shape tokens: The Arch */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-arch: 32px 32px 12px 12px;
   --radius-pill: 9999px;
+
+  /* Elevation Shadows (Soft Tinted Depth) */
+  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px 0 rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 2px 8px 0 rgba(234, 88, 12, 0.06);
 }

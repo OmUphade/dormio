@@ -107,7 +107,7 @@ export default function ListingCard({ listing, isHovered, onMouseEnter, onMouseL
                   Mess Attached
                 </span>
               )}
-              {listing.amenities.map((a) => (
+              {(listing.amenities || []).map((a) => (
                 <span
                   key={a}
                   className="px-2 py-0.5 rounded-md bg-canvas border border-border text-xs text-muted-foreground"
@@ -126,7 +126,7 @@ export default function ListingCard({ listing, isHovered, onMouseEnter, onMouseL
               {isMess ? 'Monthly Plan from' : 'Rent from'}
             </div>
             <div className="font-heading font-bold text-lg sm:text-xl text-primary">
-              ₹{listing.rent.toLocaleString('en-IN')}
+              ₹{(listing.rent || listing.price || 0).toLocaleString('en-IN')}
               <span className="text-xs text-muted-foreground font-normal">/month</span>
             </div>
           </div>
