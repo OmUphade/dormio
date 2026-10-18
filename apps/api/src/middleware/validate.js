@@ -2,7 +2,16 @@
  * 7. Validate Middleware
  * Executes Zod validation against req.body, req.query, or req.params.
  */
-export function validate({ body, query, params } = {}) {
+export function validate(target = {}) {
+  let body = target?.body;
+  let query = target?.query;
+  let params = target?.params;
+
+  // If a raw Zod schema is passed directly, treat it as body schema
+  if (target && typeof target.parse === 'function') {
+    body = target;
+  }
+
   return (req, res, next) => {
     try {
       if (body) {

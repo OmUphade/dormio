@@ -137,3 +137,5 @@ export const ListingPublicDtoSchema = z.object({
   cctvMonitored: z.boolean().default(false),
   publishedAt: z.date().nullable().optional(),
 });
+
+export const PublicListingSchema = ListingPublicDtoSchema;

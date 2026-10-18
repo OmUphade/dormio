@@ -1,20 +1,44 @@
+import { verifyAccessToken } from '../modules/auth/tokens.js';
+import { env } from '../config/env.js';
+
 /**
  * 3. Auth Middleware
  * Populates req.user from bearer token or session cookie.
  */
-export function auth(req, res, next) {
+export async function auth(req, res, next) {
+  let token = null;
+
   const authHeader = req.headers.authorization;
   if (authHeader && authHeader.startsWith('Bearer ')) {
-    const token = authHeader.split(' ')[1];
-    // In production, verify with jose/JWT. For foundation skeleton:
+    token = authHeader.split(' ')[1];
+  } else if (req.cookies?.access_token) {
+    token = req.cookies.access_token;
+  }
+
+  if (token) {
+    try {
+      const payload = await verifyAccessToken(token);
+      req.user = {
+        id: payload.sub,
+        email: payload.email,
+        role: payload.role || 'SEEKER',
+        fullName: payload.fullName || '',
+        token,
+      };
+    } catch {
+      req.user = null;
+    }
+  } else if (env.NODE_ENV === 'test' && req.headers['x-user-id']) {
+    // Test harness bypass for scoped unit mocks
     req.user = {
-      id: req.headers['x-user-id'] || 'user-anonymous',
+      id: req.headers['x-user-id'],
       role: req.headers['x-user-role'] || 'SEEKER',
-      token,
+      token: 'test-token',
     };
   } else {
     req.user = null;
   }
+
   next();
 }
 

@@ -14,6 +14,36 @@ export const OrgKind = {
   INSTITUTION: 'INSTITUTION',
 };
 
+export const PlatformRole = {
+  ADMIN: 'ADMIN',
+  MODERATOR: 'MODERATOR',
+};
+
+export const OrgRole = {
+  OWNER: 'OWNER',
+  ADMIN: 'ADMIN',
+  MEMBER: 'MEMBER',
+};
+
+export const PropertyRole = {
+  OWNER: 'OWNER',
+  MANAGER: 'MANAGER',
+  ACCOUNTANT: 'ACCOUNTANT',
+  WARDEN: 'WARDEN',
+  GUARD: 'GUARD',
+  MESS_MANAGER: 'MESS_MANAGER',
+  MAINTENANCE: 'MAINTENANCE',
+  RESIDENT: 'RESIDENT',
+  SUBSCRIBER: 'SUBSCRIBER',
+  GUARDIAN: 'GUARDIAN',
+};
+
+export const KycStatus = {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED',
+};
+
 export const UserRole = {
   PLATFORM_ADMIN: 'PLATFORM_ADMIN',
   ORG_OWNER: 'ORG_OWNER',

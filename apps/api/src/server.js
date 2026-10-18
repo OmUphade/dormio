@@ -11,6 +11,11 @@ const server = app.listen(env.PORT, () => {
   logger.info(`OpenAPI docs available at http://localhost:${env.PORT}/api/docs`);
 });
 
+server.on('error', (err) => {
+  logger.error({ err }, 'Dormio API server failed to start or encountered a fatal error');
+  process.exit(1);
+});
+
 // Graceful shutdown handling
 function gracefulShutdown(signal) {
   logger.info(`Received ${signal}. Shutting down gracefully...`);

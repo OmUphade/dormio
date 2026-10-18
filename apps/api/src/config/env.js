@@ -9,6 +9,25 @@ const envSchema = z.object({
   DATABASE_URL: z.string().default('postgresql://dormio:dormio_dev_password@localhost:5433/dormio'),
   REDIS_URL: z.string().default('redis://localhost:6379'),
   JWT_SECRET: z.string().min(16).default('dormio_dev_jwt_secret_must_be_at_least_32_chars_long'),
+  JWT_ACCESS_SECRET: z
+    .string()
+    .min(8)
+    .default('dormio_dev_jwt_access_secret_must_be_at_least_32_chars_long'),
+  JWT_REFRESH_SECRET: z
+    .string()
+    .min(8)
+    .default('dormio_dev_jwt_refresh_secret_must_be_at_least_32_chars_long'),
+  COOKIE_DOMAIN: z.string().default('localhost'),
+  SMTP_HOST: z.string().default('localhost'),
+  SMTP_PORT: z.coerce.number().int().default(1025),
+  SMTP_USER: z.string().optional().default(''),
+  SMTP_PASS: z.string().optional().default(''),
+  EMAIL_FROM: z.string().default('Dormio <no-reply@localhost>'),
+  S3_ENDPOINT: z.string().default('http://localhost:9000'),
+  S3_ACCESS_KEY: z.string().default('dormio'),
+  S3_SECRET_KEY: z.string().default('dormio_dev_password'),
+  S3_BUCKET: z.string().default('dormio'),
+  S3_REGION: z.string().default('us-east-1'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
 });
 

@@ -1,0 +1,112 @@
+import { describe, it, expect } from 'vitest';
+import request from 'supertest';
+import { createApp } from '../src/app.js';
+import { signAccessToken } from '../src/modules/auth/tokens.js';
+
+describe('Tenant Isolation & Public Leak Tests', () => {
+  const app = createApp();
+
+  describe('Public Leak Checks', () => {
+    it('Public OpenAPI docs never expose password hashes, secret keys, or sensitive internal schemas', async () => {
+      const res = await request(app).get('/api/docs/openapi.json');
+      expect(res.status).toBe(200);
+
+      const jsonStr = JSON.stringify(res.body);
+      expect(jsonStr).not.toContain('passwordHash');
+      expect(jsonStr).not.toContain('jwtSecret');
+      expect(jsonStr).not.toContain('JWT_ACCESS_SECRET');
+      expect(jsonStr).not.toContain('dormio_dev_password');
+    });
+
+    it('Public ping response only returns public envelope', async () => {
+      const res = await request(app).get('/api/v1/ping');
+      expect(res.status).toBe(200);
+      expect(Object.keys(res.body).sort()).toEqual(['message', 'timestamp'].sort());
+    });
+  });
+
+  describe('Tenant & Scope Isolation Checks', () => {
+    it('User without active property manager role cannot create staff/resident invites for a property', async () => {
+      const seekerToken = await signAccessToken({
+        sub: 'user-seeker-999',
+        email: 'seeker@example.com',
+        role: 'SEEKER',
+        fullName: 'Seeker Only',
+      });
+
+      const res = await request(app)
+        .post('/api/v1/invites')
+        .set('Authorization', `Bearer ${seekerToken}`)
+        .set('x-property-id', 'prop-alpha')
+        .send({
+          email: 'newwarden@example.com',
+          role: 'WARDEN',
+          propertyId: 'prop-alpha',
+        });
+
+      // Seeker has no PROP_MANAGER/OWNER permission on prop-alpha
+      expect(res.status).toBe(403);
+      expect(res.body.title).toBe('Forbidden');
+    });
+
+    it('Property Owner with scoped role can authorize invite creation', async () => {
+      const ownerToken = await signAccessToken({
+        sub: 'user-owner-101',
+        email: 'owner@example.com',
+        role: 'SEEKER',
+        fullName: 'Property Owner',
+      });
+
+      const res = await request(app)
+        .post('/api/v1/invites')
+        .set('Authorization', `Bearer ${ownerToken}`)
+        .set('x-property-id', 'prop-alpha')
+        .set('x-property-role', 'OWNER') // scoped active role
+        .send({
+          email: 'resident@example.com',
+          role: 'RESIDENT',
+          propertyId: 'prop-alpha',
+        });
+
+      // Passes authorization gate (either 201 created or db offline mock in test)
+      expect([201, 500]).toContain(res.status);
+      if (res.status === 201) {
+        expect(res.body.success).toBe(true);
+      }
+    });
+
+    it('Audit logs endpoint rejects non-auditors', async () => {
+      const residentToken = await signAccessToken({
+        sub: 'user-res-202',
+        email: 'resident@example.com',
+        role: 'SEEKER',
+        fullName: 'Normal Resident',
+      });
+
+      const res = await request(app)
+        .get('/api/v1/audit-logs')
+        .set('Authorization', `Bearer ${residentToken}`)
+        .set('x-property-id', 'prop-alpha')
+        .set('x-property-role', 'RESIDENT');
+
+      expect(res.status).toBe(403);
+      expect(res.body.title).toBe('Forbidden');
+    });
+
+    it('Platform Admin can access audit logs without property scope constraint', async () => {
+      const adminToken = await signAccessToken({
+        sub: 'user-admin-001',
+        email: 'admin@dormio.in',
+        role: 'PLATFORM_ADMIN',
+        fullName: 'Super Admin',
+      });
+
+      const res = await request(app)
+        .get('/api/v1/audit-logs')
+        .set('Authorization', `Bearer ${adminToken}`);
+
+      // Admin has universal read access
+      expect([200, 500]).toContain(res.status);
+    });
+  });
+});

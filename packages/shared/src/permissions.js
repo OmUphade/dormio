@@ -2,7 +2,7 @@
  * @file permissions.js - Permission matrix & actions for Dormio authorization
  */
 
-import { UserRole } from './enums.js';
+import { UserRole, PlatformRole, OrgRole, PropertyRole } from './enums.js';
 
 export const Actions = {
   MANAGE: 'manage',
@@ -20,52 +20,125 @@ export const Subjects = {
   LISTING: 'Listing',
   BOOKING: 'Booking',
   PAYMENT: 'Payment',
+  INVOICE: 'Invoice',
   COMPLAINT: 'Complaint',
   GATE: 'Gate',
   MESS: 'Mess',
+  AUDIT: 'AuditLog',
+  KYC: 'KycDocument',
+  INVITE: 'Invite',
 };
 
 /**
- * Base static permission matrix by UserRole
+ * Base permission matrix by Role across Platform, Org, and Property
  */
 export const PermissionRules = {
+  // Platform roles
+  [PlatformRole.ADMIN]: [{ action: Actions.MANAGE, subject: Subjects.ALL }],
+  [PlatformRole.MODERATOR]: [
+    { action: Actions.READ, subject: Subjects.ALL },
+    { action: Actions.UPDATE, subject: Subjects.LISTING },
+    { action: Actions.UPDATE, subject: Subjects.KYC },
+  ],
+
+  // Legacy / UserRole compatibility
   [UserRole.PLATFORM_ADMIN]: [{ action: Actions.MANAGE, subject: Subjects.ALL }],
-  [UserRole.ORG_OWNER]: [
+  [UserRole.SEEKER]: [
+    { action: Actions.READ, subject: Subjects.LISTING },
+    { action: Actions.CREATE, subject: Subjects.BOOKING },
+    { action: Actions.READ, subject: Subjects.BOOKING },
+  ],
+
+  // Org roles
+  [`ORG_${OrgRole.OWNER}`]: [
     { action: Actions.MANAGE, subject: Subjects.ORG },
     { action: Actions.MANAGE, subject: Subjects.PROPERTY },
     { action: Actions.MANAGE, subject: Subjects.LISTING },
-    { action: Actions.READ, subject: Subjects.BOOKING },
-    { action: Actions.UPDATE, subject: Subjects.BOOKING },
-    { action: Actions.MANAGE, subject: Subjects.PAYMENT },
-  ],
-  [UserRole.PROPERTY_MANAGER]: [
-    { action: Actions.MANAGE, subject: Subjects.PROPERTY },
     { action: Actions.MANAGE, subject: Subjects.BOOKING },
-    { action: Actions.MANAGE, subject: Subjects.COMPLAINT },
+    { action: Actions.MANAGE, subject: Subjects.PAYMENT },
+    { action: Actions.MANAGE, subject: Subjects.INVITE },
+    { action: Actions.READ, subject: Subjects.AUDIT },
+  ],
+  [`ORG_${OrgRole.ADMIN}`]: [
+    { action: Actions.READ, subject: Subjects.ORG },
+    { action: Actions.MANAGE, subject: Subjects.PROPERTY },
+    { action: Actions.MANAGE, subject: Subjects.LISTING },
+    { action: Actions.MANAGE, subject: Subjects.BOOKING },
     { action: Actions.READ, subject: Subjects.PAYMENT },
     { action: Actions.UPDATE, subject: Subjects.PAYMENT },
+    { action: Actions.MANAGE, subject: Subjects.INVITE },
   ],
-  [UserRole.WARDEN]: [
+  [`ORG_${OrgRole.MEMBER}`]: [
+    { action: Actions.READ, subject: Subjects.ORG },
+    { action: Actions.READ, subject: Subjects.PROPERTY },
+    { action: Actions.READ, subject: Subjects.LISTING },
+  ],
+
+  // Property roles
+  [`PROP_${PropertyRole.OWNER}`]: [
+    { action: Actions.MANAGE, subject: Subjects.PROPERTY },
+    { action: Actions.MANAGE, subject: Subjects.LISTING },
+    { action: Actions.MANAGE, subject: Subjects.BOOKING },
+    { action: Actions.MANAGE, subject: Subjects.PAYMENT },
+    { action: Actions.MANAGE, subject: Subjects.COMPLAINT },
+    { action: Actions.MANAGE, subject: Subjects.GATE },
+    { action: Actions.MANAGE, subject: Subjects.MESS },
+    { action: Actions.MANAGE, subject: Subjects.INVITE },
+    { action: Actions.READ, subject: Subjects.AUDIT },
+  ],
+  [`PROP_${PropertyRole.MANAGER}`]: [
+    { action: Actions.MANAGE, subject: Subjects.PROPERTY },
+    { action: Actions.MANAGE, subject: Subjects.LISTING },
+    { action: Actions.MANAGE, subject: Subjects.BOOKING },
+    { action: Actions.READ, subject: Subjects.PAYMENT },
+    { action: Actions.UPDATE, subject: Subjects.PAYMENT },
+    { action: Actions.MANAGE, subject: Subjects.COMPLAINT },
+    { action: Actions.MANAGE, subject: Subjects.GATE },
+    { action: Actions.MANAGE, subject: Subjects.MESS },
+    { action: Actions.MANAGE, subject: Subjects.INVITE },
+  ],
+  [`PROP_${PropertyRole.ACCOUNTANT}`]: [
+    { action: Actions.READ, subject: Subjects.PROPERTY },
+    { action: Actions.READ, subject: Subjects.BOOKING },
+    { action: Actions.MANAGE, subject: Subjects.PAYMENT },
+    { action: Actions.MANAGE, subject: Subjects.INVOICE },
+  ],
+  [`PROP_${PropertyRole.WARDEN}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },
     { action: Actions.MANAGE, subject: Subjects.GATE },
     { action: Actions.MANAGE, subject: Subjects.COMPLAINT },
     { action: Actions.READ, subject: Subjects.BOOKING },
   ],
-  [UserRole.GUARD]: [
+  [`PROP_${PropertyRole.GUARD}`]: [
     { action: Actions.READ, subject: Subjects.GATE },
     { action: Actions.CREATE, subject: Subjects.GATE },
     { action: Actions.UPDATE, subject: Subjects.GATE },
   ],
-  [UserRole.RESIDENT]: [
+  [`PROP_${PropertyRole.MESS_MANAGER}`]: [
+    { action: Actions.READ, subject: Subjects.PROPERTY },
+    { action: Actions.MANAGE, subject: Subjects.MESS },
+  ],
+  [`PROP_${PropertyRole.MAINTENANCE}`]: [
+    { action: Actions.READ, subject: Subjects.PROPERTY },
+    { action: Actions.READ, subject: Subjects.COMPLAINT },
+    { action: Actions.UPDATE, subject: Subjects.COMPLAINT },
+  ],
+  [`PROP_${PropertyRole.RESIDENT}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },
     { action: Actions.CREATE, subject: Subjects.COMPLAINT },
     { action: Actions.READ, subject: Subjects.COMPLAINT },
     { action: Actions.READ, subject: Subjects.PAYMENT },
     { action: Actions.READ, subject: Subjects.MESS },
+    { action: Actions.READ, subject: Subjects.GATE },
   ],
-  [UserRole.SEEKER]: [
-    { action: Actions.READ, subject: Subjects.LISTING },
-    { action: Actions.CREATE, subject: Subjects.BOOKING },
-    { action: Actions.READ, subject: Subjects.BOOKING },
+  [`PROP_${PropertyRole.SUBSCRIBER}`]: [
+    { action: Actions.READ, subject: Subjects.PROPERTY },
+    { action: Actions.READ, subject: Subjects.MESS },
+    { action: Actions.READ, subject: Subjects.PAYMENT },
+  ],
+  [`PROP_${PropertyRole.GUARDIAN}`]: [
+    { action: Actions.READ, subject: Subjects.PROPERTY },
+    { action: Actions.READ, subject: Subjects.GATE },
+    { action: Actions.READ, subject: Subjects.PAYMENT },
   ],
 };

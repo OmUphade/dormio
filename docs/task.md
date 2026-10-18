@@ -79,17 +79,17 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 2.8 Component showcase `/dev/components` + Playwright screenshot baselines (360/768/1280)
 - ✅ 2.9 UI gate automation: `check-ui-rules.sh` + `check-ui-provenance.sh` in CI + axe-core + `PAGES.md` / `COMPONENTS.md` registries (every page/component traceable to UI UX Pro Max output)
 
-## Phase 3: Auth, Accounts & Access Control (0/9)
+## Phase 3: Auth, Accounts & Access Control (9/9)
 
-- ⬜ 3.1 Signup / login / logout (argon2, JWT access + rotating refresh in httpOnly cookies)
-- ⬜ 3.2 Email verification and password reset
-- ⬜ 3.3 Auth UI pages (via UI Gate) + route protection + context switcher (multiple memberships)
-- ⬜ 3.4 Platform roles + org roles + property roles (`property_members`) + CASL policies + Express middleware (auth → scope → policies → feature)
-- ⬜ 3.5 Scoping (`organization_id` / `property_id`) + scoped repository helpers + RLS (`SET LOCAL app.property_id`) + isolation tests + public-leak tests
-- ⬜ 3.6 Profile + KYC/document upload (MinIO signed URLs)
-- ⬜ 3.7 Invites: staff, resident, guardian (token links)
-- ⬜ 3.8 Audit log service + viewer for admins
-- ⬜ 3.9 Rate limiting, Helmet, CSRF, security headers
+- ✅ 3.1 Signup / login / logout (argon2, JWT access + rotating refresh in httpOnly cookies)
+- ✅ 3.2 Email verification and password reset
+- ✅ 3.3 Auth UI pages (via UI Gate) + route protection + context switcher (multiple memberships)
+- ✅ 3.4 Platform roles + org roles + property roles (`property_members`) + CASL policies + Express middleware (auth → scope → policies → feature)
+- ✅ 3.5 Scoping (`organization_id` / `property_id`) + scoped repository helpers + RLS (`SET LOCAL app.property_id`) + isolation tests + public-leak tests
+- ✅ 3.6 Profile + KYC/document upload (MinIO signed URLs)
+- ✅ 3.7 Invites: staff, resident, guardian (token links)
+- ✅ 3.8 Audit log service + viewer for admins
+- ✅ 3.9 Rate limiting, Helmet, CSRF, security headers
 
 ## Phase 4: Owner Onboarding & Listing Management (0/11)
 
