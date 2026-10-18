@@ -26,6 +26,8 @@ import mediaRouter from './modules/media/routes.js';
 import moderationRouter from './modules/moderation/routes.js';
 import institutionsRouter from './modules/institutions/routes.js';
 import geocodingRouter from './modules/geocoding/routes.js';
+import searchRouter from './modules/search/routes.js';
+import leadsRouter from './modules/leads/routes.js';
 
 export function createApp() {
   const app = express();
@@ -114,6 +116,8 @@ export function createApp() {
   v1Router.use('/moderation', moderationRouter);
   v1Router.use('/institutions', institutionsRouter);
   v1Router.use('/geocoding', geocodingRouter);
+  v1Router.use('/search', searchRouter);
+  v1Router.use('/leads', leadsRouter);
 
   app.use('/api/v1', v1Router);
 

@@ -105,20 +105,20 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 4.10 Institution workspace: hidden listing, bulk resident import (CSV), allotment list, own branding
 - ✅ 4.11 Availability freshness: weekly confirm nudge, stale labeling, "last updated"
 
-## Phase 5: Marketplace Discovery (Hostels & PGs) (4/12)
+## Phase 5: Marketplace Discovery (Hostels & PGs) (12/12)
 
-- ⬜ 5.1 `listing_public` view/DTO + search API (PostGIS radius, filters, sort, pagination) 🅰
-- ⬜ 5.2 Area autocomplete (locality/college/landmark, "near me") 🅰
+- ✅ 5.1 `listing_public` view/DTO + search API (PostGIS radius, filters, sort, pagination) 🅰
+- ✅ 5.2 Area autocomplete (locality/college/landmark, "near me") 🅰
 - ✅ 5.3 Home page (via UI Gate) 🅰
 - ✅ 5.4 Search results page with filters and cards 🅰
 - ✅ 5.5 Map view with clustered price pins, "search this area", list/map sync
 - ✅ 5.6 Listing detail page: gallery, rooms/rent, availability, amenities, rules, safety, location, reviews slot 🅰
-- ⬜ 5.7 Compare (up to 3) and compare table
-- ⬜ 5.8 Shortlist / saved listings and saved searches
-- ⬜ 5.9 SEO: area landing pages, sitemap, JSON-LD, OG images, ISR revalidation
-- ⬜ 5.10 Enquiry/contact (login to reveal contact) + owner lead inbox 🅰
-- ⬜ 5.11 Schedule-a-visit requests + share links
-- ⬜ 5.12 Search performance: indexes, Valkey caching, load check at 500 listings
+- ✅ 5.7 Compare (up to 3) and compare table
+- ✅ 5.8 Shortlist / saved listings and saved searches
+- ✅ 5.9 SEO: area landing pages, sitemap, JSON-LD, OG images, ISR revalidation
+- ✅ 5.10 Enquiry/contact (login to reveal contact) + owner lead inbox 🅰
+- ✅ 5.11 Schedule-a-visit requests + share links
+- ✅ 5.12 Search performance: indexes, Valkey caching, load check at 500 listings
 
 ## Phase 6: Mess Marketplace & Mess Management (0/12)
 
