@@ -91,19 +91,19 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 3.8 Audit log service + viewer for admins
 - ✅ 3.9 Rate limiting, Helmet, CSRF, security headers
 
-## Phase 4: Owner Onboarding & Listing Management (0/11)
+## Phase 4: Owner Onboarding & Listing Management (11/11)
 
-- ⬜ 4.1 Data model: Property (HOSTEL/PG/MESS), Listing, Unit/Room/Bed, Media, Amenity, Rule, CurfewRule, NearbyPlace, property_features
-- ⬜ 4.2 "Become an owner" flow: org creation (individual / business / institution), KYC, UPI ID settings 🅰
-- ⬜ 4.3 Hostel/PG listing wizard with live preview (via UI Gate) 🅰
-- ⬜ 4.4 Rooms/beds/pricing/availability management + vacancy dates 🅰
-- ⬜ 4.5 Media pipeline: upload, WebP compression, thumbnails, reorder, cover image 🅰
-- ⬜ 4.6 Location pin + address + geocoding with DB cache + places seed (cities/localities/colleges)
-- ⬜ 4.7 Publish workflow: draft → pending → approved/rejected/suspended + preview 🅰
-- ⬜ 4.8 Platform admin verification queue (owner KYC + listing review) 🅰
-- ⬜ 4.9 Per-property feature flags UI (mess link, CCTV, visitors, outpass, reviews)
-- ⬜ 4.10 Institution workspace: hidden listing, bulk resident import (CSV), allotment list, own branding
-- ⬜ 4.11 Availability freshness: weekly confirm nudge, stale labeling, "last updated"
+- ✅ 4.1 Data model: Property (HOSTEL/PG/MESS), Listing, Unit/Room/Bed, Media, Amenity, Rule, CurfewRule, NearbyPlace, property_features
+- ✅ 4.2 "Become an owner" flow: org creation (individual / business / institution), KYC, UPI ID settings 🅰
+- ✅ 4.3 Hostel/PG listing wizard with live preview (via UI Gate) 🅰
+- ✅ 4.4 Rooms/beds/pricing/availability management + vacancy dates 🅰
+- ✅ 4.5 Media pipeline: upload, WebP compression, thumbnails, reorder, cover image 🅰
+- ✅ 4.6 Location pin + address + geocoding with DB cache + places seed (cities/localities/colleges)
+- ✅ 4.7 Publish workflow: draft → pending → approved/rejected/suspended + preview 🅰
+- ✅ 4.8 Platform admin verification queue (owner KYC + listing review) 🅰
+- ✅ 4.9 Per-property feature flags UI (mess link, CCTV, visitors, outpass, reviews)
+- ✅ 4.10 Institution workspace: hidden listing, bulk resident import (CSV), allotment list, own branding
+- ✅ 4.11 Availability freshness: weekly confirm nudge, stale labeling, "last updated"
 
 ## Phase 5: Marketplace Discovery (Hostels & PGs) (4/12)
 

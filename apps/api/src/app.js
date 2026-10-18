@@ -18,6 +18,14 @@ import authRouter from './modules/auth/routes.js';
 import usersRouter from './modules/users/routes.js';
 import invitesRouter from './modules/invites/routes.js';
 import auditRouter from './modules/audit/routes.js';
+import orgsRouter from './modules/orgs/routes.js';
+import propertiesRouter from './modules/properties/routes.js';
+import listingsRouter from './modules/listings/routes.js';
+import inventoryRouter from './modules/inventory/routes.js';
+import mediaRouter from './modules/media/routes.js';
+import moderationRouter from './modules/moderation/routes.js';
+import institutionsRouter from './modules/institutions/routes.js';
+import geocodingRouter from './modules/geocoding/routes.js';
 
 export function createApp() {
   const app = express();
@@ -98,6 +106,14 @@ export function createApp() {
   v1Router.use('/invites', invitesRouter);
   v1Router.use('/audit-logs', auditRouter);
   v1Router.use('/admin/audit-logs', auditRouter);
+  v1Router.use('/orgs', orgsRouter);
+  v1Router.use('/properties', propertiesRouter);
+  v1Router.use('/listings', listingsRouter);
+  v1Router.use('/inventory', inventoryRouter);
+  v1Router.use('/media', mediaRouter);
+  v1Router.use('/moderation', moderationRouter);
+  v1Router.use('/institutions', institutionsRouter);
+  v1Router.use('/geocoding', geocodingRouter);
 
   app.use('/api/v1', v1Router);
 

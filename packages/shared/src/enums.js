@@ -91,3 +91,60 @@ export const FeatureFlag = {
   OUTPASS: 'outpass',
   REVIEWS: 'reviews',
 };
+
+export const ListingStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  SUSPENDED: 'SUSPENDED',
+};
+
+export const SharingType = {
+  SINGLE: 'SINGLE',
+  DOUBLE: 'DOUBLE',
+  TRIPLE: 'TRIPLE',
+  FOUR_PLUS: 'FOUR_PLUS',
+};
+
+export const GenderPolicy = {
+  MALE: 'MALE',
+  FEMALE: 'FEMALE',
+  COED: 'COED',
+};
+
+export const BedStatus = {
+  AVAILABLE: 'AVAILABLE',
+  OCCUPIED: 'OCCUPIED',
+  RESERVED: 'RESERVED',
+  MAINTENANCE: 'MAINTENANCE',
+};
+
+export const MediaType = {
+  IMAGE: 'IMAGE',
+  VIDEO: 'VIDEO',
+  FLOORPLAN: 'FLOORPLAN',
+};
+
+export const AmenityCategory = {
+  ESSENTIAL: 'ESSENTIAL',
+  ROOM: 'ROOM',
+  SAFETY: 'SAFETY',
+  LIFESTYLE: 'LIFESTYLE',
+};
+
+export const RuleType = {
+  HOUSE: 'HOUSE',
+  GATE: 'GATE',
+  VISITOR: 'VISITOR',
+  DINING: 'DINING',
+  CUSTOM: 'CUSTOM',
+};
+
+export const NearbyPlaceCategory = {
+  COLLEGE: 'COLLEGE',
+  TRANSIT: 'TRANSIT',
+  IT_PARK: 'IT_PARK',
+  HOSPITAL: 'HOSPITAL',
+  MARKET: 'MARKET',
+};

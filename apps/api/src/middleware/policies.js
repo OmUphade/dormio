@@ -25,3 +25,6 @@ export function checkPolicy(action, subject) {
     next();
   };
 }
+
+export const policies = checkPolicy;
+export default checkPolicy;
