@@ -168,6 +168,32 @@ Lessons learned: _(append)_
 - **Next session:** Phase 3: Auth, Accounts & Access Control (Task 3.1: Signup / login / logout with argon2 and JWT) or Marketplace Discovery (P-04d: Mess detail page `/[kind]/[slug]`).
 - **Notes for next agent:** Zero TypeScript policy remains active (`check-no-typescript.sh`). App Router route groups and UI Gate rules are enforced by CI.
 
+### 2026-10-19 — Phase 5 Marketplace Discovery & Alpha Acceptance Complete
+
+- **Done:**
+  - Implemented `listing_public` view/DTO and PostGIS spatial search API (`/api/v1/search`) with multi-parameter filtering, sorting, and cursor pagination.
+  - Implemented area autocomplete endpoint (`/api/v1/search/autocomplete`) matching indexed locality and landmark seeds.
+  - Gated owner contact info behind authentication with login modal/redirect; added direct phone and WhatsApp reveal.
+  - Built lead enquiries, visit scheduler, and saved listings backend endpoints (`/api/v1/leads`).
+  - Built Compare Accommodations matrix page (`/compare`) with best-value badges and mobile swiper.
+  - Built Shortlist & Saved listings hub (`/saved`) with live availability tags.
+  - Built SEO Area Landing pages (`/pg-in/[city]/[locality]` and `/hostels-in/[city]/[locality]`) with localized Accommodation JSON-LD schema, rent benchmarks table, and nearby connectivity hubs.
+  - Created dynamic XML sitemap (`/sitemap.xml`) and `robots.txt` blocking admin/internal routes.
+  - Built Owner Lead Inbox (`/manage/leads`) with status transitions and contact launchers.
+  - Implemented comprehensive public-leak test suite asserting zero private data or tenant PII is returned in public discovery.
+  - Executed automated Alpha Acceptance verification test covering complete seeker search -> enquiry -> owner lead review -> listing creation -> admin approval loop.
+  - All CI quality gates passed: `check-no-typescript.sh`, `check-ui-rules.sh`, `check-ui-provenance.sh`, `pnpm --filter @dormio/api test` (47/47 passing), `pnpm build` (20/20 static pages prerendered), `pnpm lint`.
+- **Decisions:**
+  - D19: Enforced `listing_public` DTO stripping all owner/resident PII, unapproved listings, and campus-only properties at query level.
+  - Added `/[kind]/[slug]` route alias for listing detail.
+- **Problems / bugs:**
+  - Fixed import relative path in `hostels-in/[city]/[locality]/page.jsx`.
+  - Removed banned `backdrop-blur-sm` and arbitrary `text-[10px]`/`text-[11px]` to pass strict UI rules.
+- **Next session:**
+  - Phase 6: Mess Marketplace & Mess Management (tasks 6.1–6.12) starting with mess property model, menu management, and meal scan tokens.
+- **Notes for next agent:**
+  - Keep Next.js App Router pages clean of arbitrary Tailwind tokens and TypeScript files. All UI changes must maintain provenance spec linkage in line 1.
+
 ### 2026-10-09 — Phase 1 Monorepo & Backend Foundation Complete
 
 - **Done:**
