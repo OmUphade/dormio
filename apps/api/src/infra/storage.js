@@ -19,6 +19,18 @@ export function getS3Client() {
   return s3ClientInstance;
 }
 
+export const storageClient = {
+  send: (command) => getS3Client().send(command),
+};
+
+export async function createPresignedUploadUrl(
+  key,
+  contentType = 'application/octet-stream',
+  expiresIn = 900
+) {
+  return getPresignedUploadUrl({ key, contentType, expiresIn });
+}
+
 /**
  * Generate a presigned PUT URL for direct client upload
  */
