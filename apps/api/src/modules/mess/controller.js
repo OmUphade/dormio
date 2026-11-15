@@ -40,6 +40,42 @@ export class MessController {
       next(err);
     }
   }
+
+  async listPlans(req, res, next) {
+    try {
+      const plans = await messService.listPlans(req.params.propertyId);
+      res.json({ plans });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async createPlan(req, res, next) {
+    try {
+      const plan = await messService.createPlan(req.params.propertyId, req.body);
+      res.status(201).json({ message: 'Mess plan created', plan });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getMenu(req, res, next) {
+    try {
+      const menus = await messService.getWeeklyMenu(req.params.propertyId);
+      res.json({ menus });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async saveMenu(req, res, next) {
+    try {
+      const menus = await messService.saveWeeklyMenu(req.params.propertyId, req.body.menus);
+      res.json({ message: 'Weekly menu saved', menus });
+    } catch (err) {
+      next(err);
+    }
+  }
 }
 
 export const messController = new MessController();

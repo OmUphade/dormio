@@ -123,7 +123,7 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 ## Phase 6: Mess Marketplace & Mess Management (0/12)
 
 - ✅ 6.1 Mess property model (standalone or linked to hostel/PG), service area, timings
-- ⬜ 6.2 Mess listing wizard (cuisine, veg/non-veg, plans, sample menu, photos, hygiene info)
+- ✅ 6.2 Mess listing wizard (cuisine, veg/non-veg, plans, sample menu, photos, hygiene info)
 - ⬜ 6.3 Mess discovery in search + mess detail page (via UI Gate)
 - ⬜ 6.4 Weekly menu management + resident menu view
 - ⬜ 6.5 Plans and subscription purchase (UPI) incl. trial meal / day pass

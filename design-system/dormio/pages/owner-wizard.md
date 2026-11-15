@@ -11,6 +11,8 @@ Commands run (exact) and the result chosen from each:
 - `python3 .agents/skills/ui-ux-pro-max/scripts/search.py "forms" --domain ux` → Validate on blur for input fields; keep steps small and focused; use clear progress indicator; autofill support enabled.
 - `python3 .agents/skills/ui-ux-pro-max/scripts/search.py "hostel accommodation map" --domain icons` → Phosphor Icons: `Buildings`, `Bed`, `Check`, `ArrowRight`, `ArrowLeft`, `UploadSimple`, `QrCode`, `Eye`.
 - `python3 .agents/skills/ui-ux-pro-max/scripts/search.py "wizard" --stack nextjs` → Client-side form step state backed by session storage draft; React Hook Form + Zod schema validation per step.
+- `python3 .agents/skills/ui-ux-pro-max/scripts/search.py "mess food listing onboarding wizard menu plans dietary hygiene" --domain ux` → User Freedom: allow review and seamless step navigation with clear back and forward buttons; adaptive meal schedule inputs.
+- `python3 .agents/skills/ui-ux-pro-max/scripts/search.py "flat" --domain style` → Style: flat-design (2D, clean lines, solid fills, no gradients, no black borders, fast loading).
 
 Selection rationale:
 Owners struggle with complicated paperwork. To hit G2 (listing wizard completed in <15 minutes), the form breaks onboarding into 5 bite-sized steps: 1. Basics, 2. Rooms & Rent, 3. Amenities & Rules, 4. Photos & UPI ID, 5. Verification Review with real-time mobile preview.

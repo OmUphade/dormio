@@ -1,7 +1,7 @@
 import { eq, and, sql } from 'drizzle-orm';
 import { db } from '../../infra/db.js';
 import { properties } from '../../db/schema/properties.js';
-import { messProfiles } from '../../db/schema/mess.js';
+import { messProfiles, messPlans, messMenus } from '../../db/schema/mess.js';
 import { PropertyKind } from '@dormio/shared';
 import { logger } from '../../infra/logger.js';
 
@@ -167,6 +167,294 @@ export class MessService {
     }
 
     return this.getMessProfile(hostel.linkedMessPropertyId);
+  }
+
+  /**
+   * List mess subscription plans for a property
+   */
+  async listPlans(propertyId) {
+    const plans = await db
+      .select()
+      .from(messPlans)
+      .where(and(eq(messPlans.propertyId, propertyId), eq(messPlans.isActive, true)));
+
+    if (plans.length > 0) {
+      return plans;
+    }
+
+    // Default tiered plans for display/ordering
+    return [
+      {
+        id: `default-plan-2meal-${propertyId}`,
+        propertyId,
+        name: 'Monthly 2-Meal Pass',
+        planType: 'MONTHLY',
+        mealsIncluded: ['LUNCH', 'DINNER'],
+        mealCount: 60,
+        pricePaise: 320000, // ₹3,200
+        description: 'Nutritious daily lunch and dinner with weekend specials',
+        isActive: true,
+      },
+      {
+        id: `default-plan-3meal-${propertyId}`,
+        propertyId,
+        name: 'Monthly 3-Meal Pass',
+        planType: 'MONTHLY',
+        mealsIncluded: ['BREAKFAST', 'LUNCH', 'DINNER'],
+        mealCount: 90,
+        pricePaise: 420000, // ₹4,200
+        description: 'Complete 3 meals every day including morning tea & breakfast',
+        isActive: true,
+      },
+      {
+        id: `default-plan-flexi-${propertyId}`,
+        propertyId,
+        name: '10-Meal Flexi Card',
+        planType: 'PER_MEAL',
+        mealsIncluded: ['LUNCH', 'DINNER'],
+        mealCount: 10,
+        pricePaise: 110000, // ₹1,100
+        description: '10 meals valid for 45 days. Use whenever you dine.',
+        isActive: true,
+      },
+      {
+        id: `default-plan-trial-${propertyId}`,
+        propertyId,
+        name: '1-Day Trial Meal Pass',
+        planType: 'TRIAL',
+        mealsIncluded: ['LUNCH'],
+        mealCount: 1,
+        pricePaise: 12000, // ₹120
+        description: 'Sample our hot home-style thali before purchasing a monthly plan',
+        isActive: true,
+      },
+    ];
+  }
+
+  /**
+   * Create a mess plan
+   */
+  async createPlan(propertyId, data) {
+    const [plan] = await db
+      .insert(messPlans)
+      .values({
+        propertyId,
+        name: data.name,
+        planType: data.planType || 'MONTHLY',
+        mealsIncluded: data.mealsIncluded || ['LUNCH', 'DINNER'],
+        mealCount: data.mealCount !== undefined ? Number(data.mealCount) : null,
+        pricePaise: Number(data.pricePaise),
+        description: data.description || null,
+        isActive: data.isActive !== undefined ? Boolean(data.isActive) : true,
+      })
+      .returning();
+
+    return plan;
+  }
+
+  /**
+   * Save or replace weekly menu
+   */
+  async saveWeeklyMenu(propertyId, menus) {
+    // Clean old menu entries
+    await db.delete(messMenus).where(eq(messMenus.propertyId, propertyId));
+
+    if (!menus || menus.length === 0) {
+      return [];
+    }
+
+    const inserted = [];
+    for (const m of menus) {
+      const [item] = await db
+        .insert(messMenus)
+        .values({
+          propertyId,
+          dayOfWeek: m.dayOfWeek,
+          mealType: m.mealType,
+          items: m.items || [],
+        })
+        .returning();
+      inserted.push(item);
+    }
+
+    return inserted;
+  }
+
+  /**
+   * Get weekly menu
+   */
+  async getWeeklyMenu(propertyId) {
+    const menus = await db.select().from(messMenus).where(eq(messMenus.propertyId, propertyId));
+
+    if (menus.length > 0) {
+      return menus;
+    }
+
+    // Standard 7-day Indian student/professional menu seed
+    const defaultDays = [
+      'MONDAY',
+      'TUESDAY',
+      'WEDNESDAY',
+      'THURSDAY',
+      'FRIDAY',
+      'SATURDAY',
+      'SUNDAY',
+    ];
+    const standardMenu = [];
+
+    const dayItems = {
+      MONDAY: {
+        BREAKFAST: [
+          { name: 'Poha & Sev', isVeg: true },
+          { name: 'Chai / Coffee', isVeg: true },
+        ],
+        LUNCH: [
+          { name: 'Paneer Butter Masala', isVeg: true },
+          { name: 'Dal Tadka & Steamed Rice', isVeg: true },
+          { name: '3 Phulkas & Salad', isVeg: true },
+        ],
+        SNACKS: [
+          { name: 'Samosa & Green Chutney', isVeg: true },
+          { name: 'Ginger Tea', isVeg: true },
+        ],
+        DINNER: [
+          { name: 'Mix Veg Curry', isVeg: true },
+          { name: 'Moong Dal Khichdi', isVeg: true },
+          { name: 'Gulab Jamun', isVeg: true, isSpecial: true },
+        ],
+      },
+      TUESDAY: {
+        BREAKFAST: [
+          { name: 'Idli Sambar & Coconut Chutney', isVeg: true },
+          { name: 'Filter Coffee', isVeg: true },
+        ],
+        LUNCH: [
+          { name: 'Rajma Masala', isVeg: true },
+          { name: 'Jeera Rice & Boondi Raita', isVeg: true },
+          { name: 'Hot Rotis', isVeg: true },
+        ],
+        SNACKS: [
+          { name: 'Veg Cutlet', isVeg: true },
+          { name: 'Tea', isVeg: true },
+        ],
+        DINNER: [
+          { name: 'Aloo Gobi Matar', isVeg: true },
+          { name: 'Yellow Dal & Rice', isVeg: true },
+          { name: 'Curd & Pickle', isVeg: true },
+        ],
+      },
+      WEDNESDAY: {
+        BREAKFAST: [
+          { name: 'Aloo Paratha with Curd', isVeg: true },
+          { name: 'Pickle & Tea', isVeg: true },
+        ],
+        LUNCH: [
+          { name: 'Chole Masala', isVeg: true },
+          { name: 'Bhature / Puri', isVeg: true },
+          { name: 'Peas Pulao', isVeg: true },
+        ],
+        SNACKS: [{ name: 'Biscuit & Tea', isVeg: true }],
+        DINNER: [
+          { name: 'Egg Curry / Paneer Bhurji', isVeg: false, isSpecial: true },
+          { name: 'Dal Fry & Rice', isVeg: true },
+          { name: 'Chapati', isVeg: true },
+        ],
+      },
+      THURSDAY: {
+        BREAKFAST: [
+          { name: 'Upma with Coconut Chutney', isVeg: true },
+          { name: 'Tea', isVeg: true },
+        ],
+        LUNCH: [
+          { name: 'Palak Paneer', isVeg: true },
+          { name: 'Dal Makhani', isVeg: true },
+          { name: 'Jeera Rice & Roti', isVeg: true },
+        ],
+        SNACKS: [
+          { name: 'Bun Maska', isVeg: true },
+          { name: 'Kadak Chai', isVeg: true },
+        ],
+        DINNER: [
+          { name: 'Baingan Bharta', isVeg: true },
+          { name: 'Kadhi Pakora & Steamed Rice', isVeg: true },
+          { name: 'Phulkas', isVeg: true },
+        ],
+      },
+      FRIDAY: {
+        BREAKFAST: [
+          { name: 'Medu Vada & Sambar', isVeg: true },
+          { name: 'Chai', isVeg: true },
+        ],
+        LUNCH: [
+          { name: 'Veg Biryani & Mirchi Ka Salan', isVeg: true, isSpecial: true },
+          { name: 'Cucumber Raita', isVeg: true },
+        ],
+        SNACKS: [
+          { name: 'Pav Bhaji', isVeg: true, isSpecial: true },
+          { name: 'Tea', isVeg: true },
+        ],
+        DINNER: [
+          { name: 'Chicken Curry / Shahi Paneer', isVeg: false, isSpecial: true },
+          { name: 'Dal Tadka & Rice', isVeg: true },
+          { name: 'Laccha Paratha', isVeg: true },
+        ],
+      },
+      SATURDAY: {
+        BREAKFAST: [
+          { name: 'Masala Dosa with Sambhar', isVeg: true },
+          { name: 'Filter Coffee', isVeg: true },
+        ],
+        LUNCH: [
+          { name: 'Kashmiri Dum Aloo', isVeg: true },
+          { name: 'Panchmel Dal & Ghee Rice', isVeg: true },
+          { name: 'Rotis', isVeg: true },
+        ],
+        SNACKS: [
+          { name: 'Bhel Puri', isVeg: true },
+          { name: 'Tea', isVeg: true },
+        ],
+        DINNER: [
+          { name: 'Sev Tamatar Ki Sabzi', isVeg: true },
+          { name: 'Masoor Dal & Rice', isVeg: true },
+          { name: 'Rasgulla', isVeg: true, isSpecial: true },
+        ],
+      },
+      SUNDAY: {
+        BREAKFAST: [
+          { name: 'Poori Bhaji & Halwa', isVeg: true, isSpecial: true },
+          { name: 'Special Tea', isVeg: true },
+        ],
+        LUNCH: [
+          {
+            name: 'Special Feast Thali (Paneer/Chicken, Dal Makhani, Pulao, Naan, Sweet)',
+            isVeg: true,
+            isSpecial: true,
+          },
+        ],
+        SNACKS: [
+          { name: 'Onion Pakoda', isVeg: true },
+          { name: 'Chai', isVeg: true },
+        ],
+        DINNER: [
+          { name: 'Light Khichdi & Aloo Chokha', isVeg: true },
+          { name: 'Papad & Curd', isVeg: true },
+        ],
+      },
+    };
+
+    for (const day of defaultDays) {
+      for (const meal of ['BREAKFAST', 'LUNCH', 'SNACKS', 'DINNER']) {
+        standardMenu.push({
+          id: `menu-${day}-${meal}-${propertyId}`,
+          propertyId,
+          dayOfWeek: day,
+          mealType: meal,
+          items: dayItems[day][meal] || [{ name: 'Daily Fresh Meal', isVeg: true }],
+        });
+      }
+    }
+
+    return standardMenu;
   }
 }
 
