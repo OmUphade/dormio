@@ -148,3 +148,53 @@ export const NearbyPlaceCategory = {
   HOSPITAL: 'HOSPITAL',
   MARKET: 'MARKET',
 };
+
+export const DietaryType = {
+  PURE_VEG: 'PURE_VEG',
+  VEG_NON_VEG: 'VEG_NON_VEG',
+};
+
+export const MealType = {
+  BREAKFAST: 'BREAKFAST',
+  LUNCH: 'LUNCH',
+  SNACKS: 'SNACKS',
+  DINNER: 'DINNER',
+};
+
+export const MessPlanType = {
+  MONTHLY: 'MONTHLY',
+  PER_MEAL: 'PER_MEAL',
+  DAY_PASS: 'DAY_PASS',
+  TRIAL: 'TRIAL',
+};
+
+export const SubscriptionStatus = {
+  PENDING_PAYMENT: 'PENDING_PAYMENT',
+  ACTIVE: 'ACTIVE',
+  PAUSED: 'PAUSED',
+  EXPIRED: 'EXPIRED',
+  CANCELLED: 'CANCELLED',
+};
+
+export const CouponStatus = {
+  ACTIVE: 'ACTIVE',
+  REDEEMED: 'REDEEMED',
+  EXPIRED: 'EXPIRED',
+};
+
+export const SkipMealStatus = {
+  REQUESTED: 'REQUESTED',
+  APPROVED: 'APPROVED',
+  CREDITED: 'CREDITED',
+  REJECTED: 'REJECTED',
+};
+
+export const DayOfWeek = {
+  MONDAY: 'MONDAY',
+  TUESDAY: 'TUESDAY',
+  WEDNESDAY: 'WEDNESDAY',
+  THURSDAY: 'THURSDAY',
+  FRIDAY: 'FRIDAY',
+  SATURDAY: 'SATURDAY',
+  SUNDAY: 'SUNDAY',
+};

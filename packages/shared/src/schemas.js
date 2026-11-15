@@ -263,3 +263,139 @@ export const BulkResidentImportRowSchema = z.object({
   department: z.string().optional(),
   moveInDate: z.string().optional(),
 });
+
+// ==========================================
+// Phase 6: Mess Schemas
+// ==========================================
+
+export const MealTimingSlotSchema = z.object({
+  start: z.string().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'HH:MM format required'),
+  end: z.string().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'HH:MM format required'),
+});
+
+export const MessTimingsSchema = z.object({
+  breakfast: MealTimingSlotSchema.optional(),
+  lunch: MealTimingSlotSchema.optional(),
+  snacks: MealTimingSlotSchema.optional(),
+  dinner: MealTimingSlotSchema.optional(),
+});
+
+export const CreateMessProfileSchema = z.object({
+  propertyId: z.string().uuid(),
+  cuisineTypes: z.array(z.string()).default([]),
+  dietaryType: z.enum(['PURE_VEG', 'VEG_NON_VEG']).default('VEG_NON_VEG'),
+  serviceRadiusKm: z.number().positive().default(5.0),
+  timings: MessTimingsSchema.default({}),
+  hygieneRating: z.number().min(0).max(5).optional(),
+  fssaiNumber: z.string().max(30).optional(),
+  skipCutoffHours: z.number().int().nonnegative().default(4),
+  skipRebateAmountPaise: z.number().int().nonnegative().default(5000),
+  features: z.record(z.any()).default({}),
+});
+
+export const UpdateMessProfileSchema = CreateMessProfileSchema.partial().omit({ propertyId: true });
+
+export const LinkMessSchema = z.object({
+  hostelPropertyId: z.string().uuid(),
+  messPropertyId: z.string().uuid().nullable(),
+});
+
+export const CreateMessPlanSchema = z.object({
+  propertyId: z.string().uuid(),
+  name: z.string().min(2).max(100),
+  planType: z.enum(['MONTHLY', 'PER_MEAL', 'DAY_PASS', 'TRIAL']).default('MONTHLY'),
+  mealsIncluded: z.array(z.enum(['BREAKFAST', 'LUNCH', 'SNACKS', 'DINNER'])).min(1),
+  mealCount: z.number().int().positive().optional().nullable(),
+  pricePaise: z.number().int().nonnegative(),
+  description: z.string().max(500).optional(),
+  isActive: z.boolean().default(true),
+});
+
+export const CreateSubscriptionSchema = z.object({
+  propertyId: z.string().uuid(),
+  planId: z.string().uuid(),
+  startDate: z.string().optional(),
+  upiUtr: z.string().min(6).max(30).optional(),
+});
+
+export const VerifySubscriptionPaymentSchema = z.object({
+  subscriptionId: z.string().uuid(),
+  upiUtr: z.string().min(6).max(30),
+  amountPaidPaise: z.number().int().positive(),
+});
+
+export const CreateCouponTokenSchema = z.object({
+  propertyId: z.string().uuid(),
+  mealType: z.enum(['BREAKFAST', 'LUNCH', 'SNACKS', 'DINNER', 'ANY']).default('ANY'),
+  isGuest: z.boolean().default(false),
+  quantity: z.number().int().min(1).max(20).default(1),
+});
+
+export const CreateMealScanSchema = z.object({
+  propertyId: z.string().uuid(),
+  token: z.string().min(1),
+  mealType: z.enum(['BREAKFAST', 'LUNCH', 'SNACKS', 'DINNER']),
+});
+
+export const CreateMealSkipSchema = z.object({
+  propertyId: z.string().uuid(),
+  subscriptionId: z.string().uuid(),
+  skipDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD required'),
+  mealType: z.enum(['BREAKFAST', 'LUNCH', 'SNACKS', 'DINNER', 'FULL_DAY']),
+});
+
+export const CreateMenuItemSchema = z.object({
+  name: z.string().min(2).max(100),
+  isVeg: z.boolean().default(true),
+  isSpecial: z.boolean().default(false),
+  description: z.string().max(200).optional(),
+  calories: z.number().int().optional(),
+});
+
+export const SaveWeeklyMenuSchema = z.object({
+  propertyId: z.string().uuid(),
+  menus: z.array(
+    z.object({
+      dayOfWeek: z.enum([
+        'MONDAY',
+        'TUESDAY',
+        'WEDNESDAY',
+        'THURSDAY',
+        'FRIDAY',
+        'SATURDAY',
+        'SUNDAY',
+      ]),
+      mealType: z.enum(['BREAKFAST', 'LUNCH', 'SNACKS', 'DINNER']),
+      items: z.array(CreateMenuItemSchema),
+    })
+  ),
+});
+
+export const CreateMessFeedbackSchema = z.object({
+  propertyId: z.string().uuid(),
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
+  mealType: z.enum(['BREAKFAST', 'LUNCH', 'SNACKS', 'DINNER']),
+  rating: z.number().int().min(1).max(5),
+  tags: z.array(z.string()).default([]),
+  comment: z.string().max(500).optional(),
+});
+
+export const CreateMessAnnouncementSchema = z.object({
+  propertyId: z.string().uuid(),
+  title: z.string().min(3).max(150),
+  content: z.string().min(5).max(1000),
+  isSpecialMeal: z.boolean().default(false),
+});
+
+export const CreateWastageLogSchema = z.object({
+  propertyId: z.string().uuid(),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  mealType: z.enum(['BREAKFAST', 'LUNCH', 'SNACKS', 'DINNER']),
+  preparedCount: z.number().int().nonnegative(),
+  servedCount: z.number().int().nonnegative(),
+  wasteKg: z.number().nonnegative(),
+  notes: z.string().max(500).optional(),
+});

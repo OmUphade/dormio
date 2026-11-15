@@ -12,9 +12,9 @@
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Product        | **Dormio**: marketplace (find hostel/PG/mess by area) + stay manager (rent, complaints, notices, meals) + operator console (owners, institutions)                    |
 | Current phase  | Phase 5 Complete (Marketplace Discovery & Alpha Acceptance) / Next: Phase 6 (Mess Marketplace)                                                                       |
-| Progress       | 62 / 149 tasks (42%)                                                                                                                                                 |
-| Active task    | Phase 5 Complete (5.1–5.12) & Alpha Acceptance Verified                                                                                                              |
-| Next task      | Phase 6: Mess Marketplace & Mess Management (6.1–6.12)                                                                                                               |
+| Progress       | 63 / 149 tasks (42%)                                                                                                                                                 |
+| Active task    | Phase 6: Mess Marketplace & Mess Management (6.1 complete, next: 6.2)                                                                                                |
+| Next task      | Task 6.2: Mess listing wizard (cuisine, veg/non-veg, plans, sample menu, photos, hygiene info)                                                                       |
 | Release target | Alpha "Find" = Phases 1–5 (Fully Achieved & Verified)                                                                                                                |
 | Blocker        | None                                                                                                                                                                 |
 | Repo state     | Monorepo active, apps/web with 20 static pages & dynamic SEO area landing, apps/api with search, discovery, leads, auth, RLS, 47 passing tests, CI gate checks clean |
@@ -73,12 +73,13 @@
 | 2026-10-18 | 3.1–3.9  | Implemented Phase 3 Auth, Accounts & Access Control: Argon2id password hashing, Jose JWT access tokens + rotating refresh tokens in httpOnly cookies, email verification & password reset via Mailpit, 4 auth UI pages via UI Gate (`/login`, `/register`, `/verify-email`, `/reset-password`), `ContextSwitcher` multi-membership component, CASL permissions & policies middleware, multi-tenant scoping (`property_id` / `organization_id`) with Postgres RLS & `withTenantScope`, profile & MinIO KYC document signed URLs, tokenized invites, append-only audit logger, Helmet CSP, CSRF, rate-limiting, and isolation & public-leak test suites (29 tests passing)                                           |
 | 2026-10-19 | 4.1–4.11 | Implemented Phase 4 Owner Onboarding & Listing Management: Units/Rooms/Beds data model with automated bed inventory generation, Media pipeline with Sharp WebP compression and thumbnail generation, Geocoding service with DB caching and OSM Nominatim, Places seed for 3 demo areas (Pune, Bengaluru, Kota), 5-step listing wizard with live mobile preview (`/owner/properties/new`), owner onboarding (`/owner/onboarding`), bed inventory manager (`/manage/inventory`), platform admin verification queue (`/admin/verification`), institution workspace (`/manage/institution`) with CSV resident import and hidden listing toggle, weekly freshness nudges, and integration test suite (35 tests passing) |
 | 2026-10-19 | 5.1–5.12 | Implemented Phase 5 Marketplace Discovery & Alpha Acceptance: `listing_public` view/DTO PostGIS spatial search API, locality/landmark autocomplete, Compare matrix page (`/compare`), Shortlist & Saved listings page (`/saved`), SEO area landing pages (`/pg-in/[city]/[locality]`, `/hostels-in/[city]/[locality]`) with localized Accommodation JSON-LD schema, dynamic sitemap (`/sitemap.xml`) & robots.txt, login-to-reveal owner contact/WhatsApp in Listing detail & `StickyBookingCard`, Owner lead & enquiry inbox (`/manage/leads`), visit request scheduling, public-leak and Alpha acceptance verification suites (47 tests passing)                                                                 |
+| 2026-11-16 | 6.1      | Implemented Phase 6.1 Mess Property Model: Drizzle schemas (`mess_profiles`, `mess_menus`, `mess_plans`, `mess_subscriptions`, `mess_coupons`, `meal_scans` with duplicate prevention index, `meal_skips`, `mess_feedback`, `mess_announcements`, `mess_wastage_logs`), Zod schemas & enums in `@dormio/shared`, mess service & controller for profile upsert, timings, service area radius, and hostel/PG property linking, Drizzle migration `0003_glossy_yellowjacket.sql`, and 5 passing unit & integration tests (52 total passing)                                                                                                                                                                           |
 
 ## 4. In Progress
 
-| Task | Started | State | Next step                                                               |
-| ---- | ------- | ----- | ----------------------------------------------------------------------- |
-| None | —       | —     | Pick next task from `docs/task.md` (Phase 6: Mess Marketplace 6.1–6.12) |
+| Task | Started | State | Next step                                                                                        |
+| ---- | ------- | ----- | ------------------------------------------------------------------------------------------------ |
+| None | —       | —     | Pick next task from `docs/task.md` (Task 6.2 Mess listing wizard: cuisine, plans, menu, hygiene) |
 
 ## 5. Changes Log
 
