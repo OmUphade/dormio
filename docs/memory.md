@@ -78,9 +78,9 @@
 
 ## 4. In Progress
 
-| Task | Started | State | Next step                                                                                             |
-| ---- | ------- | ----- | ----------------------------------------------------------------------------------------------------- |
-| None | —       | —     | Pick next task from `docs/task.md` (Task 6.3 Mess discovery in search + mess detail page via UI Gate) |
+| Task | Started    | State        | Next step                                                       |
+| ---- | ---------- | ------------ | --------------------------------------------------------------- |
+| 6.3  | 2026-11-16 | Implementing | Mess discovery in search + mess detail page (P-04d) via UI Gate |
 
 ## 5. Changes Log
 
@@ -152,6 +152,15 @@ Lessons learned: _(append)_
 ---
 
 ## 11. Session Log (newest first)
+
+### 2026-11-16 — Phase 6.3 Mess Discovery & Detail Page (P-04d) via UI Gate
+
+- **Done:**
+  - Designed and built responsive Mess Detail page `apps/web/src/app/(marketplace)/messes/[id]/page.jsx` with full UI Gate provenance (`design-system/dormio/pages/mess-detail.md`).
+  - Created shared components `MenuBoard.jsx` (7-day interactive live dining schedule with meal slots, dietary indicators, and active period indicators) and `SubscriptionTierCard.jsx` (subscription tier cards with zero-fee direct UPI modal launcher).
+  - Integrated mess discovery in `ListingCard.jsx` and `search/page.jsx` with dynamic routing to `/messes/[id]`.
+  - Enforced strict zero-gradient and zero-backdrop-blur design token rules; verified with `node scripts/run-checks.js`.
+  - All tests passing (52/52). Build verified (`Tasks: 1 successful, 1 total`).
 
 ### 2026-10-09 — Phase 2 UI Foundation via UI UX Pro Max Complete
 

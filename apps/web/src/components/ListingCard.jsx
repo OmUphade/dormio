@@ -15,6 +15,9 @@ import {
 
 export default function ListingCard({ listing, isHovered, onMouseEnter, onMouseLeave }) {
   const isMess = listing.kind === 'mess';
+  const itemUrl = isMess
+    ? `/messes/${listing.slug || listing.id}`
+    : `/listings/${listing.slug || listing.id}`;
 
   return (
     <article
@@ -76,7 +79,7 @@ export default function ListingCard({ listing, isHovered, onMouseEnter, onMouseL
                 <span className="font-medium text-foreground">{listing.distance}</span>
               </div>
               <h3 className="font-heading font-bold text-base sm:text-lg text-foreground group-hover:text-primary transition-colors">
-                <Link href={`/listings/${listing.slug}`}>{listing.title}</Link>
+                <Link href={itemUrl}>{listing.title}</Link>
               </h3>
             </div>
 
@@ -133,7 +136,7 @@ export default function ListingCard({ listing, isHovered, onMouseEnter, onMouseL
 
           <div className="flex items-center gap-2">
             <Link
-              href={`/listings/${listing.slug}`}
+              href={itemUrl}
               className="px-4 py-2 rounded-pill bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:bg-secondary transition-colors shadow-sm"
             >
               {isMess ? 'View Menu' : 'View Details'}
