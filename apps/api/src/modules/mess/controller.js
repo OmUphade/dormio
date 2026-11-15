@@ -76,6 +76,48 @@ export class MessController {
       next(err);
     }
   }
+
+  async createSubscription(req, res, next) {
+    try {
+      const propertyId = req.params.propertyId || req.body.propertyId;
+      const userId = req.user.id;
+      const sub = await messService.createSubscription(userId, propertyId, req.body);
+      res.status(201).json({ message: 'Mess subscription created', subscription: sub });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async verifySubscriptionPayment(req, res, next) {
+    try {
+      const subscriptionId = req.params.subscriptionId || req.body.subscriptionId;
+      const verified = await messService.verifySubscriptionPayment(subscriptionId, req.body);
+      res.json({ message: 'Mess subscription payment verified', subscription: verified });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getMySubscriptions(req, res, next) {
+    try {
+      const subs = await messService.getMySubscriptions(req.user.id);
+      res.json({ subscriptions: subs });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async listSubscriptions(req, res, next) {
+    try {
+      const subs = await messService.listPropertySubscriptions(
+        req.params.propertyId,
+        req.query.status
+      );
+      res.json({ subscriptions: subs });
+    } catch (err) {
+      next(err);
+    }
+  }
 }
 
 export const messController = new MessController();

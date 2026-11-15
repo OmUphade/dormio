@@ -153,6 +153,14 @@ Lessons learned: _(append)_
 
 ## 11. Session Log (newest first)
 
+### 2026-11-16 — Phase 6.5 Plans and Subscription Purchase (UPI Flow)
+
+- **Done:**
+  - Implemented subscription endpoints: `POST /api/v1/mess/:propertyId/subscribe` for resident subscription checkout with direct UPI flow, UTR submission, duration calculation (30 days for monthly, 1 day for trial, 45 days for flexi pass), and duplicate UTR prevention (`unique(property_id, utr)`).
+  - Implemented staff verification endpoint: `POST /api/v1/mess/subscriptions/:subscriptionId/verify` which validates payment, stamps `paymentVerifiedAt`, and activates subscription.
+  - Added user listing `GET /api/v1/mess/subscriptions/my-subscriptions` and operator listing `GET /api/v1/mess/:propertyId/subscriptions`.
+  - Added test suite `apps/api/test/mess-subscriptions.test.js` (62 tests passing).
+
 ### 2026-11-16 — Phase 6.4 Weekly Menu Management & Resident Menu View
 
 - **Done:**

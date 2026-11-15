@@ -1,7 +1,19 @@
 import { eq, and, sql } from 'drizzle-orm';
 import { db } from '../../infra/db.js';
 import { properties } from '../../db/schema/properties.js';
-import { messProfiles, messPlans, messMenus } from '../../db/schema/mess.js';
+import { users } from '../../db/schema/users.js';
+import {
+  messProfiles,
+  messPlans,
+  messMenus,
+  messSubscriptions,
+  messCoupons,
+  mealScans,
+  mealSkips,
+  messFeedback,
+  messAnnouncements,
+  messWastageLogs,
+} from '../../db/schema/mess.js';
 import { PropertyKind } from '@dormio/shared';
 import { logger } from '../../infra/logger.js';
 
@@ -250,6 +262,154 @@ export class MessService {
       .returning();
 
     return plan;
+  }
+
+  /**
+   * Create a subscription to a mess plan (UPI direct flow)
+   */
+  async createSubscription(userId, propertyId, data) {
+    // 1. Fetch plan
+    let chosenPlan = null;
+    const [plan] = await db
+      .select()
+      .from(messPlans)
+      .where(and(eq(messPlans.id, data.planId), eq(messPlans.propertyId, propertyId)))
+      .limit(1);
+
+    if (plan) {
+      chosenPlan = plan;
+    } else {
+      // Check default fallback plans
+      const defaultPlans = await this.listPlans(propertyId);
+      chosenPlan = defaultPlans.find((p) => p.id === data.planId);
+      if (!chosenPlan) {
+        throw new Error('Mess subscription plan not found');
+      }
+    }
+
+    // 2. Prevent duplicate UTR submissions
+    if (data.upiUtr) {
+      const existing = await db
+        .select()
+        .from(messSubscriptions)
+        .where(
+          and(
+            eq(messSubscriptions.propertyId, propertyId),
+            eq(messSubscriptions.upiUtr, data.upiUtr)
+          )
+        )
+        .limit(1);
+
+      if (existing.length > 0) {
+        throw new Error('This UPI UTR has already been submitted for this mess');
+      }
+    }
+
+    // 3. Compute duration & remaining meals
+    const startDate = data.startDate ? new Date(data.startDate) : new Date();
+    let daysValid = 30;
+    if (chosenPlan.planType === 'TRIAL') daysValid = 1;
+    else if (chosenPlan.planType === 'PER_MEAL') daysValid = 45;
+
+    const endDate = new Date(startDate.getTime() + daysValid * 24 * 60 * 60 * 1000);
+    const initialMeals = chosenPlan.mealCount !== null ? chosenPlan.mealCount : 60;
+
+    const [subscription] = await db
+      .insert(messSubscriptions)
+      .values({
+        propertyId,
+        planId: chosenPlan.id,
+        userId,
+        status: 'PENDING_PAYMENT',
+        startDate,
+        endDate,
+        remainingMeals: initialMeals,
+        upiUtr: data.upiUtr || null,
+        amountPaidPaise: chosenPlan.pricePaise,
+      })
+      .returning();
+
+    return subscription;
+  }
+
+  /**
+   * Verify subscription payment by staff / manager
+   */
+  async verifySubscriptionPayment(subscriptionId, data = {}) {
+    const [existing] = await db
+      .select()
+      .from(messSubscriptions)
+      .where(eq(messSubscriptions.id, subscriptionId))
+      .limit(1);
+
+    if (!existing) {
+      throw new Error('Subscription not found');
+    }
+
+    const [updated] = await db
+      .update(messSubscriptions)
+      .set({
+        status: 'ACTIVE',
+        upiUtr: data.upiUtr || existing.upiUtr,
+        amountPaidPaise:
+          data.amountPaidPaise !== undefined
+            ? Number(data.amountPaidPaise)
+            : existing.amountPaidPaise,
+        paymentVerifiedAt: new Date(),
+        updatedAt: new Date(),
+      })
+      .where(eq(messSubscriptions.id, subscriptionId))
+      .returning();
+
+    return updated;
+  }
+
+  /**
+   * List subscriptions for current user
+   */
+  async getMySubscriptions(userId) {
+    const subs = await db
+      .select({
+        subscription: messSubscriptions,
+        plan: messPlans,
+        property: properties,
+      })
+      .from(messSubscriptions)
+      .leftJoin(messPlans, eq(messSubscriptions.planId, messPlans.id))
+      .leftJoin(properties, eq(messSubscriptions.propertyId, properties.id))
+      .where(eq(messSubscriptions.userId, userId));
+
+    return subs;
+  }
+
+  /**
+   * List subscriptions for a mess property (for manager/operator)
+   */
+  async listPropertySubscriptions(propertyId, statusFilter) {
+    const query = db
+      .select({
+        subscription: messSubscriptions,
+        plan: messPlans,
+        user: {
+          id: users.id,
+          fullName: users.fullName,
+          email: users.email,
+          phone: users.phone,
+        },
+      })
+      .from(messSubscriptions)
+      .leftJoin(messPlans, eq(messSubscriptions.planId, messPlans.id))
+      .leftJoin(users, eq(messSubscriptions.userId, users.id))
+      .where(
+        statusFilter
+          ? and(
+              eq(messSubscriptions.propertyId, propertyId),
+              eq(messSubscriptions.status, statusFilter)
+            )
+          : eq(messSubscriptions.propertyId, propertyId)
+      );
+
+    return await query;
   }
 
   /**

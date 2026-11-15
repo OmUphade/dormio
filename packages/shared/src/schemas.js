@@ -312,7 +312,7 @@ export const CreateMessPlanSchema = z.object({
 });
 
 export const CreateSubscriptionSchema = z.object({
-  propertyId: z.string().uuid(),
+  propertyId: z.string().uuid().optional(),
   planId: z.string().uuid(),
   startDate: z.string().optional(),
   upiUtr: z.string().min(6).max(30).optional(),

@@ -10,9 +10,26 @@ import {
   LinkMessSchema,
   CreateMessPlanSchema,
   SaveWeeklyMenuSchema,
+  CreateSubscriptionSchema,
+  VerifySubscriptionPaymentSchema,
 } from '@dormio/shared';
 
 const router = Router();
+
+// Resident / Seeker: My mess subscriptions
+router.get('/subscriptions/my-subscriptions', auth, (req, res, next) =>
+  messController.getMySubscriptions(req, res, next)
+);
+
+// Staff / Operator: Verify subscription payment (UTR check)
+router.post(
+  '/subscriptions/:subscriptionId/verify',
+  auth,
+  scope,
+  policies('update', 'Property'),
+  validate(VerifySubscriptionPaymentSchema),
+  (req, res, next) => messController.verifySubscriptionPayment(req, res, next)
+);
 
 // Public / Seeker endpoint: Get mess profile & timings
 router.get('/profile/:propertyId', (req, res, next) => messController.getProfile(req, res, next));
@@ -53,6 +70,20 @@ router.post(
   policies('update', 'Property'),
   validate(SaveWeeklyMenuSchema),
   (req, res, next) => messController.saveMenu(req, res, next)
+);
+
+// Resident / Seeker: Subscribe to a mess plan via direct UPI
+router.post('/:propertyId/subscribe', auth, validate(CreateSubscriptionSchema), (req, res, next) =>
+  messController.createSubscription(req, res, next)
+);
+
+// Operator / Manager: List all subscriptions for mess
+router.get(
+  '/:propertyId/subscriptions',
+  auth,
+  scope,
+  policies('read', 'Property'),
+  (req, res, next) => messController.listSubscriptions(req, res, next)
 );
 
 // Link mess to hostel/PG

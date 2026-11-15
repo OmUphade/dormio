@@ -120,14 +120,14 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 5.11 Schedule-a-visit requests + share links
 - ✅ 5.12 Search performance: indexes, Valkey caching, load check at 500 listings
 
-## Phase 6: Mess Marketplace & Mess Management (4/12)
+## Phase 6: Mess Marketplace & Mess Management (5/12)
 
 - ✅ 6.1 Mess property model (standalone or linked to hostel/PG), service area, timings
 - ✅ 6.2 Mess listing wizard (cuisine, veg/non-veg, plans, sample menu, photos, hygiene info)
 - ✅ 6.3 Mess discovery in search + mess detail page (via UI Gate)
 - ✅ 6.4 Weekly menu management + resident menu view
-- 🔄 6.5 Plans and subscription purchase (UPI) incl. trial meal / day pass
-- ⬜ 6.6 Coupons / QR meal tokens (guest meals, extras, expiry)
+- ✅ 6.5 Plans and subscription purchase (UPI) incl. trial meal / day pass
+- 🔄 6.6 Coupons / QR meal tokens (guest meals, extras, expiry)
 - ⬜ 6.7 Meal scan at counter (rotating QR, duplicate prevention, balance)
 - ⬜ 6.8 Skip-meal with cutoff and rebate
 - ⬜ 6.9 Mess billing integration (monthly invoice, rebates)
