@@ -153,6 +153,14 @@ Lessons learned: _(append)_
 
 ## 11. Session Log (newest first)
 
+### 2026-11-16 — Phase 6.6 Meal Coupons & Guest Tokens
+
+- **Done:**
+  - Implemented meal coupon token generation and verification endpoints (`POST /api/v1/mess/coupons`, `GET /api/v1/mess/coupons/my-coupons`, `GET /api/v1/mess/coupons/:tokenCode`).
+  - Added support for guest meal passes with configurable expiry (default 24h) and balance deduction from active resident subscriptions.
+  - Built `MealCouponCard.jsx` component registered in `design-system/dormio/COMPONENTS.md` with live QR rendering, token copy action, and status pill.
+  - Added unit test suite `apps/api/test/mess-coupons.test.js` (66 tests passing).
+
 ### 2026-11-16 — Phase 6.5 Plans and Subscription Purchase (UPI Flow)
 
 - **Done:**

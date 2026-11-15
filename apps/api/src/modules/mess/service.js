@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { eq, and, sql } from 'drizzle-orm';
 import { db } from '../../infra/db.js';
 import { properties } from '../../db/schema/properties.js';
@@ -410,6 +411,123 @@ export class MessService {
       );
 
     return await query;
+  }
+
+  /**
+   * Create meal coupons / guest tokens
+   */
+  async createCouponTokens(userId, data) {
+    const { propertyId, subscriptionId, mealType, isGuest, quantity = 1, expiryHours = 24 } = data;
+
+    // 1. If subscriptionId provided, verify and deduct balance
+    if (subscriptionId) {
+      const [sub] = await db
+        .select()
+        .from(messSubscriptions)
+        .where(
+          and(
+            eq(messSubscriptions.id, subscriptionId),
+            eq(messSubscriptions.userId, userId),
+            eq(messSubscriptions.status, 'ACTIVE')
+          )
+        )
+        .limit(1);
+
+      if (!sub) {
+        throw new Error('Active subscription not found for token issue');
+      }
+
+      if (sub.remainingMeals !== null && sub.remainingMeals < quantity) {
+        throw new Error(
+          `Insufficient remaining meals on subscription (available: ${sub.remainingMeals}, requested: ${quantity})`
+        );
+      }
+
+      if (sub.remainingMeals !== null) {
+        await db
+          .update(messSubscriptions)
+          .set({
+            remainingMeals: sub.remainingMeals - quantity,
+            updatedAt: new Date(),
+          })
+          .where(eq(messSubscriptions.id, subscriptionId));
+      }
+    }
+
+    // 2. Generate secure tokens
+    const expiresAt = new Date(Date.now() + expiryHours * 60 * 60 * 1000);
+    const createdTokens = [];
+
+    for (let i = 0; i < quantity; i++) {
+      const rawCode = crypto.randomBytes(4).toString('hex').toUpperCase();
+      const tokenCode = `TOKEN-${rawCode.slice(0, 4)}-${rawCode.slice(4, 8)}`;
+
+      const [coupon] = await db
+        .insert(messCoupons)
+        .values({
+          propertyId,
+          subscriptionId: subscriptionId || null,
+          tokenCode,
+          mealType: mealType || 'ANY',
+          isGuest: Boolean(isGuest),
+          status: 'ACTIVE',
+          expiresAt,
+        })
+        .returning();
+
+      createdTokens.push(coupon);
+    }
+
+    return createdTokens;
+  }
+
+  /**
+   * List coupons for the authenticated user
+   */
+  async getMyCoupons(userId) {
+    // Join with messSubscriptions
+    const coupons = await db
+      .select({
+        coupon: messCoupons,
+        subscription: messSubscriptions,
+        property: properties,
+      })
+      .from(messCoupons)
+      .innerJoin(messSubscriptions, eq(messCoupons.subscriptionId, messSubscriptions.id))
+      .innerJoin(properties, eq(messCoupons.propertyId, properties.id))
+      .where(eq(messSubscriptions.userId, userId));
+
+    return coupons;
+  }
+
+  /**
+   * Get and validate coupon token code
+   */
+  async getCouponByToken(tokenCode) {
+    const [coupon] = await db
+      .select({
+        coupon: messCoupons,
+        property: properties,
+      })
+      .from(messCoupons)
+      .innerJoin(properties, eq(messCoupons.propertyId, properties.id))
+      .where(eq(messCoupons.tokenCode, tokenCode))
+      .limit(1);
+
+    if (!coupon) {
+      return null;
+    }
+
+    // Check expiration
+    if (coupon.coupon.status === 'ACTIVE' && new Date(coupon.coupon.expiresAt) < new Date()) {
+      await db
+        .update(messCoupons)
+        .set({ status: 'EXPIRED' })
+        .where(eq(messCoupons.id, coupon.coupon.id));
+      coupon.coupon.status = 'EXPIRED';
+    }
+
+    return coupon;
   }
 
   /**

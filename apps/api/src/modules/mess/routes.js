@@ -12,9 +12,25 @@ import {
   SaveWeeklyMenuSchema,
   CreateSubscriptionSchema,
   VerifySubscriptionPaymentSchema,
+  CreateCouponTokenSchema,
 } from '@dormio/shared';
 
 const router = Router();
+
+// Resident: My meal coupons / QR tokens
+router.get('/coupons/my-coupons', auth, (req, res, next) =>
+  messController.getMyCoupons(req, res, next)
+);
+
+// Issue coupon / guest meal token
+router.post('/coupons', auth, validate(CreateCouponTokenSchema), (req, res, next) =>
+  messController.createCoupons(req, res, next)
+);
+
+// Verify coupon by token code (for scanner / counter staff)
+router.get('/coupons/:tokenCode', auth, (req, res, next) =>
+  messController.getCouponByToken(req, res, next)
+);
 
 // Resident / Seeker: My mess subscriptions
 router.get('/subscriptions/my-subscriptions', auth, (req, res, next) =>

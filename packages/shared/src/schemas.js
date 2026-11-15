@@ -326,9 +326,11 @@ export const VerifySubscriptionPaymentSchema = z.object({
 
 export const CreateCouponTokenSchema = z.object({
   propertyId: z.string().uuid(),
+  subscriptionId: z.string().uuid().optional(),
   mealType: z.enum(['BREAKFAST', 'LUNCH', 'SNACKS', 'DINNER', 'ANY']).default('ANY'),
   isGuest: z.boolean().default(false),
   quantity: z.number().int().min(1).max(20).default(1),
+  expiryHours: z.number().int().min(1).max(720).default(24),
 });
 
 export const CreateMealScanSchema = z.object({

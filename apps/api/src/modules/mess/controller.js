@@ -118,6 +118,36 @@ export class MessController {
       next(err);
     }
   }
+
+  async createCoupons(req, res, next) {
+    try {
+      const coupons = await messService.createCouponTokens(req.user.id, req.body);
+      res.status(201).json({ message: 'Meal coupons generated', coupons });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getMyCoupons(req, res, next) {
+    try {
+      const coupons = await messService.getMyCoupons(req.user.id);
+      res.json({ coupons });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getCouponByToken(req, res, next) {
+    try {
+      const token = await messService.getCouponByToken(req.params.tokenCode);
+      if (!token) {
+        return res.status(404).json({ error: 'Meal coupon token not found' });
+      }
+      res.json({ token });
+    } catch (err) {
+      next(err);
+    }
+  }
 }
 
 export const messController = new MessController();
