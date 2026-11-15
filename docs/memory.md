@@ -153,6 +153,14 @@ Lessons learned: _(append)_
 
 ## 11. Session Log (newest first)
 
+### 2026-11-16 — Phase 6.4 Weekly Menu Management & Resident Menu View
+
+- **Done:**
+  - Built weekly menu manager for mess operators at `apps/web/src/app/(owner)/manage/mess/menu/page.jsx` with full UI Gate provenance (`design-system/dormio/pages/manage-mess-menu.md`), 7-day pill rail, 4-quadrant meal cards (Breakfast, Lunch, Snacks, Dinner), in-place dish pill editor with Veg/Non-Veg/Special tags, and duplicate-from-day action.
+  - Built resident dining schedule widget `apps/web/src/components/ResidentTodayMenu.jsx` registered in `design-system/dormio/COMPONENTS.md`, featuring live "Serving Now" meal indicator, skip-meal cutoff prompt, dietary badges, and quick dish rating.
+  - Added unit test suite `apps/api/test/mess-menu.test.js` covering schema parsing, default 7-day Indian meal fallback generation, and database menu retrieval (all 57 tests passing).
+  - All UI provenance, zero-TypeScript, and design token rule checks passing.
+
 ### 2026-11-16 — Phase 6.3 Mess Discovery & Detail Page (P-04d) via UI Gate
 
 - **Done:**

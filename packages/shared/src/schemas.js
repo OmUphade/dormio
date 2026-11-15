@@ -353,7 +353,7 @@ export const CreateMenuItemSchema = z.object({
 });
 
 export const SaveWeeklyMenuSchema = z.object({
-  propertyId: z.string().uuid(),
+  propertyId: z.string().uuid().optional(),
   menus: z.array(
     z.object({
       dayOfWeek: z.enum([
