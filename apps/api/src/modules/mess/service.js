@@ -531,6 +531,196 @@ export class MessService {
   }
 
   /**
+   * Process a meal scan at the mess counter
+   * Prevents duplicates via unique (propertyId, userId, mealType, scanDate)
+   */
+  async recordMealScan(propertyId, scannedByStaffId, data) {
+    const { token, mealType } = data;
+    const scanDate = data.scanDate || new Date().toISOString().slice(0, 10);
+
+    let resolvedUserId = null;
+    let resolvedSubscriptionId = null;
+    let resolvedCouponId = null;
+    let remainingMeals = null;
+    let residentName = 'Valued Guest';
+
+    // 1. Check if token is a Coupon Code (e.g. starts with 'TOKEN-')
+    if (token.startsWith('TOKEN-')) {
+      const [couponRow] = await db
+        .select()
+        .from(messCoupons)
+        .where(and(eq(messCoupons.propertyId, propertyId), eq(messCoupons.tokenCode, token)))
+        .limit(1);
+
+      if (!couponRow) {
+        throw new Error('Meal coupon token not found');
+      }
+
+      if (couponRow.status === 'REDEEMED') {
+        throw new Error('This meal coupon has already been redeemed');
+      }
+
+      if (new Date(couponRow.expiresAt) < new Date() || couponRow.status === 'EXPIRED') {
+        throw new Error('This meal coupon has expired');
+      }
+
+      if (couponRow.mealType !== 'ANY' && couponRow.mealType !== mealType) {
+        throw new Error(`This coupon is only valid for ${couponRow.mealType}`);
+      }
+
+      resolvedCouponId = couponRow.id;
+      resolvedSubscriptionId = couponRow.subscriptionId;
+
+      if (couponRow.subscriptionId) {
+        const [sub] = await db
+          .select({
+            sub: messSubscriptions,
+            user: users,
+          })
+          .from(messSubscriptions)
+          .innerJoin(users, eq(messSubscriptions.userId, users.id))
+          .where(eq(messSubscriptions.id, couponRow.subscriptionId))
+          .limit(1);
+
+        if (sub) {
+          resolvedUserId = sub.user.id;
+          residentName = sub.user.fullName;
+          remainingMeals = sub.sub.remainingMeals;
+        }
+      }
+
+      if (!resolvedUserId) {
+        resolvedUserId = scannedByStaffId; // fallback for anonymous guest token
+      }
+
+      // Mark coupon as redeemed
+      await db
+        .update(messCoupons)
+        .set({
+          status: 'REDEEMED',
+          redeemedAt: new Date(),
+        })
+        .where(eq(messCoupons.id, couponRow.id));
+    } else {
+      // 2. Token is a resident subscription QR code / user id
+      // Check active subscription for user
+      const [sub] = await db
+        .select({
+          sub: messSubscriptions,
+          user: users,
+          plan: messPlans,
+        })
+        .from(messSubscriptions)
+        .innerJoin(users, eq(messSubscriptions.userId, users.id))
+        .leftJoin(messPlans, eq(messSubscriptions.planId, messPlans.id))
+        .where(
+          and(
+            eq(messSubscriptions.propertyId, propertyId),
+            eq(messSubscriptions.userId, token),
+            eq(messSubscriptions.status, 'ACTIVE')
+          )
+        )
+        .limit(1);
+
+      if (!sub) {
+        throw new Error('No active dining subscription found for this resident');
+      }
+
+      resolvedUserId = sub.user.id;
+      resolvedSubscriptionId = sub.sub.id;
+      residentName = sub.user.fullName;
+
+      // 3. Check duplicate scan for this user on this mealType today
+      const existingScan = await db
+        .select()
+        .from(mealScans)
+        .where(
+          and(
+            eq(mealScans.propertyId, propertyId),
+            eq(mealScans.userId, resolvedUserId),
+            eq(mealScans.mealType, mealType),
+            eq(mealScans.scanDate, scanDate)
+          )
+        )
+        .limit(1);
+
+      if (existingScan.length > 0) {
+        const err = new Error(`Meal already claimed for ${mealType} today (${scanDate})`);
+        err.statusCode = 409;
+        throw err;
+      }
+
+      // Check balance if per-meal
+      if (sub.sub.remainingMeals !== null) {
+        if (sub.sub.remainingMeals <= 0) {
+          throw new Error('Zero remaining meal balance. Please renew dining plan.');
+        }
+
+        const [updatedSub] = await db
+          .update(messSubscriptions)
+          .set({
+            remainingMeals: sub.sub.remainingMeals - 1,
+            updatedAt: new Date(),
+          })
+          .where(eq(messSubscriptions.id, sub.sub.id))
+          .returning();
+
+        remainingMeals = updatedSub.remainingMeals;
+      } else {
+        remainingMeals = 'Unlimited Pass';
+      }
+    }
+
+    // 4. Record meal scan
+    const [scan] = await db
+      .insert(mealScans)
+      .values({
+        propertyId,
+        userId: resolvedUserId,
+        subscriptionId: resolvedSubscriptionId,
+        couponId: resolvedCouponId,
+        mealType,
+        scanDate,
+        scannedByUserId: scannedByStaffId,
+      })
+      .returning();
+
+    return {
+      success: true,
+      scanId: scan.id,
+      resident: {
+        id: resolvedUserId,
+        name: residentName,
+      },
+      mealType,
+      scanDate,
+      remainingMeals,
+      scannedAt: scan.createdAt,
+    };
+  }
+
+  /**
+   * Get today's live scans for counter display
+   */
+  async getTodayScans(propertyId, date) {
+    const scanDate = date || new Date().toISOString().slice(0, 10);
+    const scans = await db
+      .select({
+        scan: mealScans,
+        user: {
+          id: users.id,
+          fullName: users.fullName,
+        },
+      })
+      .from(mealScans)
+      .leftJoin(users, eq(mealScans.userId, users.id))
+      .where(and(eq(mealScans.propertyId, propertyId), eq(mealScans.scanDate, scanDate)))
+      .orderBy(sql`${mealScans.createdAt} DESC`);
+
+    return scans;
+  }
+
+  /**
    * Save or replace weekly menu
    */
   async saveWeeklyMenu(propertyId, menus) {

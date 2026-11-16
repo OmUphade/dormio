@@ -13,6 +13,7 @@ import {
   CreateSubscriptionSchema,
   VerifySubscriptionPaymentSchema,
   CreateCouponTokenSchema,
+  CreateMealScanSchema,
 } from '@dormio/shared';
 
 const router = Router();
@@ -100,6 +101,25 @@ router.get(
   scope,
   policies('read', 'Property'),
   (req, res, next) => messController.listSubscriptions(req, res, next)
+);
+
+// Operator / Counter Staff: Process meal scan (enforces duplicate prevention)
+router.post(
+  '/:propertyId/scan',
+  auth,
+  scope,
+  policies('update', 'Property'),
+  validate(CreateMealScanSchema),
+  (req, res, next) => messController.recordScan(req, res, next)
+);
+
+// Operator / Counter Staff: Get today's scans log
+router.get(
+  '/:propertyId/scans/today',
+  auth,
+  scope,
+  policies('read', 'Property'),
+  (req, res, next) => messController.getTodayScans(req, res, next)
 );
 
 // Link mess to hostel/PG

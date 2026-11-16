@@ -148,6 +148,29 @@ export class MessController {
       next(err);
     }
   }
+
+  async recordScan(req, res, next) {
+    try {
+      const propertyId = req.params.propertyId || req.body.propertyId;
+      const staffId = req.user.id;
+      const result = await messService.recordMealScan(propertyId, staffId, req.body);
+      res.status(201).json({ message: 'Meal scan approved', scan: result });
+    } catch (err) {
+      if (err.statusCode) {
+        return res.status(err.statusCode).json({ error: err.message });
+      }
+      next(err);
+    }
+  }
+
+  async getTodayScans(req, res, next) {
+    try {
+      const scans = await messService.getTodayScans(req.params.propertyId, req.query.date);
+      res.json({ scans });
+    } catch (err) {
+      next(err);
+    }
+  }
 }
 
 export const messController = new MessController();

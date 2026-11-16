@@ -153,6 +153,14 @@ Lessons learned: _(append)_
 
 ## 11. Session Log (newest first)
 
+### 2026-11-16 — Phase 6.7 Meal Scan at Counter (Duplicate Guard & Balance)
+
+- **Done:**
+  - Implemented counter scanning endpoint `POST /api/v1/mess/:propertyId/scan` with database-level duplicate meal claim prevention `unique(property_id, user_id, meal_type, scan_date)`.
+  - Added support for both dynamic resident pass redemption (balance deduction on flexi plans) and single-use `TOKEN-XXXX-YYYY` coupon redemption.
+  - Built high-contrast counter scanning kiosk screen `apps/web/src/app/(owner)/manage/mess/scan/page.jsx` with full UI Gate provenance (`design-system/dormio/pages/mess-counter-scan.md`), giant visual verdict tiles, and live daily scan ticker.
+  - Added test suite `apps/api/test/mess-scan.test.js` (71 tests passing).
+
 ### 2026-11-16 — Phase 6.6 Meal Coupons & Guest Tokens
 
 - **Done:**
