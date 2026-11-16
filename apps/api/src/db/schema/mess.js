@@ -192,3 +192,27 @@ export const messWastageLogs = pgTable('mess_wastage_logs', {
   notes: text('notes'),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
 });
+
+export const messInvoices = pgTable('mess_invoices', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  propertyId: uuid('property_id')
+    .references(() => properties.id, { onDelete: 'cascade' })
+    .notNull(),
+  subscriptionId: uuid('subscription_id')
+    .references(() => messSubscriptions.id, { onDelete: 'cascade' })
+    .notNull(),
+  userId: uuid('user_id')
+    .references(() => users.id, { onDelete: 'cascade' })
+    .notNull(),
+  billingMonth: text('billing_month').notNull(), // YYYY-MM
+  baseAmountPaise: integer('base_amount_paise').notNull(),
+  rebateAmountPaise: integer('rebate_amount_paise').default(0).notNull(),
+  netAmountPaise: integer('net_amount_paise').notNull(),
+  status: text('status').default('PENDING').notNull(), // PENDING, PAID, CANCELLED
+  upiUtr: text('upi_utr'),
+  breakdown: jsonb('breakdown').default({}).notNull(), // { skipsCount, skipsList, planName }
+  dueDate: timestamp('due_date', { withTimezone: true }),
+  paidAt: timestamp('paid_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});

@@ -14,6 +14,7 @@ import {
   messFeedback,
   messAnnouncements,
   messWastageLogs,
+  messInvoices,
 } from '../../db/schema/mess.js';
 import { PropertyKind } from '@dormio/shared';
 import { logger } from '../../infra/logger.js';
@@ -1072,6 +1073,374 @@ export class MessService {
     }
 
     return standardMenu;
+  }
+
+  /**
+   * Generate monthly invoice for a dining subscription, applying accumulated skip rebates
+   */
+  async generateMonthlyInvoice(propertyId, subscriptionId, billingMonth) {
+    const [sub] = await db
+      .select({
+        subscription: messSubscriptions,
+        plan: messPlans,
+        user: users,
+      })
+      .from(messSubscriptions)
+      .innerJoin(messPlans, eq(messSubscriptions.planId, messPlans.id))
+      .innerJoin(users, eq(messSubscriptions.userId, users.id))
+      .where(
+        and(eq(messSubscriptions.id, subscriptionId), eq(messSubscriptions.propertyId, propertyId))
+      )
+      .limit(1);
+
+    if (!sub) {
+      throw new Error('Subscription not found for invoice generation');
+    }
+
+    const baseAmountPaise = sub.plan.pricePaise;
+
+    const skips = await db
+      .select()
+      .from(mealSkips)
+      .where(and(eq(mealSkips.subscriptionId, subscriptionId), eq(mealSkips.status, 'APPROVED')));
+
+    const monthSkips = skips.filter((s) => s.skipDate.startsWith(billingMonth));
+    const totalRebatePaise = monthSkips.reduce((sum, s) => sum + s.rebateAmountPaise, 0);
+    const netAmountPaise = Math.max(0, baseAmountPaise - totalRebatePaise);
+    const dueDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+
+    const [invoice] = await db
+      .insert(messInvoices)
+      .values({
+        propertyId,
+        subscriptionId,
+        userId: sub.user.id,
+        billingMonth,
+        baseAmountPaise,
+        rebateAmountPaise: totalRebatePaise,
+        netAmountPaise,
+        status: netAmountPaise === 0 ? 'PAID' : 'PENDING',
+        breakdown: {
+          planName: sub.plan.name,
+          planType: sub.plan.planType,
+          skipsCount: monthSkips.length,
+          skips: monthSkips.map((s) => ({
+            date: s.skipDate,
+            mealType: s.mealType,
+            rebatePaise: s.rebateAmountPaise,
+          })),
+        },
+        dueDate,
+      })
+      .returning();
+
+    return invoice;
+  }
+
+  /**
+   * Get billing summary for a mess property
+   */
+  async getMessBillingSummary(propertyId, billingMonth) {
+    const invoices = await db
+      .select({
+        invoice: messInvoices,
+        user: {
+          id: users.id,
+          fullName: users.fullName,
+          phone: users.phone,
+        },
+      })
+      .from(messInvoices)
+      .innerJoin(users, eq(messInvoices.userId, users.id))
+      .where(
+        billingMonth
+          ? and(
+              eq(messInvoices.propertyId, propertyId),
+              eq(messInvoices.billingMonth, billingMonth)
+            )
+          : eq(messInvoices.propertyId, propertyId)
+      )
+      .orderBy(sql`${messInvoices.createdAt} DESC`);
+
+    let totalGrossPaise = 0;
+    let totalRebatesPaise = 0;
+    let totalNetPaise = 0;
+    let totalCollectedPaise = 0;
+    let pendingCount = 0;
+    let paidCount = 0;
+
+    for (const row of invoices) {
+      totalGrossPaise += row.invoice.baseAmountPaise;
+      totalRebatesPaise += row.invoice.rebateAmountPaise;
+      totalNetPaise += row.invoice.netAmountPaise;
+      if (row.invoice.status === 'PAID') {
+        totalCollectedPaise += row.invoice.netAmountPaise;
+        paidCount++;
+      } else {
+        pendingCount++;
+      }
+    }
+
+    return {
+      billingMonth: billingMonth || 'ALL',
+      totalInvoices: invoices.length,
+      paidCount,
+      pendingCount,
+      totalGrossPaise,
+      totalRebatesPaise,
+      totalNetPaise,
+      totalCollectedPaise,
+      invoices,
+    };
+  }
+
+  /**
+   * Get invoices for authenticated resident
+   */
+  async getMyInvoices(userId) {
+    const invoices = await db
+      .select({
+        invoice: messInvoices,
+        property: {
+          id: properties.id,
+          name: properties.name,
+        },
+      })
+      .from(messInvoices)
+      .innerJoin(properties, eq(messInvoices.propertyId, properties.id))
+      .where(eq(messInvoices.userId, userId))
+      .orderBy(sql`${messInvoices.createdAt} DESC`);
+
+    return invoices;
+  }
+
+  /**
+   * Pay mess invoice via UPI UTR
+   */
+  async payInvoice(invoiceId, userId, upiUtr) {
+    const [inv] = await db
+      .select()
+      .from(messInvoices)
+      .where(and(eq(messInvoices.id, invoiceId), eq(messInvoices.userId, userId)))
+      .limit(1);
+
+    if (!inv) {
+      throw new Error('Invoice not found or unauthorized');
+    }
+
+    if (inv.status === 'PAID') {
+      return inv;
+    }
+
+    const [updated] = await db
+      .update(messInvoices)
+      .set({
+        status: 'PAID',
+        upiUtr,
+        paidAt: new Date(),
+        updatedAt: new Date(),
+      })
+      .where(eq(messInvoices.id, invoiceId))
+      .returning();
+
+    const skips = await db
+      .select()
+      .from(mealSkips)
+      .where(
+        and(eq(mealSkips.subscriptionId, inv.subscriptionId), eq(mealSkips.status, 'APPROVED'))
+      );
+
+    for (const skip of skips) {
+      if (skip.skipDate && skip.skipDate.startsWith(inv.billingMonth)) {
+        await db
+          .update(mealSkips)
+          .set({ status: 'CREDITED', updatedAt: new Date() })
+          .where(eq(mealSkips.id, skip.id));
+      }
+    }
+
+    return updated;
+  }
+
+  /**
+   * Record meal feedback from resident
+   */
+  async recordFeedback(userId, data) {
+    const date = data.date || new Date().toISOString().slice(0, 10);
+    const [feedback] = await db
+      .insert(messFeedback)
+      .values({
+        propertyId: data.propertyId,
+        userId,
+        date,
+        mealType: data.mealType,
+        rating: data.rating,
+        tags: data.tags || [],
+        comment: data.comment || null,
+      })
+      .returning();
+
+    return feedback;
+  }
+
+  /**
+   * Get feedback for a mess property
+   */
+  async getPropertyFeedback(propertyId) {
+    const feedbacks = await db
+      .select({
+        feedback: messFeedback,
+        user: {
+          id: users.id,
+          fullName: users.fullName,
+        },
+      })
+      .from(messFeedback)
+      .innerJoin(users, eq(messFeedback.userId, users.id))
+      .where(eq(messFeedback.propertyId, propertyId))
+      .orderBy(sql`${messFeedback.createdAt} DESC`);
+
+    const totalCount = feedbacks.length;
+    const avgRating =
+      totalCount > 0
+        ? Number((feedbacks.reduce((sum, f) => sum + f.feedback.rating, 0) / totalCount).toFixed(1))
+        : 5.0;
+
+    return {
+      feedbacks,
+      stats: {
+        totalReviews: totalCount,
+        averageRating: avgRating,
+      },
+    };
+  }
+
+  /**
+   * Create mess announcement
+   */
+  async createAnnouncement(propertyId, data) {
+    const [announcement] = await db
+      .insert(messAnnouncements)
+      .values({
+        propertyId,
+        title: data.title,
+        content: data.content,
+        isSpecialMeal: Boolean(data.isSpecialMeal),
+      })
+      .returning();
+
+    return announcement;
+  }
+
+  /**
+   * List announcements for mess
+   */
+  async getAnnouncements(propertyId) {
+    const announcements = await db
+      .select()
+      .from(messAnnouncements)
+      .where(eq(messAnnouncements.propertyId, propertyId))
+      .orderBy(sql`${messAnnouncements.createdAt} DESC`);
+
+    return announcements;
+  }
+
+  /**
+   * Record food wastage log
+   */
+  async recordWastageLog(propertyId, data) {
+    const [log] = await db
+      .insert(messWastageLogs)
+      .values({
+        propertyId,
+        date: data.date,
+        mealType: data.mealType,
+        preparedCount: data.preparedCount,
+        servedCount: data.servedCount,
+        wasteKg: String(data.wasteKg),
+        notes: data.notes || null,
+      })
+      .returning();
+
+    return log;
+  }
+
+  /**
+   * List wastage logs
+   */
+  async getWastageLogs(propertyId) {
+    const logs = await db
+      .select()
+      .from(messWastageLogs)
+      .where(eq(messWastageLogs.propertyId, propertyId))
+      .orderBy(sql`${messWastageLogs.createdAt} DESC`);
+
+    return logs;
+  }
+
+  /**
+   * Consolidated operational metrics for Mess Manager Dashboard
+   */
+  async getMessDashboardMetrics(propertyId) {
+    const today = new Date().toISOString().slice(0, 10);
+
+    // 1. Active subscribers count
+    const activeSubs = await db
+      .select()
+      .from(messSubscriptions)
+      .where(
+        and(eq(messSubscriptions.propertyId, propertyId), eq(messSubscriptions.status, 'ACTIVE'))
+      );
+
+    // 2. Today's skips count
+    const todaySkips = await db
+      .select()
+      .from(mealSkips)
+      .where(
+        and(
+          eq(mealSkips.propertyId, propertyId),
+          eq(mealSkips.skipDate, today),
+          eq(mealSkips.status, 'APPROVED')
+        )
+      );
+
+    // 3. Today's scans count
+    const todayScans = await db
+      .select()
+      .from(mealScans)
+      .where(and(eq(mealScans.propertyId, propertyId), eq(mealScans.scanDate, today)));
+
+    // 4. Waste logs count & total waste
+    const wastage = await db
+      .select()
+      .from(messWastageLogs)
+      .where(eq(messWastageLogs.propertyId, propertyId));
+
+    const totalWasteKg = wastage.reduce((sum, w) => sum + Number(w.wasteKg || 0), 0);
+
+    // 5. Feedback summary
+    const feedbackSummary = await this.getPropertyFeedback(propertyId);
+
+    // 6. Invoices summary
+    const billingSummary = await this.getMessBillingSummary(propertyId);
+
+    const expectedHeadcount = Math.max(0, activeSubs.length - todaySkips.length);
+
+    return {
+      today,
+      metrics: {
+        activeSubscribers: activeSubs.length,
+        todaySkipsCount: todaySkips.length,
+        expectedHeadcountToday: expectedHeadcount,
+        servedCountToday: todayScans.length,
+        averageRating: feedbackSummary.stats.averageRating,
+        totalReviews: feedbackSummary.stats.totalReviews,
+        totalWasteKg: Number(totalWasteKg.toFixed(1)),
+        totalRevenuePaise: billingSummary.totalCollectedPaise,
+        pendingInvoicesCount: billingSummary.pendingCount,
+      },
+      recentAnnouncements: await this.getAnnouncements(propertyId),
+    };
   }
 }
 

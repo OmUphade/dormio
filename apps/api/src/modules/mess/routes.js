@@ -15,6 +15,11 @@ import {
   CreateCouponTokenSchema,
   CreateMealScanSchema,
   CreateMealSkipSchema,
+  GenerateMessInvoiceSchema,
+  PayMessInvoiceSchema,
+  CreateMessFeedbackSchema,
+  CreateMessAnnouncementSchema,
+  CreateWastageLogSchema,
 } from '@dormio/shared';
 
 const router = Router();
@@ -45,6 +50,21 @@ router.get('/coupons/:tokenCode', auth, (req, res, next) =>
 // Resident / Seeker: My mess subscriptions
 router.get('/subscriptions/my-subscriptions', auth, (req, res, next) =>
   messController.getMySubscriptions(req, res, next)
+);
+
+// Resident: My mess invoices
+router.get('/invoices/my-invoices', auth, (req, res, next) =>
+  messController.getMyInvoices(req, res, next)
+);
+
+// Resident: Pay mess invoice with UPI UTR
+router.post('/invoices/:invoiceId/pay', auth, validate(PayMessInvoiceSchema), (req, res, next) =>
+  messController.payInvoice(req, res, next)
+);
+
+// Resident: Submit meal feedback
+router.post('/feedback', auth, validate(CreateMessFeedbackSchema), (req, res, next) =>
+  messController.recordFeedback(req, res, next)
 );
 
 // Staff / Operator: Verify subscription payment (UTR check)
@@ -134,6 +154,65 @@ router.get(
 // Operator / Kitchen Manager: View skips for kitchen forecast
 router.get('/:propertyId/skips', auth, scope, policies('read', 'Property'), (req, res, next) =>
   messController.getPropertySkips(req, res, next)
+);
+
+// Operator: Generate monthly invoice for resident subscription
+router.post(
+  '/:propertyId/billing/invoice',
+  auth,
+  scope,
+  policies('update', 'Property'),
+  validate(GenerateMessInvoiceSchema),
+  (req, res, next) => messController.generateInvoice(req, res, next)
+);
+
+// Operator: Billing & collection summary with rebate calculations
+router.get(
+  '/:propertyId/billing/summary',
+  auth,
+  scope,
+  policies('read', 'Property'),
+  (req, res, next) => messController.getBillingSummary(req, res, next)
+);
+
+// Public / Resident: Get feedback and ratings for a mess
+router.get('/:propertyId/feedback', (req, res, next) =>
+  messController.getPropertyFeedback(req, res, next)
+);
+
+// Operator: Create announcement
+router.post(
+  '/:propertyId/announcements',
+  auth,
+  scope,
+  policies('update', 'Property'),
+  validate(CreateMessAnnouncementSchema),
+  (req, res, next) => messController.createAnnouncement(req, res, next)
+);
+
+// Public / Resident: Get announcements
+router.get('/:propertyId/announcements', (req, res, next) =>
+  messController.getAnnouncements(req, res, next)
+);
+
+// Operator: Log meal preparation & food wastage
+router.post(
+  '/:propertyId/wastage',
+  auth,
+  scope,
+  policies('update', 'Property'),
+  validate(CreateWastageLogSchema),
+  (req, res, next) => messController.recordWastageLog(req, res, next)
+);
+
+// Operator: View wastage logs
+router.get('/:propertyId/wastage', auth, scope, policies('read', 'Property'), (req, res, next) =>
+  messController.getWastageLogs(req, res, next)
+);
+
+// Operator: Operations dashboard KPIs
+router.get('/:propertyId/dashboard', auth, scope, policies('read', 'Property'), (req, res, next) =>
+  messController.getDashboardMetrics(req, res, next)
 );
 
 // Link mess to hostel/PG

@@ -405,3 +405,12 @@ export const CreateWastageLogSchema = z.object({
   wasteKg: z.number().nonnegative(),
   notes: z.string().max(500).optional(),
 });
+
+export const GenerateMessInvoiceSchema = z.object({
+  subscriptionId: z.string().uuid(),
+  billingMonth: z.string().regex(/^\d{4}-\d{2}$/),
+});
+
+export const PayMessInvoiceSchema = z.object({
+  upiUtr: z.string().min(6).max(30),
+});

@@ -201,6 +201,119 @@ export class MessController {
       next(err);
     }
   }
+
+  // --- Phase 6.9: Billing & Invoices ---
+  async generateInvoice(req, res, next) {
+    try {
+      const propertyId = req.params.propertyId;
+      const { subscriptionId, billingMonth } = req.body;
+      const invoice = await messService.generateMonthlyInvoice(
+        propertyId,
+        subscriptionId,
+        billingMonth
+      );
+      res.status(201).json({ message: 'Monthly mess invoice generated', invoice });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getBillingSummary(req, res, next) {
+    try {
+      const summary = await messService.getMessBillingSummary(
+        req.params.propertyId,
+        req.query.billingMonth
+      );
+      res.json({ summary });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getMyInvoices(req, res, next) {
+    try {
+      const invoices = await messService.getMyInvoices(req.user.id);
+      res.json({ invoices });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async payInvoice(req, res, next) {
+    try {
+      const { invoiceId } = req.params;
+      const { upiUtr } = req.body;
+      const invoice = await messService.payInvoice(invoiceId, req.user.id, upiUtr);
+      res.json({ message: 'Mess invoice marked as paid', invoice });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  // --- Phase 6.10: Feedback & Announcements ---
+  async recordFeedback(req, res, next) {
+    try {
+      const feedback = await messService.recordFeedback(req.user.id, req.body);
+      res.status(201).json({ message: 'Meal feedback submitted', feedback });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getPropertyFeedback(req, res, next) {
+    try {
+      const result = await messService.getPropertyFeedback(req.params.propertyId);
+      res.json(result);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async createAnnouncement(req, res, next) {
+    try {
+      const announcement = await messService.createAnnouncement(req.params.propertyId, req.body);
+      res.status(201).json({ message: 'Mess announcement published', announcement });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getAnnouncements(req, res, next) {
+    try {
+      const announcements = await messService.getAnnouncements(req.params.propertyId);
+      res.json({ announcements });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  // --- Phase 6.11: Wastage & Dashboard ---
+  async recordWastageLog(req, res, next) {
+    try {
+      const log = await messService.recordWastageLog(req.params.propertyId, req.body);
+      res.status(201).json({ message: 'Wastage entry recorded', log });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getWastageLogs(req, res, next) {
+    try {
+      const logs = await messService.getWastageLogs(req.params.propertyId);
+      res.json({ logs });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getDashboardMetrics(req, res, next) {
+    try {
+      const metrics = await messService.getMessDashboardMetrics(req.params.propertyId);
+      res.json(metrics);
+    } catch (err) {
+      next(err);
+    }
+  }
 }
 
 export const messController = new MessController();
