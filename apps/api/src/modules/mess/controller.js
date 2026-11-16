@@ -171,6 +171,36 @@ export class MessController {
       next(err);
     }
   }
+
+  async requestMealSkip(req, res, next) {
+    try {
+      const skip = await messService.requestMealSkip(req.user.id, req.body);
+      res.status(201).json({ message: 'Meal skip request approved', skip });
+    } catch (err) {
+      if (err.statusCode) {
+        return res.status(err.statusCode).json({ error: err.message });
+      }
+      next(err);
+    }
+  }
+
+  async getMySkips(req, res, next) {
+    try {
+      const skips = await messService.getMySkips(req.user.id);
+      res.json({ skips });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async getPropertySkips(req, res, next) {
+    try {
+      const skips = await messService.getPropertySkips(req.params.propertyId, req.query.date);
+      res.json({ skips });
+    } catch (err) {
+      next(err);
+    }
+  }
 }
 
 export const messController = new MessController();

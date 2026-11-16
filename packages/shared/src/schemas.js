@@ -345,7 +345,7 @@ export const CreateMealScanSchema = z.object({
 
 export const CreateMealSkipSchema = z.object({
   propertyId: z.string().uuid(),
-  subscriptionId: z.string().uuid(),
+  subscriptionId: z.string().uuid().optional(),
   skipDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD required'),
   mealType: z.enum(['BREAKFAST', 'LUNCH', 'SNACKS', 'DINNER', 'FULL_DAY']),
 });

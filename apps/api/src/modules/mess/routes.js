@@ -14,6 +14,7 @@ import {
   VerifySubscriptionPaymentSchema,
   CreateCouponTokenSchema,
   CreateMealScanSchema,
+  CreateMealSkipSchema,
 } from '@dormio/shared';
 
 const router = Router();
@@ -21,6 +22,14 @@ const router = Router();
 // Resident: My meal coupons / QR tokens
 router.get('/coupons/my-coupons', auth, (req, res, next) =>
   messController.getMyCoupons(req, res, next)
+);
+
+// Resident: List my meal skips
+router.get('/skips/my-skips', auth, (req, res, next) => messController.getMySkips(req, res, next));
+
+// Resident: Request meal skip with cutoff enforcement
+router.post('/skips', auth, validate(CreateMealSkipSchema), (req, res, next) =>
+  messController.requestMealSkip(req, res, next)
 );
 
 // Issue coupon / guest meal token
@@ -120,6 +129,11 @@ router.get(
   scope,
   policies('read', 'Property'),
   (req, res, next) => messController.getTodayScans(req, res, next)
+);
+
+// Operator / Kitchen Manager: View skips for kitchen forecast
+router.get('/:propertyId/skips', auth, scope, policies('read', 'Property'), (req, res, next) =>
+  messController.getPropertySkips(req, res, next)
 );
 
 // Link mess to hostel/PG

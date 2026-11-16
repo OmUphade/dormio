@@ -721,6 +721,155 @@ export class MessService {
   }
 
   /**
+   * Request a meal skip with cutoff enforcement and rebate calculation
+   */
+  async requestMealSkip(userId, data) {
+    const { propertyId, skipDate, mealType } = data;
+
+    // 1. Resolve active subscription
+    let subscriptionId = data.subscriptionId;
+    if (!subscriptionId) {
+      const [sub] = await db
+        .select()
+        .from(messSubscriptions)
+        .where(
+          and(
+            eq(messSubscriptions.propertyId, propertyId),
+            eq(messSubscriptions.userId, userId),
+            eq(messSubscriptions.status, 'ACTIVE')
+          )
+        )
+        .limit(1);
+
+      if (!sub) {
+        throw new Error('No active mess subscription found to apply meal skip');
+      }
+      subscriptionId = sub.id;
+    } else {
+      const [sub] = await db
+        .select()
+        .from(messSubscriptions)
+        .where(
+          and(
+            eq(messSubscriptions.id, subscriptionId),
+            eq(messSubscriptions.userId, userId),
+            eq(messSubscriptions.status, 'ACTIVE')
+          )
+        )
+        .limit(1);
+
+      if (!sub) {
+        throw new Error('Subscription not found or not currently active');
+      }
+    }
+
+    // 2. Check for duplicate skip request
+    const existingSkip = await db
+      .select()
+      .from(mealSkips)
+      .where(
+        and(
+          eq(mealSkips.propertyId, propertyId),
+          eq(mealSkips.userId, userId),
+          eq(mealSkips.skipDate, skipDate),
+          eq(mealSkips.mealType, mealType)
+        )
+      )
+      .limit(1);
+
+    if (existingSkip.length > 0) {
+      throw new Error(`Meal skip already recorded for ${mealType} on ${skipDate}`);
+    }
+
+    // 3. Fetch mess profile for timings & cutoff
+    const profileData = await this.getMessProfile(propertyId);
+    const profile = profileData?.profile || {};
+    const timings = profile.timings || {};
+    const cutoffHours = profile.skipCutoffHours !== undefined ? Number(profile.skipCutoffHours) : 4;
+    const baseRebatePaise =
+      profile.skipRebateAmountPaise !== undefined ? Number(profile.skipRebateAmountPaise) : 5000;
+
+    // 4. Calculate cutoff deadline
+    let mealStartTimeStr = '12:30';
+    if (mealType === 'BREAKFAST') mealStartTimeStr = timings?.breakfast?.start || '07:30';
+    else if (mealType === 'LUNCH') mealStartTimeStr = timings?.lunch?.start || '12:30';
+    else if (mealType === 'SNACKS') mealStartTimeStr = timings?.snacks?.start || '17:00';
+    else if (mealType === 'DINNER') mealStartTimeStr = timings?.dinner?.start || '19:30';
+    else if (mealType === 'FULL_DAY') mealStartTimeStr = timings?.breakfast?.start || '07:30';
+
+    const mealTargetTime = new Date(`${skipDate}T${mealStartTimeStr}:00`);
+    const cutoffDeadline = new Date(mealTargetTime.getTime() - cutoffHours * 60 * 60 * 1000);
+
+    if (new Date() > cutoffDeadline) {
+      const err = new Error(
+        `Skip cutoff deadline passed. Skips must be submitted at least ${cutoffHours} hours before meal start (${mealStartTimeStr})`
+      );
+      err.statusCode = 400;
+      throw err;
+    }
+
+    // 5. Compute rebate amount
+    const rebateAmountPaise = mealType === 'FULL_DAY' ? baseRebatePaise * 2 : baseRebatePaise;
+
+    // 6. Create meal skip record
+    const [skip] = await db
+      .insert(mealSkips)
+      .values({
+        propertyId,
+        subscriptionId,
+        userId,
+        skipDate,
+        mealType,
+        rebateAmountPaise,
+        status: 'APPROVED',
+      })
+      .returning();
+
+    return skip;
+  }
+
+  /**
+   * List meal skips for the current resident
+   */
+  async getMySkips(userId) {
+    const skips = await db
+      .select({
+        skip: mealSkips,
+        property: properties,
+      })
+      .from(mealSkips)
+      .innerJoin(properties, eq(mealSkips.propertyId, properties.id))
+      .where(eq(mealSkips.userId, userId))
+      .orderBy(sql`${mealSkips.createdAt} DESC`);
+
+    return skips;
+  }
+
+  /**
+   * List meal skips for a mess property (for kitchen prep forecast)
+   */
+  async getPropertySkips(propertyId, skipDate) {
+    const query = db
+      .select({
+        skip: mealSkips,
+        user: {
+          id: users.id,
+          fullName: users.fullName,
+        },
+      })
+      .from(mealSkips)
+      .innerJoin(users, eq(mealSkips.userId, users.id))
+      .where(
+        skipDate
+          ? and(eq(mealSkips.propertyId, propertyId), eq(mealSkips.skipDate, skipDate))
+          : eq(mealSkips.propertyId, propertyId)
+      )
+      .orderBy(sql`${mealSkips.createdAt} DESC`);
+
+    return await query;
+  }
+
+  /**
    * Save or replace weekly menu
    */
   async saveWeeklyMenu(propertyId, menus) {
