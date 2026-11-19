@@ -178,5 +178,37 @@ describe('Tenant Isolation & Public Leak Tests', () => {
       );
       expect(res.status).toBe(401);
     });
+
+    it('Notice creation requires authentication', async () => {
+      const res = await request(app).post('/api/v1/communication/notices').send({
+        propertyId: '11111111-2222-3333-4444-555555555555',
+        title: 'Unauthenticated Notice',
+        content: 'Content here',
+      });
+      expect(res.status).toBe(401);
+    });
+
+    it('Complaint submission requires authentication', async () => {
+      const res = await request(app).post('/api/v1/communication/complaints').send({
+        propertyId: '11111111-2222-3333-4444-555555555555',
+        category: 'ELECTRICAL',
+        title: 'Geyser broken',
+        description: 'Long description of problem',
+      });
+      expect(res.status).toBe(401);
+    });
+
+    it('Outpass request requires authentication', async () => {
+      const res = await request(app).post('/api/v1/communication/outpasses').send({
+        propertyId: '11111111-2222-3333-4444-555555555555',
+        stayId: '22222222-2222-4222-a222-222222222222',
+        departureTime: '2026-10-25T14:00:00Z',
+        expectedReturnTime: '2026-10-28T18:00:00Z',
+        destination: 'Mumbai',
+        reason: 'Diwali',
+        emergencyContactPhone: '+919822100112',
+      });
+      expect(res.status).toBe(401);
+    });
   });
 });

@@ -233,3 +233,81 @@ export const LateFeeType = {
   DAILY_FIXED: 'DAILY_FIXED',
   PERCENTAGE_DAILY: 'PERCENTAGE_DAILY',
 };
+
+export const NoticeCategory = {
+  GENERAL: 'GENERAL',
+  MAINTENANCE: 'MAINTENANCE',
+  DINING: 'DINING',
+  EVENT: 'EVENT',
+  EMERGENCY: 'EMERGENCY',
+  RULES: 'RULES',
+};
+
+export const AudienceType = {
+  ALL: 'ALL',
+  RESIDENTS: 'RESIDENTS',
+  STAFF: 'STAFF',
+  BLOCK: 'BLOCK',
+  FLOOR: 'FLOOR',
+};
+
+export const ComplaintCategory = {
+  PLUMBING: 'PLUMBING',
+  ELECTRICAL: 'ELECTRICAL',
+  CARPENTRY: 'CARPENTRY',
+  CLEANLINESS: 'CLEANLINESS',
+  INTERNET_WIFI: 'INTERNET_WIFI',
+  NOISE_SECURITY: 'NOISE_SECURITY',
+  MESS_FOOD: 'MESS_FOOD',
+  OTHER: 'OTHER',
+};
+
+export const ComplaintPriority = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT',
+};
+
+export const ComplaintStatus = {
+  OPEN: 'OPEN',
+  ASSIGNED: 'ASSIGNED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED',
+  REOPENED: 'REOPENED',
+};
+
+export const OutpassStatus = {
+  REQUESTED: 'REQUESTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  ACTIVE_OUT: 'ACTIVE_OUT',
+  RETURNED: 'RETURNED',
+  EXPIRED: 'EXPIRED',
+};
+
+export const ApprovalStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  NOT_REQUIRED: 'NOT_REQUIRED',
+};
+
+export const VisitorStatus = {
+  PRE_REGISTERED: 'PRE_REGISTERED',
+  CHECKED_IN: 'CHECKED_IN',
+  CHECKED_OUT: 'CHECKED_OUT',
+  DENIED: 'DENIED',
+  CANCELLED: 'CANCELLED',
+};
+
+export const NotificationType = {
+  NOTICE: 'NOTICE',
+  COMPLAINT: 'COMPLAINT',
+  RENT_DUE: 'RENT_DUE',
+  EMERGENCY: 'EMERGENCY',
+  OUTPASS: 'OUTPASS',
+  VISITOR: 'VISITOR',
+  GENERAL: 'GENERAL',
+};

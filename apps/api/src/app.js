@@ -31,6 +31,7 @@ import leadsRouter from './modules/leads/routes.js';
 import messRouter from './modules/mess/routes.js';
 import bookingsRouter from './modules/bookings/routes.js';
 import { paymentRoutes } from './modules/payments/routes.js';
+import { communicationRoutes } from './modules/communication/routes.js';
 
 export function createApp() {
   const app = express();
@@ -124,6 +125,7 @@ export function createApp() {
   v1Router.use('/mess', messRouter);
   v1Router.use('/bookings', bookingsRouter);
   v1Router.use('/payments', paymentRoutes);
+  v1Router.use('/communication', communicationRoutes);
 
   app.use('/api/v1', v1Router);
 

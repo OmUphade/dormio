@@ -17,6 +17,15 @@ import {
   DepositLedgerType,
   InvoiceType,
   LateFeeType,
+  NoticeCategory,
+  AudienceType,
+  ComplaintCategory,
+  ComplaintPriority,
+  ComplaintStatus,
+  OutpassStatus,
+  ApprovalStatus,
+  VisitorStatus,
+  NotificationType,
 } from './enums.js';
 
 export const PropertyKindSchema = z.nativeEnum(PropertyKind);
@@ -588,4 +597,125 @@ export const ImportBankStatementSchema = z.object({
   propertyId: z.string().uuid(),
   csvContent: z.string().min(10, 'CSV content is empty'),
   filename: z.string().default('bank-statement.csv'),
+});
+
+/**
+ * Phase 9: Communication & Complaints Schemas
+ */
+export const NoticeCategorySchema = z.nativeEnum(NoticeCategory);
+export const AudienceTypeSchema = z.nativeEnum(AudienceType);
+export const ComplaintCategorySchema = z.nativeEnum(ComplaintCategory);
+export const ComplaintPrioritySchema = z.nativeEnum(ComplaintPriority);
+export const ComplaintStatusSchema = z.nativeEnum(ComplaintStatus);
+export const OutpassStatusSchema = z.nativeEnum(OutpassStatus);
+export const ApprovalStatusSchema = z.nativeEnum(ApprovalStatus);
+export const VisitorStatusSchema = z.nativeEnum(VisitorStatus);
+export const NotificationTypeSchema = z.nativeEnum(NotificationType);
+
+export const CreateNoticeSchema = z.object({
+  propertyId: z.string().uuid(),
+  title: z.string().min(3).max(200),
+  content: z.string().min(5),
+  category: NoticeCategorySchema.default(NoticeCategory.GENERAL),
+  audienceType: AudienceTypeSchema.default(AudienceType.ALL),
+  targetAudienceId: z.string().optional(),
+  isPinned: z.boolean().default(false),
+  isEmergency: z.boolean().default(false),
+  expiresAt: z.string().optional(),
+  attachments: z.array(z.string()).default([]),
+  acknowledgmentRequired: z.boolean().default(false),
+});
+
+export const AcknowledgeNoticeSchema = z.object({
+  noticeId: z.string().uuid(),
+});
+
+export const SendNotificationSchema = z.object({
+  userId: z.string().uuid(),
+  propertyId: z.string().uuid().optional(),
+  type: NotificationTypeSchema,
+  title: z.string().min(2).max(150),
+  message: z.string().min(2).max(500),
+  channel: z.enum(['IN_APP', 'EMAIL', 'PUSH']).default('IN_APP'),
+  data: z.record(z.any()).optional(),
+});
+
+export const UpdateNotificationPreferencesSchema = z.object({
+  emailEnabled: z.boolean().optional(),
+  inAppEnabled: z.boolean().optional(),
+  emergencyOverride: z.boolean().optional(),
+  rentReminders: z.boolean().optional(),
+  noticeAlerts: z.boolean().optional(),
+  complaintUpdates: z.boolean().optional(),
+});
+
+export const CreateEmergencyAlertSchema = z.object({
+  propertyId: z.string().uuid(),
+  title: z.string().min(3).max(150),
+  message: z.string().min(5).max(500),
+  severity: z.enum(['HIGH', 'CRITICAL']).default('CRITICAL'),
+});
+
+export const CreateComplaintSchema = z.object({
+  propertyId: z.string().uuid(),
+  stayId: z.string().uuid().optional(),
+  category: ComplaintCategorySchema,
+  title: z.string().min(3).max(150),
+  description: z.string().min(10).max(1000),
+  priority: ComplaintPrioritySchema.default(ComplaintPriority.MEDIUM),
+  photos: z.array(z.string()).default([]),
+});
+
+export const AssignComplaintSchema = z.object({
+  assignedToUserId: z.string().uuid(),
+  slaHours: z.number().int().positive().default(48),
+});
+
+export const UpdateComplaintStatusSchema = z.object({
+  status: ComplaintStatusSchema,
+  resolutionNotes: z.string().max(1000).optional(),
+  resolutionProofPhotos: z.array(z.string()).optional(),
+});
+
+export const AddComplaintCommentSchema = z.object({
+  comment: z.string().min(1).max(500),
+  isInternal: z.boolean().default(false),
+});
+
+export const ComplaintFeedbackSchema = z.object({
+  rating: z.number().int().min(1).max(5),
+  feedback: z.string().max(500).optional(),
+});
+
+export const ReopenComplaintSchema = z.object({
+  reason: z.string().min(5).max(500),
+});
+
+export const CreateOutpassRequestSchema = z.object({
+  propertyId: z.string().uuid(),
+  stayId: z.string().uuid(),
+  departureTime: z.string(),
+  expectedReturnTime: z.string(),
+  destination: z.string().min(3).max(200),
+  reason: z.string().min(3).max(300),
+  emergencyContactPhone: z.string().regex(/^\+?[1-9]\d{9,14}$/, 'Invalid phone number format'),
+});
+
+export const OutpassApprovalSchema = z.object({
+  decision: z.enum(['APPROVED', 'REJECTED']),
+  notes: z.string().max(300).optional(),
+});
+
+export const CreateVisitorPreRegistrationSchema = z.object({
+  propertyId: z.string().uuid(),
+  stayId: z.string().uuid(),
+  visitorName: z.string().min(2).max(100),
+  visitorPhone: z.string().regex(/^\+?[1-9]\d{9,14}$/, 'Invalid phone number format'),
+  purpose: z.string().min(3).max(200),
+  plannedArrivalTime: z.string(),
+  plannedDepartureTime: z.string(),
+});
+
+export const UpdateVisitorStatusSchema = z.object({
+  status: VisitorStatusSchema,
 });

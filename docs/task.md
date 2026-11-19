@@ -159,18 +159,18 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 8.8 Bank-statement CSV import + auto-match by UTR/amount
 - ✅ 8.9 Financial reports and CSV export
 
-## Phase 9: Communication & Complaints (0/10)
+## Phase 9: Communication & Complaints (10/10)
 
-- ⬜ 9.1 Notice board: CRUD, audience targeting, attachments, pin/expiry 🅱
-- ⬜ 9.2 Circulars with read-acknowledgment tracking
-- ⬜ 9.3 Notification service (in-app, email; preferences; templates; retries) 🅱
-- ⬜ 9.4 Emergency alerts (broadcast, SSE, banner, acknowledge)
-- ⬜ 9.5 Complaint creation with photos, categories, priority 🅱
-- ⬜ 9.6 Complaint workflow: assign, status, comments, SLA timers, escalation 🅱
-- ⬜ 9.7 Maintenance staff view (assigned tickets, proof photo)
-- ⬜ 9.8 Resolution feedback, reopen flow, complaint analytics
-- ⬜ 9.9 Outpass / leave with manager and guardian approval
-- ⬜ 9.10 Visitor pre-registration (resident side)
+- ✅ 9.1 Notice board: CRUD, audience targeting, attachments, pin/expiry 🅱
+- ✅ 9.2 Circulars with read-acknowledgment tracking
+- ✅ 9.3 Notification service (in-app, email; preferences; templates; retries) 🅱
+- ✅ 9.4 Emergency alerts (broadcast, SSE, banner, acknowledge)
+- ✅ 9.5 Complaint creation with photos, categories, priority 🅱
+- ✅ 9.6 Complaint workflow: assign, status, comments, SLA timers, escalation 🅱
+- ✅ 9.7 Maintenance staff view (assigned tickets, proof photo)
+- ✅ 9.8 Resolution feedback, reopen flow, complaint analytics
+- ✅ 9.9 Outpass / leave with manager and guardian approval
+- ✅ 9.10 Visitor pre-registration (resident side)
 
 ## Phase 10: Security, Entry/Exit & CCTV (optional module) (0/11)
 
