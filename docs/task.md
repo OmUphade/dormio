@@ -135,17 +135,17 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 6.11 Mess manager dashboard (meal counts, revenue, feedback, wastage log)
 - ✅ 6.12 Link mess to hostel/PG: residents see and subscribe from My Stay
 
-## Phase 7: Booking & Stay Lifecycle (0/9)
+## Phase 7: Booking & Stay Lifecycle (9/9)
 
-- ⬜ 7.1 Booking request flow (unit/bed, move-in date, token amount) 🅱
-- ⬜ 7.2 Owner approve / waitlist / reject with reason 🅱
-- ⬜ 7.3 Token payment via UPI (uses Phase 8 UPI flow)
-- ⬜ 7.4 Bed allotment + agreement PDF 🅱
-- ⬜ 7.5 Check-in checklist and resident activation 🅱
-- ⬜ 7.6 **My Stay hub**: rent, notices, complaints, QR pass, rules 🅱
-- ⬜ 7.7 Transfer, notice period, vacate/check-out, deposit refund
-- ⬜ 7.8 Cancellation and refund policy rules per property
-- ⬜ 7.9 Booking history and rebook
+- ✅ 7.1 Booking request flow (unit/bed, move-in date, token amount) 🅱
+- ✅ 7.2 Owner approve / waitlist / reject with reason 🅱
+- ✅ 7.3 Token payment via UPI (uses Phase 8 UPI flow)
+- ✅ 7.4 Bed allotment + agreement PDF 🅱
+- ✅ 7.5 Check-in checklist and resident activation 🅱
+- ✅ 7.6 **My Stay hub**: rent, notices, complaints, QR pass, rules 🅱
+- ✅ 7.7 Transfer, notice period, vacate/check-out, deposit refund
+- ✅ 7.8 Cancellation and refund policy rules per property
+- ✅ 7.9 Booking history and rebook
 
 ## Phase 8: Rent & Payments (UPI-direct) (0/9)
 

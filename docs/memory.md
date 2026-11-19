@@ -2,7 +2,7 @@
 
 > The living brain of the project. Agents read this **first** every session and update it **last**. Keep it short and factual; archive old detail.
 
-**Last updated:** 2026-10-09 | **Updated by:** Session closeout (/end-session)
+**Last updated:** 2026-11-20 | **Updated by:** Agent closeout (Phase 7 completion)
 
 ---
 
@@ -11,13 +11,13 @@
 | Item           | Value                                                                                                                                             |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Product        | **Dormio**: marketplace (find hostel/PG/mess by area) + stay manager (rent, complaints, notices, meals) + operator console (owners, institutions) |
-| Current phase  | Phase 6 Complete (Mess Marketplace & Management) / Next: Phase 7 (Booking & Stay Lifecycle)                                                       |
-| Progress       | 76 / 149 tasks (51%)                                                                                                                              |
-| Active task    | Phase 6 Complete (all 12 tasks 6.1-6.12 finished)                                                                                                 |
-| Next task      | Phase 7: Task 7.1: Booking request flow (unit/bed, move-in date, token amount)                                                                    |
+| Current phase  | Phase 7 Complete (Booking & Stay Lifecycle) / Next: Phase 8 (Rent & Payments (UPI-direct))                                                        |
+| Progress       | 85 / 149 tasks (57%)                                                                                                                              |
+| Active task    | Ready for Phase 8 (8.1 Fee structures + recurring monthly rent invoices + deposits)                                                               |
+| Next task      | Phase 8: Task 8.1: Fee structures + recurring monthly rent invoices + deposits                                                                    |
 | Release target | Alpha "Find" = Phases 1–5 (Fully Achieved & Verified)                                                                                             |
 | Blocker        | None                                                                                                                                              |
-| Repo state     | Monorepo active, apps/web with 24 static pages, apps/api with 90 passing tests across 18 test suites, CI gate checks clean                        |
+| Repo state     | Monorepo active, apps/web with 24 static pages, apps/api with 109 passing tests across 19 test suites, CI gate checks clean                       |
 | Deployed?      | No                                                                                                                                                |
 
 ---
@@ -86,11 +86,13 @@
 | 2026-11-16 | 6.11     | Mess manager operations dashboard (/manage/mess) with live prep forecast, food wastage logging, and telemetry                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | 2026-11-16 | 6.12     | Hostel-mess linking API and resident My Stay (/stay) integrated dining hub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
+| 2026-11-20 | 7.1–7.9 | Implemented Phase 7 Booking & Stay Lifecycle: Bookings and Stays schemas with unique idempotencyKey index, 9 API endpoints (request, owner decision, token payment, bed allotment transaction, resident activation checklist, stay hub, room transfer, vacate & deposit refund transaction, cancellation rules engine), My Stay hub UI (P-04f) with live dining, QR gate pass, house rules, and rental agreement download, 16 unit tests, and 9 multi-tenant isolation tests (109 tests passing) |
+
 ## 4. In Progress
 
-| Task | Started | State | Next step                                    |
-| ---- | ------- | ----- | -------------------------------------------- |
-| —    | —       | Idle  | Ready for Phase 7 (7.1 Booking request flow) |
+| Task | Started | State | Next step                                                                   |
+| ---- | ------- | ----- | --------------------------------------------------------------------------- |
+| —    | —       | Idle  | Ready for Phase 8 (8.1 Fee structures + recurring rent invoices + deposits) |
 
 ## 5. Changes Log
 
