@@ -154,5 +154,29 @@ describe('Tenant Isolation & Public Leak Tests', () => {
       const res = await request(app).get('/api/v1/bookings/stay-hub');
       expect(res.status).toBe(401);
     });
+
+    it('Payment UTR submission requires valid authentication', async () => {
+      const res = await request(app).post('/api/v1/payments/submit-utr').send({
+        propertyId: '11111111-2222-3333-4444-555555555555',
+        invoiceId: '22222222-2222-4222-a222-222222222222',
+        upiUtr: '428819203941',
+        amountPaise: 850000,
+      });
+      expect(res.status).toBe(401);
+    });
+
+    it('Staff verification queue requires authentication', async () => {
+      const res = await request(app).get(
+        '/api/v1/payments/verification-queue/11111111-2222-3333-4444-555555555555'
+      );
+      expect(res.status).toBe(401);
+    });
+
+    it('Dues summary requires authentication', async () => {
+      const res = await request(app).get(
+        '/api/v1/payments/dues-summary/11111111-2222-3333-4444-555555555555'
+      );
+      expect(res.status).toBe(401);
+    });
   });
 });

@@ -12,6 +12,11 @@ import {
   InvoiceStatus,
   GateStatus,
   FeatureFlag,
+  PaymentMethod,
+  VerificationMethod,
+  DepositLedgerType,
+  InvoiceType,
+  LateFeeType,
 } from './enums.js';
 
 export const PropertyKindSchema = z.nativeEnum(PropertyKind);
@@ -487,4 +492,100 @@ export const UpdateBookingPoliciesSchema = z.object({
     .optional(),
   checkInRequirements: z.array(z.string()).optional(),
   agreementTemplate: z.string().optional(),
+});
+
+/**
+ * Phase 8: Rent, Payments & Ledger Schemas
+ */
+export const PaymentMethodSchema = z.nativeEnum(PaymentMethod);
+export const VerificationMethodSchema = z.nativeEnum(VerificationMethod);
+export const DepositLedgerTypeSchema = z.nativeEnum(DepositLedgerType);
+export const InvoiceTypeSchema = z.nativeEnum(InvoiceType);
+export const LateFeeTypeSchema = z.nativeEnum(LateFeeType);
+
+export const CreateFeeStructureSchema = z.object({
+  propertyId: z.string().uuid(),
+  billingCycleDay: z.number().int().min(1).max(28).default(1),
+  dueDayOfMonth: z.number().int().min(1).max(28).default(5),
+  gracePeriodDays: z.number().int().min(0).max(30).default(3),
+  lateFeeType: LateFeeTypeSchema.default(LateFeeType.FIXED),
+  lateFeeAmountPaise: MoneyPaiseSchema.default(10000), // ₹100
+  lateFeeDailyPaise: MoneyPaiseSchema.default(5000), // ₹50/day
+  lateFeeMaxCapPaise: MoneyPaiseSchema.default(50000), // ₹500
+  defaultUtilityPaise: MoneyPaiseSchema.default(0),
+  defaultMaintenancePaise: MoneyPaiseSchema.default(0),
+});
+
+export const GenerateMonthlyInvoicesSchema = z.object({
+  propertyId: z.string().uuid(),
+  billingMonth: z.string().regex(/^\d{4}-\d{2}$/, 'Must be YYYY-MM format'),
+  dueDate: z.string().optional(),
+});
+
+export const CreateInvoiceSchema = z.object({
+  propertyId: z.string().uuid(),
+  stayId: z.string().uuid().optional(),
+  userId: z.string().uuid(),
+  roomId: z.string().uuid().optional(),
+  bedId: z.string().uuid().optional(),
+  type: InvoiceTypeSchema.default(InvoiceType.RENT),
+  billingMonth: z.string().regex(/^\d{4}-\d{2}$/, 'Must be YYYY-MM format'),
+  baseRentPaise: MoneyPaiseSchema,
+  utilityChargesPaise: MoneyPaiseSchema.default(0),
+  maintenancePaise: MoneyPaiseSchema.default(0),
+  discountPaise: MoneyPaiseSchema.default(0),
+  dueDate: z.string(),
+  itemizedBreakdown: z.record(z.any()).optional(),
+});
+
+export const UpsertPropertyUpiConfigSchema = z.object({
+  propertyId: z.string().uuid(),
+  upiId: z.string().regex(/^[\w.\-_]{2,256}@[a-zA-Z]{2,64}$/, 'Invalid UPI ID / VPA format'),
+  payeeName: z.string().min(2).max(100),
+  merchantCode: z.string().optional(),
+  accountNumber: z.string().optional(),
+  ifsc: z.string().optional(),
+});
+
+export const SubmitPaymentUtrSchema = z.object({
+  propertyId: z.string().uuid(),
+  invoiceId: z.string().uuid(),
+  upiUtr: z.string().regex(/^\d{12}$/, 'UTR must be exactly 12 digits'),
+  amountPaise: MoneyPaiseSchema,
+  payerUpiId: z.string().optional(),
+  proofImageUrl: z.string().optional(),
+});
+
+export const VerifyPaymentSchema = z.object({
+  notes: z.string().max(500).optional(),
+});
+
+export const RejectPaymentSchema = z.object({
+  reason: z.string().min(3).max(500),
+});
+
+export const RecordOfflinePaymentSchema = z.object({
+  propertyId: z.string().uuid(),
+  invoiceId: z.string().uuid(),
+  stayId: z.string().uuid().optional(),
+  userId: z.string().uuid(),
+  amountPaise: MoneyPaiseSchema,
+  paymentMethod: z.enum(['CASH', 'BANK_TRANSFER', 'CHEQUE']),
+  referenceNumber: z.string().max(100).optional(),
+  notes: z.string().max(500).optional(),
+});
+
+export const AddDepositLedgerEntrySchema = z.object({
+  propertyId: z.string().uuid(),
+  stayId: z.string().uuid(),
+  userId: z.string().uuid(),
+  entryType: DepositLedgerTypeSchema,
+  amountPaise: MoneyPaiseSchema,
+  description: z.string().min(3).max(300),
+});
+
+export const ImportBankStatementSchema = z.object({
+  propertyId: z.string().uuid(),
+  csvContent: z.string().min(10, 'CSV content is empty'),
+  filename: z.string().default('bank-statement.csv'),
 });

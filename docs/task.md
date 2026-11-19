@@ -147,17 +147,17 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 7.8 Cancellation and refund policy rules per property
 - ✅ 7.9 Booking history and rebook
 
-## Phase 8: Rent & Payments (UPI-direct) (0/9)
+## Phase 8: Rent & Payments (UPI-direct) (9/9)
 
-- ⬜ 8.1 Fee structures + recurring monthly rent invoices + deposits 🅱
-- ⬜ 8.2 UPI config per owner + QR + "Pay with UPI app" deep link
-- ⬜ 8.3 UTR submission + staff verification queue + duplicate-UTR protection 🅱
-- ⬜ 8.4 Offline payment recording (cash/bank) 🅱
-- ⬜ 8.5 PDF receipts and invoice download 🅱
-- ⬜ 8.6 Dues dashboard + automated reminders (BullMQ)
-- ⬜ 8.7 Late-fee rules engine + deposit ledger (append-only) with unit tests
-- ⬜ 8.8 Bank-statement CSV import + auto-match by UTR/amount
-- ⬜ 8.9 Financial reports and CSV export
+- ✅ 8.1 Fee structures + recurring monthly rent invoices + deposits 🅱
+- ✅ 8.2 UPI config per owner + QR + "Pay with UPI app" deep link
+- ✅ 8.3 UTR submission + staff verification queue + duplicate-UTR protection 🅱
+- ✅ 8.4 Offline payment recording (cash/bank) 🅱
+- ✅ 8.5 PDF receipts and invoice download 🅱
+- ✅ 8.6 Dues dashboard + automated reminders (BullMQ)
+- ✅ 8.7 Late-fee rules engine + deposit ledger (append-only) with unit tests
+- ✅ 8.8 Bank-statement CSV import + auto-match by UTR/amount
+- ✅ 8.9 Financial reports and CSV export
 
 ## Phase 9: Communication & Complaints (0/10)
 

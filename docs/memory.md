@@ -11,13 +11,13 @@
 | Item           | Value                                                                                                                                             |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Product        | **Dormio**: marketplace (find hostel/PG/mess by area) + stay manager (rent, complaints, notices, meals) + operator console (owners, institutions) |
-| Current phase  | Phase 7 Complete (Booking & Stay Lifecycle) / Next: Phase 8 (Rent & Payments (UPI-direct))                                                        |
-| Progress       | 85 / 149 tasks (57%)                                                                                                                              |
-| Active task    | Ready for Phase 8 (8.1 Fee structures + recurring monthly rent invoices + deposits)                                                               |
-| Next task      | Phase 8: Task 8.1: Fee structures + recurring monthly rent invoices + deposits                                                                    |
+| Current phase  | Phase 8 Complete (Rent & Payments (UPI-direct)) / Next: Phase 9 (Communication & Complaints)                                                      |
+| Progress       | 94 / 149 tasks (63%)                                                                                                                              |
+| Active task    | Ready for Phase 9 (9.1 Notice board CRUD, audience targeting, attachments, pin/expiry)                                                            |
+| Next task      | Phase 9: Task 9.1: Notice board: CRUD, audience targeting, attachments, pin/expiry                                                                |
 | Release target | Alpha "Find" = Phases 1–5 (Fully Achieved & Verified)                                                                                             |
 | Blocker        | None                                                                                                                                              |
-| Repo state     | Monorepo active, apps/web with 24 static pages, apps/api with 109 passing tests across 19 test suites, CI gate checks clean                       |
+| Repo state     | Monorepo active, apps/web with 25 static pages, apps/api with 132 passing tests across 20 test suites, CI gate checks clean                       |
 | Deployed?      | No                                                                                                                                                |
 
 ---
@@ -87,12 +87,13 @@
 | 2026-11-16 | 6.12     | Hostel-mess linking API and resident My Stay (/stay) integrated dining hub                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 | 2026-11-20 | 7.1–7.9 | Implemented Phase 7 Booking & Stay Lifecycle: Bookings and Stays schemas with unique idempotencyKey index, 9 API endpoints (request, owner decision, token payment, bed allotment transaction, resident activation checklist, stay hub, room transfer, vacate & deposit refund transaction, cancellation rules engine), My Stay hub UI (P-04f) with live dining, QR gate pass, house rules, and rental agreement download, 16 unit tests, and 9 multi-tenant isolation tests (109 tests passing) |
+| 2026-11-20 | 8.1–8.9 | Implemented Phase 8 Rent & Payments (UPI-direct): Fee structures & recurring monthly rent invoices, per-owner UPI VPA, dynamic NPCI UPI QR (SVG) & upi:// deep links, UTR submission with unique(property_id, utr) index, staff verification queue (payments never marked paid from resident claim/screenshot alone), offline cash/bank payment recording, printable PDF receipts and invoice downloads, dues dashboard & BullMQ reminders, late-fee rules engine (grace period, daily rate, cap), append-only immutable deposit ledger, bank-statement CSV import with UTR auto-match, financial reports and RFC-4180 CSV export, Rent Ledger UI (P-04g) at /stay/rent, 20 unit tests, and 12 multi-tenant isolation tests (132 tests passing) |
 
 ## 4. In Progress
 
-| Task | Started | State | Next step                                                                   |
-| ---- | ------- | ----- | --------------------------------------------------------------------------- |
-| —    | —       | Idle  | Ready for Phase 8 (8.1 Fee structures + recurring rent invoices + deposits) |
+| Task | Started | State | Next step                                                                  |
+| ---- | ------- | ----- | -------------------------------------------------------------------------- |
+| —    | —       | Idle  | Ready for Phase 9 (9.1 Notice board CRUD, audience targeting, attachments) |
 
 ## 5. Changes Log
 
