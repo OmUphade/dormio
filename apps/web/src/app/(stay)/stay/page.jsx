@@ -32,6 +32,10 @@ export default function MyStayPage() {
   const [rateRating, setRateRating] = useState(5);
   const [rateComment, setRateComment] = useState('');
   const [rateSubmitted, setRateSubmitted] = useState(false);
+  const [showVacateModal, setShowVacateModal] = useState(false);
+  const [vacateDate, setVacateDate] = useState('');
+  const [vacateReason, setVacateReason] = useState('');
+  const [vacateSubmitted, setVacateSubmitted] = useState(false);
 
   // Mock resident & stay data
   const resident = {
@@ -72,6 +76,15 @@ export default function MyStayPage() {
     setTimeout(() => {
       setShowRateModal(false);
       setRateSubmitted(false);
+    }, 1500);
+  };
+
+  const handleVacateSubmit = (e) => {
+    e.preventDefault();
+    setVacateSubmitted(true);
+    setTimeout(() => {
+      setShowVacateModal(false);
+      setVacateSubmitted(false);
     }, 1500);
   };
 
@@ -288,6 +301,42 @@ export default function MyStayPage() {
                 </div>
               </div>
             </div>
+
+            {/* House Rules & Stay Policies */}
+            <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 className="text-sm font-bold text-foreground">House Rules & Curfew</h3>
+              <ul className="space-y-2 text-xs text-muted-foreground">
+                <li className="flex items-start gap-2">
+                  <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                  <span>Curfew: Gate closes strictly at 10:00 PM on weekdays.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <User className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                  <span>Visitors: Allowed in common lounge only (08:00 AM - 08:00 PM).</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <span>Quiet Hours: 11:00 PM - 06:00 AM in all corridors.</span>
+                </li>
+              </ul>
+              <div className="pt-2 border-t border-border flex items-center justify-between text-xs">
+                <a
+                  href="/docs/agreements/AGR-SAMPLE.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-primary font-semibold hover:underline"
+                >
+                  Download Agreement PDF ↓
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowVacateModal(true)}
+                  className="text-muted-foreground hover:text-foreground font-medium"
+                >
+                  Vacate Notice
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </main>
@@ -487,6 +536,88 @@ export default function MyStayPage() {
                     className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-xs font-semibold hover:opacity-90"
                   >
                     Submit Feedback
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Vacate Notice Modal */}
+      {showVacateModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 p-4">
+          <div className="bg-card border border-border rounded-2xl max-w-md w-full p-6 space-y-5 shadow-xl">
+            <div className="flex items-center justify-between pb-3 border-b border-border">
+              <h3 className="text-base font-bold text-foreground">Serve Vacate Notice</h3>
+              <button
+                type="button"
+                onClick={() => setShowVacateModal(false)}
+                className="text-xs text-muted-foreground hover:text-foreground"
+              >
+                ✕
+              </button>
+            </div>
+
+            {vacateSubmitted ? (
+              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-center space-y-2 text-emerald-800">
+                <CheckCircle className="w-8 h-8 mx-auto text-emerald-600" />
+                <div className="text-sm font-bold">Notice Submitted</div>
+                <p className="text-xs">
+                  Your vacate notice has been served to the hostel management. Deposit refund
+                  inspection will be scheduled on your vacate date.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleVacateSubmit} className="space-y-4">
+                <div className="p-3 bg-muted/50 border border-border rounded-xl text-xs space-y-1">
+                  <div className="font-semibold text-foreground">Policy: 30-Day Notice Period</div>
+                  <p className="text-muted-foreground">
+                    Serving notice ahead of time ensures full security deposit return minus utility
+                    dues.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-foreground mb-1">
+                    Planned Move-out Date
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={vacateDate}
+                    onChange={(e) => setVacateDate(e.target.value)}
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-foreground mb-1">
+                    Reason for Move-out
+                  </label>
+                  <textarea
+                    rows={3}
+                    required
+                    value={vacateReason}
+                    onChange={(e) => setVacateReason(e.target.value)}
+                    placeholder="e.g. Completed academic semester, moving to new college..."
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-border bg-background text-foreground"
+                  />
+                </div>
+
+                <div className="flex items-center justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowVacateModal(false)}
+                    className="px-4 py-2 border border-border rounded-lg text-xs font-semibold text-foreground hover:bg-muted"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-xs font-semibold hover:opacity-90"
+                  >
+                    Submit Vacate Notice
                   </button>
                 </div>
               </form>

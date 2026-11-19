@@ -29,6 +29,7 @@ import geocodingRouter from './modules/geocoding/routes.js';
 import searchRouter from './modules/search/routes.js';
 import leadsRouter from './modules/leads/routes.js';
 import messRouter from './modules/mess/routes.js';
+import bookingsRouter from './modules/bookings/routes.js';
 
 export function createApp() {
   const app = express();
@@ -120,6 +121,7 @@ export function createApp() {
   v1Router.use('/search', searchRouter);
   v1Router.use('/leads', leadsRouter);
   v1Router.use('/mess', messRouter);
+  v1Router.use('/bookings', bookingsRouter);
 
   app.use('/api/v1', v1Router);
 

@@ -108,5 +108,51 @@ describe('Tenant Isolation & Public Leak Tests', () => {
       // Admin has universal read access
       expect([200, 500]).toContain(res.status);
     });
+
+    it('Booking operator endpoints reject unauthenticated seekers from viewing property bookings', async () => {
+      const seekerToken = await signAccessToken({
+        sub: 'user-seeker-888',
+        email: 'seeker888@example.com',
+        role: 'SEEKER',
+        fullName: 'Seeker Guest',
+      });
+
+      const res = await request(app)
+        .get('/api/v1/bookings/properties/11111111-2222-3333-4444-555555555555')
+        .set('Authorization', `Bearer ${seekerToken}`)
+        .set('x-property-id', '11111111-2222-3333-4444-555555555555');
+
+      expect(res.status).toBe(403);
+      expect(res.body.title).toBe('Forbidden');
+    });
+
+    it('Bed allotment rejects non-manager / non-owner roles', async () => {
+      const residentToken = await signAccessToken({
+        sub: 'user-res-303',
+        email: 'res303@example.com',
+        role: 'SEEKER',
+        fullName: 'Resident User',
+      });
+
+      const res = await request(app)
+        .post(
+          '/api/v1/bookings/properties/11111111-2222-3333-4444-555555555555/bookings/22222222-2222-2222-2222-222222222222/allot'
+        )
+        .set('Authorization', `Bearer ${residentToken}`)
+        .set('x-property-id', '11111111-2222-3333-4444-555555555555')
+        .set('x-property-role', 'RESIDENT')
+        .send({
+          roomId: '33333333-3333-3333-3333-333333333333',
+          bedId: '44444444-4444-4444-4444-444444444444',
+        });
+
+      expect(res.status).toBe(403);
+      expect(res.body.title).toBe('Forbidden');
+    });
+
+    it('Stay hub requires valid authentication', async () => {
+      const res = await request(app).get('/api/v1/bookings/stay-hub');
+      expect(res.status).toBe(401);
+    });
   });
 });

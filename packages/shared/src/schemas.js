@@ -414,3 +414,77 @@ export const GenerateMessInvoiceSchema = z.object({
 export const PayMessInvoiceSchema = z.object({
   upiUtr: z.string().min(6).max(30),
 });
+
+// --- Phase 7: Booking & Stay Lifecycle Schemas ---
+
+export const CreateBookingRequestSchema = z.object({
+  propertyId: z.string().uuid(),
+  roomId: z.string().uuid(),
+  bedId: z.string().uuid().optional(),
+  moveInDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  durationMonths: z.number().int().min(1).max(36).default(11),
+  idempotencyKey: z.string().min(6).max(100).optional(),
+  notes: z.string().max(500).optional(),
+});
+
+export const BookingDecisionSchema = z.object({
+  decision: z.enum(['APPROVE', 'WAITLIST', 'REJECT']),
+  rejectionReason: z.string().max(300).optional(),
+});
+
+export const SubmitTokenPaymentSchema = z.object({
+  upiUtr: z.string().min(6).max(30),
+});
+
+export const VerifyTokenPaymentSchema = z.object({
+  approved: z.boolean(),
+  notes: z.string().max(300).optional(),
+});
+
+export const AllotBedSchema = z.object({
+  roomId: z.string().uuid(),
+  bedId: z.string().uuid(),
+  agreementUrl: z.string().optional(),
+  idempotencyKey: z.string().min(6).max(100).optional(),
+});
+
+export const CheckInChecklistSchema = z.object({
+  keysHanded: z.boolean().default(true),
+  roomInventoryVerified: z.boolean().default(true),
+  cleanlinessAccepted: z.boolean().default(true),
+  meterReading: z.string().max(100).optional(),
+  conditionNotes: z.string().max(500).optional(),
+});
+
+export const StayTransferRequestSchema = z.object({
+  targetRoomId: z.string().uuid(),
+  targetBedId: z.string().uuid().optional(),
+  reason: z.string().min(5).max(300),
+});
+
+export const VacateNoticeSchema = z.object({
+  vacateDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  reason: z.string().min(5).max(300),
+});
+
+export const DepositRefundSettlementSchema = z.object({
+  deductionsPaise: z.number().int().nonnegative().default(0),
+  deductionNotes: z.string().max(300).optional(),
+  refundUtr: z.string().min(6).max(30),
+});
+
+export const UpdateBookingPoliciesSchema = z.object({
+  tokenAmountPaise: z.number().int().positive().optional(),
+  noticePeriodDays: z.number().int().positive().optional(),
+  lockInPeriodMonths: z.number().int().nonnegative().optional(),
+  cancellationRules: z
+    .array(
+      z.object({
+        daysBeforeMoveIn: z.number().int().nonnegative(),
+        refundPercentage: z.number().min(0).max(100),
+      })
+    )
+    .optional(),
+  checkInRequirements: z.array(z.string()).optional(),
+  agreementTemplate: z.string().optional(),
+});
