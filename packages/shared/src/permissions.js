@@ -29,6 +29,8 @@ export const Subjects = {
   INVITE: 'Invite',
   CCTV: 'CCTV',
   INCIDENT: 'Incident',
+  REVIEW: 'Review',
+  MODERATION: 'Moderation',
 };
 
 /**
@@ -88,6 +90,7 @@ export const PermissionRules = {
     { action: Actions.MANAGE, subject: Subjects.INVITE },
     { action: Actions.MANAGE, subject: Subjects.CCTV },
     { action: Actions.MANAGE, subject: Subjects.INCIDENT },
+    { action: Actions.MANAGE, subject: Subjects.REVIEW },
     { action: Actions.READ, subject: Subjects.AUDIT },
   ],
   [`PROP_${PropertyRole.MANAGER}`]: [
@@ -102,6 +105,7 @@ export const PermissionRules = {
     { action: Actions.MANAGE, subject: Subjects.INVITE },
     { action: Actions.MANAGE, subject: Subjects.CCTV },
     { action: Actions.MANAGE, subject: Subjects.INCIDENT },
+    { action: Actions.MANAGE, subject: Subjects.REVIEW },
   ],
   [`PROP_${PropertyRole.ACCOUNTANT}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },
@@ -143,11 +147,15 @@ export const PermissionRules = {
     { action: Actions.READ, subject: Subjects.GATE },
     { action: Actions.CREATE, subject: Subjects.INCIDENT },
     { action: Actions.READ, subject: Subjects.INCIDENT },
+    { action: Actions.CREATE, subject: Subjects.REVIEW },
+    { action: Actions.READ, subject: Subjects.REVIEW },
   ],
   [`PROP_${PropertyRole.SUBSCRIBER}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },
     { action: Actions.READ, subject: Subjects.MESS },
     { action: Actions.READ, subject: Subjects.PAYMENT },
+    { action: Actions.CREATE, subject: Subjects.REVIEW },
+    { action: Actions.READ, subject: Subjects.REVIEW },
   ],
   [`PROP_${PropertyRole.GUARDIAN}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },

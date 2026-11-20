@@ -121,6 +121,12 @@ describe('Alpha Acceptance End-to-End Scenario', () => {
 
   it('Step 3: Authenticated seeker submits lead enquiry and schedules physical visit', async () => {
     // 3a. Submit enquiry
+    vi.spyOn(db, 'select').mockReturnValueOnce({
+      from: () => ({
+        where: async () => [],
+      }),
+    });
+
     vi.spyOn(db, 'insert').mockReturnValueOnce({
       values: () => ({
         returning: async () => [

@@ -89,7 +89,8 @@ export class SearchService {
     } else if (sort === 'price_desc') {
       orderByClause = desc(listings.minRentPaise);
     } else if (sort === 'rating') {
-      orderByClause = desc(listings.ratingAvg);
+      // Bayesian weighted rating: Prior C=5, Mean=4.0 (scaled x10 = 40)
+      orderByClause = sql`((200 + ${listings.ratingAvg} * ${listings.ratingCount}) / (5 + ${listings.ratingCount})) DESC`;
     }
 
     const rows = await db

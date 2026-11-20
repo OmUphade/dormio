@@ -374,3 +374,37 @@ export const IncidentStatus = {
   RESOLVED: 'RESOLVED',
   DISMISSED: 'DISMISSED',
 };
+
+export const ReviewType = {
+  STAY: 'STAY',
+  MESS: 'MESS',
+};
+
+export const ReviewStatus = {
+  PUBLISHED: 'PUBLISHED',
+  FLAGGED: 'FLAGGED',
+  HIDDEN: 'HIDDEN',
+  REMOVED: 'REMOVED',
+};
+
+export const ReportTargetType = {
+  LISTING: 'LISTING',
+  REVIEW: 'REVIEW',
+  MESSAGE: 'MESSAGE',
+};
+
+export const ReportReason = {
+  INACCURATE: 'INACCURATE',
+  SPAM: 'SPAM',
+  HARASSMENT: 'HARASSMENT',
+  FRAUD: 'FRAUD',
+  OFFENSIVE: 'OFFENSIVE',
+  OTHER: 'OTHER',
+};
+
+export const ReportStatus = {
+  PENDING: 'PENDING',
+  INVESTIGATING: 'INVESTIGATING',
+  RESOLVED: 'RESOLVED',
+  DISMISSED: 'DISMISSED',
+};

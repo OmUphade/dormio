@@ -251,5 +251,51 @@ describe('Tenant Isolation & Public Leak Tests', () => {
       });
       expect(res.status).toBe(401);
     });
+
+    it('Stay review submission requires authentication', async () => {
+      const res = await request(app)
+        .post('/api/v1/reviews/stay')
+        .send({
+          propertyId: '11111111-2222-3333-4444-555555555555',
+          title: 'Unauthorized review',
+          comment: 'Trying to post without login',
+          dimensions: { cleanliness: 5, safety: 5, food: 5, value: 5, owner: 5 },
+        });
+      expect(res.status).toBe(401);
+    });
+
+    it('Review reply submission requires authentication', async () => {
+      const res = await request(app)
+        .post('/api/v1/reviews/aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa/reply')
+        .send({
+          replyText: 'Unauthorized reply',
+        });
+      expect(res.status).toBe(401);
+    });
+
+    it('Moderation report submission requires authentication', async () => {
+      const res = await request(app).post('/api/v1/moderation/reports').send({
+        targetType: 'LISTING',
+        targetId: 'list-1',
+        reason: 'SPAM',
+        details: 'Spam listing description',
+      });
+      expect(res.status).toBe(401);
+    });
+
+    it('Moderation queue listing rejects non-admin users', async () => {
+      const seekerToken = await signAccessToken({
+        sub: 'user-seeker-777',
+        email: 'seeker777@example.com',
+        role: 'SEEKER',
+        fullName: 'Seeker Only',
+      });
+
+      const res = await request(app)
+        .get('/api/v1/moderation/reports')
+        .set('Authorization', `Bearer ${seekerToken}`);
+
+      expect(res.status).toBe(403);
+    });
   });
 });

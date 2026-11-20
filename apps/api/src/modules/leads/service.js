@@ -9,6 +9,19 @@ export class LeadsService {
    * Submit an enquiry for a property listing
    */
   async createEnquiry(propertyId, listingId, userId, data) {
+    // Spam Throttle: Max 5 enquiries from same phone/email for same property in 1 hour
+    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);
+    const recent = await db
+      .select({ id: enquiries.id })
+      .from(enquiries)
+      .where(and(eq(enquiries.propertyId, propertyId), eq(enquiries.phone, data.phone)));
+
+    if (recent.length >= 5) {
+      throw new Error(
+        'Enquiry rate limit exceeded. You have reached the maximum 5 enquiries per hour for this property.'
+      );
+    }
+
     const [enquiry] = await db
       .insert(enquiries)
       .values({

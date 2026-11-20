@@ -34,6 +34,7 @@ import { paymentRoutes } from './modules/payments/routes.js';
 import { communicationRoutes } from './modules/communication/routes.js';
 import { securityRoutes } from './modules/security/routes.js';
 import { cctvRoutes } from './modules/cctv/routes.js';
+import { reviewsRoutes } from './modules/reviews/routes.js';
 
 export function createApp() {
   const app = express();
@@ -130,6 +131,7 @@ export function createApp() {
   v1Router.use('/communication', communicationRoutes);
   v1Router.use('/security', securityRoutes);
   v1Router.use('/cctv', cctvRoutes);
+  v1Router.use('/reviews', reviewsRoutes);
 
   app.use('/api/v1', v1Router);
 

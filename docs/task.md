@@ -11,11 +11,11 @@
 | Metric               | Count   |
 | -------------------- | ------- |
 | **Total tasks**      | **149** |
-| ✅ Completed         | 106     |
+| ✅ Completed         | 112     |
 | 🔄 In progress       | 0       |
-| ⬜ Not started       | 40      |
+| ⬜ Not started       | 34      |
 | ⏸ Blocked / Deferred | 3       |
-| **Overall progress** | **71%** |
+| **Overall progress** | **75%** |
 
 | Phase | Name                                          | Tasks   | Done    | In progress | Release |
 | ----- | --------------------------------------------- | ------- | ------- | ----------- | ------- |
@@ -30,12 +30,12 @@
 | 8     | Rent & Payments (UPI-direct)                  | 9       | 9       | 0           | 🅱       |
 | 9     | Communication & Complaints                    | 10      | 10      | 0           | 🅱       |
 | 10    | Security, Entry/Exit & CCTV (optional module) | 11      | 8       | 0           | 🅱/🏁    |
-| 11    | Reviews, Ratings & Trust                      | 7       | 0       | 0           | 🅱       |
+| 11    | Reviews, Ratings & Trust                      | 7       | 6       | 0           | 🅱       |
 | 12    | Dashboards, Analytics & Reports               | 6       | 0       | 0           | 🏁      |
 | 13    | AI Layer                                      | 12      | 0       | 0           | 🅱/🏁    |
 | 14    | PWA, Push & Performance                       | 4       | 0       | 0           | 🏁      |
 | 15    | Testing, Hardening & Launch                   | 11      | 0       | 0           | 🏁      |
-|       | **Total**                                     | **149** | **106** | **0**       |         |
+|       | **Total**                                     | **149** | **112** | **0**       |         |
 
 **Suggested build order:** 0 → 1 → 2 → 3 → 4 → 5 (Alpha: marketplace live) → 8 → 7 → 9 → 6 → 11 → 10 → 12 → 13 → 14 → 15.
 Reason: owners and seekers must meet first (listings + search), then money and stays, then daily-living features, then AI.
@@ -186,15 +186,15 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ⏸️ 10.10 Lost and found 🅿 (deferred)
 - ⏸️ 10.11 Security dashboard and patrol check-ins 🅿 (deferred)
 
-## Phase 11: Reviews, Ratings & Trust (0/7)
+## Phase 11: Reviews, Ratings & Trust (6/7)
 
-- ⬜ 11.1 Verified reviews (must reference real booking/subscription) with rating dimensions; mess dimensions 🅱
-- ⬜ 11.2 Owner replies to reviews
-- ⬜ 11.3 Rating aggregates (Bayesian), badges, trust score; wire into search ranking and cards
-- ⬜ 11.4 Report listing/review + moderation queue (admin) 🅱
-- ⬜ 11.5 Verified-owner and verified-listing badges across UI
-- ⬜ 11.6 Spam/abuse controls: rate limits, contact masking, enquiry throttles 🅱
-- ⬜ 11.7 Fake-review and stale-listing detection rules 🅿
+- ✅ 11.1 Verified reviews (must reference real booking/subscription) with rating dimensions; mess dimensions 🅱
+- ✅ 11.2 Owner replies to reviews
+- ✅ 11.3 Rating aggregates (Bayesian), badges, trust score; wire into search ranking and cards
+- ✅ 11.4 Report listing/review + moderation queue (admin) 🅱
+- ✅ 11.5 Verified-owner and verified-listing badges across UI
+- ✅ 11.6 Spam/abuse controls: rate limits, contact masking, enquiry throttles 🅱
+- 🅿 11.7 Fake-review and stale-listing detection rules 🅿
 
 ## Phase 12: Dashboards, Analytics & Reports (0/6)
 

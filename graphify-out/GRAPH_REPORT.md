@@ -1,17 +1,17 @@
 # Graph Report - dormio  (2026-11-20)
 
 ## Corpus Check
-- 840 files · ~876,232 words
+- 846 files · ~880,830 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 73 file(s) not represented in the graph (top: .csv 53, (none) 18, .example 1)
 
 ## Summary
-- 7552 nodes · 11893 edges · 603 communities (377 shown, 226 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 737 edges (avg confidence: 0.87)
+- 7596 nodes · 12019 edges · 598 communities (386 shown, 212 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 739 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ddcfa26e`
+- Built from commit: `bf8830b1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,7 +25,7 @@
 - surface.cjs
 - init.cjs
 - planning-workspace.cjs
-- state.cjs
+- output
 - core.cjs
 - gray
 - installer-migrations.cjs
@@ -33,13 +33,13 @@
 - design_system.py
 - cip/core.py
 - listingService
-- platformWriteSync
+- profile-output.cjs
 - slide_search_core.py
 - gsd-debugger.md
-- verify.cjs
+- error
 - communication/routes.js
 - worktree-safety.cjs
-- re
+- icon/generate.py
 - gate-and-cctv.test.js
 - json
 - TestWebStackFreshness
@@ -56,7 +56,7 @@
 - phase-lifecycle-policy.generated.cjs
 - csv
 - Tailwind CSS Utility Reference
-- env.js
+- mediaService
 - color
 - DesignSystemGenerator
 - drift.cjs
@@ -68,7 +68,7 @@
 - gsd-check-update.js
 - Brand Guidelines v1.0
 - fontSize
-- TrustBadges
+- (marketplace)/page.jsx
 - web/package.json
 - app.js
 - drizzle-orm
@@ -86,11 +86,11 @@
 - .test_node_check_parses_generated_config
 - leadsService
 - adr-parser.cjs
-- ref_path
-- mess/routes.js
+- reviews-and-trust.test.js
+- primitive
 - Tasks & Acceptance Criteria
 - validate-tokens.cjs
-- input
+- card
 - gsd-tools.cjs
 - fallow-runner.cjs
 - state-document.generated.cjs
@@ -98,10 +98,10 @@
 - inject-brand-context.cjs
 - embed-tokens.cjs
 - main
-- config.cjs
+- runCommand
 - generate-tokens.cjs
 - gsd-statusline.js
-- primitive
+- duration
 - runtime-name-policy.cjs
 - @phosphor-icons/react
 - gsd-plan-checker.md
@@ -126,8 +126,8 @@
 - TestSearchDomains
 - Tasks & Acceptance Criteria
 - gsd-project-researcher.md
-- messService
-- xl
+- mess/routes.js
+- cip/generate.py
 - compilerOptions
 - searchController
 - button
@@ -135,7 +135,7 @@
 - next.config.js
 - config/index.js
 - bookingService
-- unittest
+- test_style_taxonomy.py
 - Auth Pages — routes `/login`, `/register`, `/verify-email`, `/reset-password`
 - check-ui-rules.sh
 - 001-legacy-orphan-files.cjs
@@ -164,7 +164,7 @@
 - Asset Approval Checklist
 - Logo AI Prompt Engineering
 - Design System Master — Dormio
-- 5. Cross-Cutting Design
+- System Architecture — Dormio
 - PROMPTS — copy/paste into Antigravity
 - Color Palette Management
 - CIP Deliverable Guide
@@ -303,7 +303,7 @@
 - GSD — Get Shit Done
 - spec-phase.md
 - Compare Page — route `/compare`
-- db.js
+- TestDomainDetection
 - gsd-codebase-mapper.md
 - Agent Contracts
 - Debugger Philosophy
@@ -343,7 +343,7 @@
 - HTML Slide Template
 - BOOTSTRAP — one-time setup (about 30 minutes, you do this once)
 - gsd-code-fixer.md
-- seed-phase4.js
+- src/index.js
 - Decimal Phase Calculation
 - Chunked Mode Return Formats
 - Interface Context for Executors
@@ -429,7 +429,7 @@
 - Owner Lead Inbox Page — route `/manage/leads`
 - inventoryService
 - Dormio
-- scope.js
+- db.js
 - logo/core.py
 - Task Breakdown & Verification Criteria
 - Mess Manager Operations Dashboard — route `/manage/mess`
@@ -439,12 +439,12 @@
 - Saved Listings Page — route `/saved`
 - compilerOptions
 - bookings/routes.js
-- output
+- 5. Cross-Cutting Design
 - UsersController
 - .prettierrc.json
 - padding-y
 - Owner Onboarding Page — route `/owner/onboarding`
-- check-latest-version.cjs
+- gsd-update-banner.js
 - Admin Verification Page — route `/admin/verification`
 - middleware.js
 - Composition
@@ -453,23 +453,30 @@
 - listings/routes.js
 - search/page.jsx
 - run-checks.js
-- InvitesController
+- scope.js
 - 5. Core Features
-- graphifyStatus
-- scripts
+- listingController
+- moderationService
 - Composition
-- leadsController
+- input
 - Complaints & Maintenance Page — route `/stay/complaints`
 - Notices Page — route `/stay/notices`
-- 11. Session Log (newest first)
-- propertyController
+- $type
+- propertyService
 - Maintenance Management Page — route `/manage/maintenance`
-- inventoryController
-- mediaController
+- $type
+- radius
 - institutionController
-- ContextSwitcher.jsx
-- institutionService
+- 50
+- 800
+- destructive
+- destructive-foreground
+- muted
 - api/package.json
+- primary-foreground
+- ring
+- secondary-foreground
+- white
 
 ## God Nodes (most connected - your core abstractions)
 1. `output()` - 161 edges
@@ -498,15 +505,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (603 total, 226 thin omitted)
+## Communities (598 total, 212 thin omitted)
 
 ### Community 0 - "components/page.jsx"
-Cohesion: 0.10
-Nodes (29): ComponentShowcasePage(), Chips(), DataTable(), EmptyState(), ErrorState(), FileUpload(), handleDrop(), handleFile() (+21 more)
+Cohesion: 0.09
+Nodes (30): ComponentShowcasePage(), Chips(), DataTable(), EmptyState(), ErrorState(), FileUpload(), handleDrop(), handleFile() (+22 more)
 
 ### Community 1 - "phase.cjs"
-Cohesion: 0.07
-Nodes (47): escapeRegex(), phaseMarkdownRegexSource(), phaseMarkdownRegexSourceExact(), readSubdirectories(), replaceInCurrentMilestone(), stripShippedMilestones(), ADR-3524, cmdPhaseComplete() (+39 more)
+Cohesion: 0.10
+Nodes (34): comparePhaseNum(), ERROR_REASON, getArchivedPhaseDirs(), readSubdirectories(), ADR-3524, cmdFindPhase(), cmdPhaseComplete(), cmdPhasePlanIndex() (+26 more)
 
 ### Community 2 - "ShadcnInstaller"
 Cohesion: 0.05
@@ -517,39 +524,39 @@ Cohesion: 0.06
 Nodes (31): BM25, _contains_phrase(), detect_domain(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _exact_stack_identifier(), _file_signature() (+23 more)
 
 ### Community 4 - "validate_data.py"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (43): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract(), _check_catalog_contract() (+35 more)
 
 ### Community 5 - "shell-command-projection.cjs"
-Cohesion: 0.10
-Nodes (24): childProcess, escapePosixDoubleQuoted(), escapePowerShellSingleQuoted(), escapeSingleQuotedShellLiteral(), escapeTomlDoubleQuotedString(), formatHookCommandForRuntime(), formatSdkPathDiagnostic(), fs (+16 more)
+Cohesion: 0.05
+Nodes (45): findProjectRoot(), fs, os, path, childProcess, escapePosixDoubleQuoted(), escapePowerShellSingleQuoted(), escapeSingleQuotedShellLiteral() (+37 more)
 
 ### Community 6 - "surface.cjs"
 Cohesion: 0.12
 Nodes (20): allClusteredSkills(), ADR-0011, CLUSTERS, computeClosure(), PROFILES, resolveProfile(), ADR-0011, { CLUSTERS, allClusteredSkills } (+12 more)
 
 ### Community 7 - "init.cjs"
-Cohesion: 0.09
-Nodes (71): cmdStats(), determinePhaseStatus(), checkAgentsInstalled(), extractCurrentMilestone(), findPhaseInternal(), generateSlugInternal(), getMilestoneInfo(), getMilestonePhaseFilter() (+63 more)
+Cohesion: 0.06
+Nodes (99): cmdCommit(), cmdCurrentTimestamp(), cmdGenerateSlug(), cmdListTodos(), cmdResolveModel(), cmdScaffold(), cmdStats(), cmdTodoMatchPhase() (+91 more)
 
 ### Community 8 - "planning-workspace.cjs"
 Cohesion: 0.05
-Nodes (55): { getActiveWorkstream }, { isValidActiveWorkstreamName }, parseCliWorkstream(), resolveActiveWorkstream(), validateWorkstreamName(), createPlanningWorkspace(), createSessionScopedPointerAdapter(), createSharedPointerAdapter() (+47 more)
+Nodes (59): { getActiveWorkstream }, { isValidActiveWorkstreamName }, parseCliWorkstream(), resolveActiveWorkstream(), validateWorkstreamName(), createPlanningWorkspace(), createSessionScopedPointerAdapter(), createSharedPointerAdapter() (+51 more)
 
-### Community 9 - "state.cjs"
-Cohesion: 0.08
-Nodes (47): reconstructFrontmatter(), planningPaths(), validateFieldName(), ACQUIRE_LOCK_RETRY_ERRNOS, acquireStateLock(), buildStateFrontmatter(), cmdSignalResume(), cmdStateAddBlocker() (+39 more)
+### Community 9 - "output"
+Cohesion: 0.07
+Nodes (64): cmdHistoryDigest(), cmdProgressRender(), cmdSummaryExtract(), extractOneLinerFromBody(), output(), reconstructFrontmatter(), cmdMilestoneComplete(), cmdPhasesClear() (+56 more)
 
 ### Community 10 - "core.cjs"
-Cohesion: 0.05
-Nodes (41): extractField(), main(), applyResolvedWorkstreamEnv(), {
+Cohesion: 0.04
+Nodes (73): extractField(), main(), applyResolvedWorkstreamEnv(), {
   CONFIG_DEFAULTS: CANONICAL_CONFIG_DEFAULTS,
   normalizeLegacyKeys,
-}, _deepMergeConfig(), detectSubRepos(), ensureGsdTempDir(), { execGit, platformWriteSync, platformReadSync, platformEnsureDir } (+33 more)
+}, _deepMergeConfig(), detectSubRepos(), escapeRegex(), { execGit, platformWriteSync, platformReadSync, platformEnsureDir } (+65 more)
 
 ### Community 11 - "gray"
-Cohesion: 0.05
-Nodes (53): $type, $value, $type, $value, $type, $value, $type, $value (+45 more)
+Cohesion: 0.11
+Nodes (19): $type, $value, $type, $value, $type, $value, $type, $value (+11 more)
 
 ### Community 12 - "installer-migrations.cjs"
 Cohesion: 0.08
@@ -557,23 +564,19 @@ Nodes (49): actionSource(), path, recordSource(), requireActionEvidence(), requi
 
 ### Community 13 - "auth/service.js"
 Cohesion: 0.09
-Nodes (23): authTokens, refreshTokens, seedPhase4Data(), getMailer(), sendEmail(), sendInviteEmail(), sendPasswordResetEmail(), sendVerificationEmail() (+15 more)
+Nodes (23): createApp(), authTokens, refreshTokens, getMailer(), sendEmail(), sendInviteEmail(), sendPasswordResetEmail(), sendVerificationEmail() (+15 more)
 
 ### Community 14 - "design_system.py"
-Cohesion: 0.03
-Nodes (20): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+12 more)
+Cohesion: 0.04
+Nodes (19): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+11 more)
 
 ### Community 15 - "cip/core.py"
 Cohesion: 0.12
 Nodes (7): BM25, detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv()
 
-### Community 16 - "listingService"
-Cohesion: 0.10
-Nodes (3): listingController, listingService, slugify()
-
-### Community 17 - "platformWriteSync"
-Cohesion: 0.06
-Nodes (65): cmdScaffold(), buildNewProjectConfig(), cmdConfigNewProject(), ensureConfigFile(), buildMessage(), buildPreview(), cmdFromGsd2(), writePlanningDir() (+57 more)
+### Community 17 - "profile-output.cjs"
+Cohesion: 0.07
+Nodes (53): buildMessage(), buildPreview(), cmdFromGsd2(), writePlanningDir(), buildAgentSkillsBlock(), buildSkillManifest(), cmdSkillManifest(), buildClaudeMdFallbacks() (+45 more)
 
 ### Community 18 - "slide_search_core.py"
 Cohesion: 0.08
@@ -583,29 +586,29 @@ Nodes (17): format_context(), format_result(), main(), BM25, calculate_pattern_b
 Cohesion: 0.03
 Nodes (57): After Checkpoint, Balance Research and Reasoning, Binary Search / Divide and Conquer, Checkpoint Format, CHECKPOINT REACHED, Checkpoint Types, Combining Techniques, Comment Out Everything (+49 more)
 
-### Community 20 - "verify.cjs"
-Cohesion: 0.09
-Nodes (26): CANONICAL_EXACT, CANONICAL_PATTERNS, isCanonicalPlanningFile(), buildNotStartedPhaseVariants(), buildRoadmapPhaseVariants(), canonicalPlanStem(), ADR-3524, phaseVariants() (+18 more)
+### Community 20 - "error"
+Cohesion: 0.07
+Nodes (39): CANONICAL_EXACT, CANONICAL_PATTERNS, isCanonicalPlanningFile(), cmdCheckCommit(), cmdCommitToSubrepo(), error(), parseMustHavesBlock(), cmdInitRemoveWorkspace() (+31 more)
 
 ### Community 21 - "communication/routes.js"
 Cohesion: 0.09
-Nodes (19): communicationController, communicationRoutes, router, communicationService, AcknowledgeNoticeSchema, AddComplaintCommentSchema, AssignComplaintSchema, ComplaintFeedbackSchema (+11 more)
+Nodes (18): communicationController, router, communicationService, AcknowledgeNoticeSchema, AddComplaintCommentSchema, AssignComplaintSchema, ComplaintFeedbackSchema, CreateComplaintSchema (+10 more)
 
 ### Community 22 - "worktree-safety.cjs"
 Cohesion: 0.11
 Nodes (20): cmdWorktreeCleanupWave(), cmdWorktreeReapOrphans(), defaultFindSummaryFiles(), walk(), { execGit: execGitSeam }, executeWorktreeWaveCleanupPlan(), fs, gitResultOk() (+12 more)
 
-### Community 23 - "re"
-Cohesion: 0.08
-Nodes (17): generate_html(), get_deliverable_info(), get_image_base64(), main(), apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch() (+9 more)
+### Community 23 - "icon/generate.py"
+Cohesion: 0.10
+Nodes (13): apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch(), generate_icon(), generate_sizes(), load_env(), main() (+5 more)
 
 ### Community 24 - "gate-and-cctv.test.js"
 Cohesion: 0.10
-Nodes (18): validate(), cctvController, cctvRoutes, router, securityController, router, securityRoutes, securityService (+10 more)
+Nodes (18): cctvController, cctvRoutes, router, cctvService, securityController, router, securityRoutes, securityService (+10 more)
 
 ### Community 25 - "json"
 Cohesion: 0.06
-Nodes (18): test_sync_parses_bundled_starter_template(), build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main() (+10 more)
+Nodes (15): test_sync_parses_bundled_starter_template(), generate_html(), get_deliverable_info(), get_image_base64(), main(), format_brief(), format_results(), main() (+7 more)
 
 ### Community 26 - "TestWebStackFreshness"
 Cohesion: 0.08
@@ -629,11 +632,11 @@ Nodes (34): $type, $value, $type, $value, $type, $value, $type, $value (+26 more
 
 ### Community 32 - "extractFrontmatter"
 Cohesion: 0.06
-Nodes (57): auditOpenArtifacts(), { extractFrontmatter }, formatAuditReport(), fs, path, { planningDir }, { platformReadSync }, { requireSafePath, sanitizeForDisplay } (+49 more)
+Nodes (57): auditOpenArtifacts(), { extractFrontmatter }, fs, path, { planningDir }, { platformReadSync }, { requireSafePath, sanitizeForDisplay }, scanContextQuestions() (+49 more)
 
 ### Community 33 - "profile-pipeline.cjs"
-Cohesion: 0.13
-Nodes (27): reapStaleTempFiles(), cmdExtractMessages(), cmdProfileSample(), cmdScanSessions(), formatBytes(), formatProjectTable(), formatSessionTable(), fs (+19 more)
+Cohesion: 0.21
+Nodes (19): reapStaleTempFiles(), cmdExtractMessages(), cmdProfileSample(), cmdScanSessions(), formatBytes(), formatProjectTable(), formatSessionTable(), fs (+11 more)
 
 ### Community 34 - "intel.cjs"
 Cohesion: 0.16
@@ -652,20 +655,16 @@ Cohesion: 0.15
 Nodes (13): assertNoNullBytes(), assertSafePhaseDirName(), assertSafeProjectCode(), ADR-3524, collectDecimalSuffixesFromDirNames(), collectDecimalSuffixesFromRoadmap(), computeNextSequentialPhaseId(), computePhaseDirectory() (+5 more)
 
 ### Community 38 - "csv"
-Cohesion: 0.06
-Nodes (14): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+6 more)
+Cohesion: 0.09
+Nodes (12): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+4 more)
 
 ### Community 39 - "Tailwind CSS Utility Reference"
 Cohesion: 0.05
 Nodes (43): Arbitrary Values, Aspect Ratio, Background Colors, Border Color, Border Radius, Border Style, Border Width, Borders (+35 more)
 
-### Community 40 - "env.js"
-Cohesion: 0.10
-Nodes (15): env, envSchema, parsed, kycDocuments, userProfiles, createPresignedUploadUrl(), getPresignedDownloadUrl(), getPresignedUploadUrl() (+7 more)
-
 ### Community 41 - "color"
-Cohesion: 0.05
-Nodes (37): $type, $value, background, destructive, destructive-foreground, foreground, muted, muted-foreground (+29 more)
+Cohesion: 0.11
+Nodes (19): $type, $value, background, foreground, muted-foreground, primary, primary-hover, secondary (+11 more)
 
 ### Community 42 - "DesignSystemGenerator"
 Cohesion: 0.06
@@ -692,8 +691,8 @@ Cohesion: 0.17
 Nodes (12): baselineInstallSurfaces(), COMMON_SURFACES, fs, INTERNAL_TOP_LEVEL_NAMES, isKnownGeneratedAgentPath(), listKnownGeneratedAgentNames(), normalizeRelPath(), path (+4 more)
 
 ### Community 48 - "src/schemas.js"
-Cohesion: 0.03
-Nodes (94): ADR-0014, AmenityCategory, ApprovalStatus, AudienceType, BookingStatus, CameraStatus, ComplaintCategory, ComplaintPriority (+86 more)
+Cohesion: 0.02
+Nodes (106): ADR-0014, AmenityCategory, ApprovalStatus, AudienceType, BookingStatus, CameraStatus, ComplaintCategory, ComplaintPriority (+98 more)
 
 ### Community 49 - "gsd-check-update.js"
 Cohesion: 0.06
@@ -704,12 +703,12 @@ Cohesion: 0.05
 Nodes (37): 1. Color Palette, 2. Typography, 3. Logo Usage, 4. Voice & Tone, 5. Imagery Guidelines, 6. Design Components, Accessibility, AI Image Generation (+29 more)
 
 ### Community 51 - "fontSize"
-Cohesion: 0.10
-Nodes (21): $type, $value, $type, $value, $type, $value, $type, $value (+13 more)
+Cohesion: 0.11
+Nodes (20): $type, $value, $type, $value, $type, $value, $type, $value (+12 more)
 
-### Community 54 - "TrustBadges"
-Cohesion: 0.18
-Nodes (13): HomePage(), SAMPLE_AREAS, AreaSearchBar(), SUGGESTIONS, AreaTile(), CATEGORIES, CategoryTabs(), HeroBanner() (+5 more)
+### Community 54 - "(marketplace)/page.jsx"
+Cohesion: 0.20
+Nodes (11): HomePage(), SAMPLE_AREAS, AreaSearchBar(), SUGGESTIONS, AreaTile(), CATEGORIES, CategoryTabs(), HeroBanner() (+3 more)
 
 ### Community 55 - "web/package.json"
 Cohesion: 0.06
@@ -717,11 +716,11 @@ Nodes (33): dependencies, clsx, @dormio/config, @dormio/shared, lucide-react, ne
 
 ### Community 56 - "app.js"
 Cohesion: 0.09
-Nodes (29): auth(), requireAuth(), checkPolicy(), policies, authRateLimit, rateLimit(), requestId(), scope() (+21 more)
+Nodes (31): auth(), requireAuth(), checkPolicy(), policies, authRateLimit, rateLimit(), requestId(), scope() (+23 more)
 
 ### Community 57 - "drizzle-orm"
-Cohesion: 0.18
-Nodes (17): auditLogs, bookingPolicies, bookings, stays, invites, enquiries, savedListings, visitRequests (+9 more)
+Cohesion: 0.13
+Nodes (23): bookingPolicies, bookings, stays, enquiries, savedListings, visitRequests, organizations, bankStatementImports (+15 more)
 
 ### Community 59 - "learnings.cjs"
 Cohesion: 0.14
@@ -748,28 +747,28 @@ Cohesion: 0.25
 Nodes (13): checkManifest(), formatBytes(), formatOutput(), fs, main(), parseFilename(), path, RULES (+5 more)
 
 ### Community 65 - "radius"
-Cohesion: 0.13
-Nodes (22): $type, $value, sm, $type, $value, $type, $value, $type (+14 more)
+Cohesion: 0.11
+Nodes (27): $type, $value, lg, sm, $type, $value, $type, $value (+19 more)
 
 ### Community 67 - "react"
 Cohesion: 0.13
 Nodes (21): AdminVerificationContent(), AdminVerificationPage(), LoginPage(), RegisterPage(), ResetPasswordContent(), ResetPasswordPage(), VerifyEmailContent(), VerifyEmailPage() (+13 more)
 
 ### Community 68 - "design-tokens-starter.json"
-Cohesion: 0.17
-Nodes (11): $type, $value, dark, semantic, $schema, $type, $value, semantic (+3 more)
+Cohesion: 0.15
+Nodes (12): component, $type, $value, dark, semantic, $schema, $type, $value (+4 more)
 
 ### Community 71 - "adr-parser.cjs"
 Cohesion: 0.18
 Nodes (18): CANONICAL_HEADERS, classifyHeader(), CONSEQUENCE_NEGATIVE_HINTS, CONSEQUENCE_POSITIVE_HINTS, fs, main(), normalizeAdrHeader(), parseAdrMarkdown() (+10 more)
 
-### Community 72 - "ref_path"
-Cohesion: 0.06
-Nodes (32): detectCoverage(), { escapeRegex, output, error }, formatGapTable(), fs, naturalKey(), { parseDecisions }, parseRequirements(), path (+24 more)
+### Community 72 - "reviews-and-trust.test.js"
+Cohesion: 0.16
+Nodes (11): validate(), router, reviewsController, reviewsRoutes, router, reviewsService, CreateMessReviewSchema, CreateModerationReportSchema (+3 more)
 
-### Community 73 - "mess/routes.js"
-Cohesion: 0.08
-Nodes (14): router, CreateCouponTokenSchema, CreateMealScanSchema, CreateMealSkipSchema, CreateMessAnnouncementSchema, CreateMessFeedbackSchema, CreateMessPlanSchema, CreateSubscriptionSchema (+6 more)
+### Community 73 - "primitive"
+Cohesion: 0.18
+Nodes (19): $type, $value, $type, $value, 500, 600, blue, green (+11 more)
 
 ### Community 74 - "Tasks & Acceptance Criteria"
 Cohesion: 0.17
@@ -779,13 +778,13 @@ Nodes (11): Phase 3 Plan: Auth, Accounts & Access Control, Task 3.1: Signup, Log
 Cohesion: 0.24
 Nodes (11): extensions, formatReport(), fs, getFiles(), main(), parseArgs(), path, patterns (+3 more)
 
-### Community 76 - "input"
-Cohesion: 0.12
-Nodes (22): $type, $value, radius, border, padding, radius, shadow, border (+14 more)
+### Community 76 - "card"
+Cohesion: 0.20
+Nodes (12): $type, $value, bg, bg, padding, shadow, card, bg (+4 more)
 
 ### Community 77 - "gsd-tools.cjs"
 Cohesion: 0.03
-Nodes (98): commands, config, core, docs, frontmatter, fs, gapChecker, { getActiveWorkstream } (+90 more)
+Nodes (105): commands, config, core, _dispatchNonFamily(), docs, frontmatter, fs, gapChecker (+97 more)
 
 ### Community 78 - "fallow-runner.cjs"
 Cohesion: 0.36
@@ -807,9 +806,9 @@ Nodes (10): extractColorsFromTable(), extractCoreAttributes(), extractHexColors(
 Cohesion: 0.18
 Nodes (8): args, fs, minimal, MINIMAL_TOKENS, path, projectRoot, tokensPath, wrapStyle
 
-### Community 84 - "config.cjs"
-Cohesion: 0.08
-Nodes (19): CONFIG_KEY_SUGGESTIONS, fs, getCmdConfigSetModelProfileResultMessage(), { isSecretKey, maskSecret }, { normalizeConfiguredDefaultReviewers }, { output, error, ERROR_REASON, CONFIG_DEFAULTS }, path, { planningDir, withPlanningLock } (+11 more)
+### Community 84 - "runCommand"
+Cohesion: 0.06
+Nodes (42): parseMultiwordArg(), parseNamedArgs(), runCommand(), collectCustomFiles(), formatAuditReport(), cmdTodoComplete(), buildNewProjectConfig(), cmdConfigEnsureSection() (+34 more)
 
 ### Community 85 - "generate-tokens.cjs"
 Cohesion: 0.36
@@ -819,9 +818,9 @@ Nodes (9): flattenTokens(), fs, generateCSS(), generateTailwind(), main(), parse
 Cohesion: 0.30
 Nodes (13): composeStatusline(), formatGsdState(), fs, getConfigValue(), os, parseStateMd(), path, readGsdConfig() (+5 more)
 
-### Community 87 - "primitive"
-Cohesion: 0.18
-Nodes (11): fast, normal, slow, $type, $value, $type, $value, primitive (+3 more)
+### Community 87 - "duration"
+Cohesion: 0.20
+Nodes (10): fast, normal, slow, $type, $value, $type, $value, duration (+2 more)
 
 ### Community 89 - "runtime-name-policy.cjs"
 Cohesion: 0.22
@@ -836,8 +835,8 @@ Cohesion: 0.06
 Nodes (35): Check 8a — Automated Verify Presence, Check 8b — Feedback Latency Assessment, Check 8c — Sampling Continuity, Check 8d — Wave 0 Completeness, Check 8e — VALIDATION.md Existence (Gate), Dimension 10: GEMINI.md Compliance, Dimension 11: Research Resolution (#1602), Dimension 12: Pattern Compliance (#1861) (+27 more)
 
 ### Community 92 - "listings/[slug]/page.jsx"
-Cohesion: 0.17
-Nodes (13): ListingDetailPage(), PROPERTY_DATA, MessDetailPage(), MenuBoard(), PhotoCollageGallery(), CRITERIA, RatingBreakdown(), RoomTypeSelector() (+5 more)
+Cohesion: 0.15
+Nodes (15): ListingDetailPage(), PROPERTY_DATA, MessDetailPage(), MenuBoard(), PhotoCollageGallery(), CRITERIA, RatingBreakdown(), RoomTypeSelector() (+7 more)
 
 ### Community 93 - "prompt-budget.cjs"
 Cohesion: 0.43
@@ -907,25 +906,29 @@ Nodes (13): AdminShell(), GuardShell(), ManageShell(), StayShell(), Phase 2 Plan
 Cohesion: 0.06
 Nodes (33): 1. Context7 (highest priority) — Library Questions, 2. Official Docs via WebFetch — Authoritative Sources, 3. WebSearch — Ecosystem Discovery, ARCHITECTURE.md, COMPARISON.md (comparison mode only), Confidence Levels, Configuration Scope Blindness, Deprecated Features (+25 more)
 
-### Community 116 - "xl"
-Cohesion: 0.67
-Nodes (4): xl, xl, $type, $value
+### Community 115 - "mess/routes.js"
+Cohesion: 0.03
+Nodes (30): mealScans, mealSkips, messAnnouncements, messCoupons, messFeedback, messInvoices, messMenus, messPlans (+22 more)
+
+### Community 116 - "cip/generate.py"
+Cohesion: 0.19
+Nodes (7): build_cip_prompt(), check_logo_required(), generate_cip_set(), generate_with_nano_banana(), load_env(), load_logo_image(), main()
 
 ### Community 117 - "compilerOptions"
 Cohesion: 0.33
 Nodes (5): compilerOptions, baseUrl, jsx, paths, include
 
 ### Community 120 - "button"
-Cohesion: 0.12
-Nodes (19): $type, $value, bg, fg, font-size, hover-bg, padding-x, bg (+11 more)
+Cohesion: 0.20
+Nodes (10): fg, font-size, hover-bg, button, $type, $value, $type, $value (+2 more)
 
 ### Community 121 - "payments/routes.js"
-Cohesion: 0.12
-Nodes (14): paymentController, paymentRoutes, router, paymentService, AddDepositLedgerEntrySchema, CreateFeeStructureSchema, CreateInvoiceSchema, GenerateMonthlyInvoicesSchema (+6 more)
+Cohesion: 0.13
+Nodes (13): paymentController, router, paymentService, AddDepositLedgerEntrySchema, CreateFeeStructureSchema, CreateInvoiceSchema, GenerateMonthlyInvoicesSchema, ImportBankStatementSchema (+5 more)
 
-### Community 127 - "unittest"
-Cohesion: 0.11
-Nodes (3): TestFixtureValidation, TestMetricMath, TestThresholdGate
+### Community 127 - "test_style_taxonomy.py"
+Cohesion: 0.07
+Nodes (5): TestFixtureValidation, TestMetricMath, TestThresholdGate, read_rows(), TestStyleTaxonomy
 
 ### Community 128 - "Auth Pages — routes `/login`, `/register`, `/verify-email`, `/reset-password`"
 Cohesion: 0.20
@@ -999,9 +1002,9 @@ Nodes (25): Common Pitfalls, Core Prompt Structure, Detailed Brief, Eco/Sustaina
 Cohesion: 0.08
 Nodes (25): 1.1 Styles Evaluated & Selection, 1.2 Color Profile Selection, 1.3 Distinct Hue per Domain Module (from Skill Databases), 1.4 Typography Selection, 1. Selection Rationale, 2.1 Color Tokens (CSS Variables), 2.2 Spacing Scale (4-px base rhythm), 2.3 Border Radius & Shape Language: The Arch (+17 more)
 
-### Community 156 - "5. Cross-Cutting Design"
-Cohesion: 0.08
-Nodes (24): 1. High-Level Architecture, 2. Technology Stack (all free / open source), 3. Monorepo Folder Structure, 4. Core Domain Model (high level), 5.10 Marketplace Search and SEO, 5.2 API Conventions, 5.3 Payments Flow (UPI-direct), 5.4 Notifications (+16 more)
+### Community 156 - "System Architecture — Dormio"
+Cohesion: 0.13
+Nodes (14): 1. High-Level Architecture, 2. Technology Stack (all free / open source), 3. Monorepo Folder Structure, 4. Core Domain Model (high level), 6. Environments, 7. Scalability Path (when needed), 8. AI-Assisted Development Toolchain (verified install steps), AI layer (`apps/api/src/modules/ai` + optional `services/ai-worker`) (+6 more)
 
 ### Community 157 - "PROMPTS — copy/paste into Antigravity"
 Cohesion: 0.17
@@ -1061,7 +1064,7 @@ Nodes (20): AI Evaluation Reference, Common Pitfalls, Core Concepts, Eval Toolin
 
 ### Community 171 - "Project Tasks — Dormio"
 Cohesion: 0.10
-Nodes (20): Backlog / Ideas (not counted), Phase 0: Planning & Documentation (7/7), Phase 10: Security, Entry/Exit & CCTV (optional module) (8/11, 🅿 skipped), Phase 11: Reviews, Ratings & Trust (0/7), Phase 12: Dashboards, Analytics & Reports (0/6), Phase 13: AI Layer (0/12), Phase 14: PWA, Push & Performance (0/4), Phase 15: Testing, Hardening & Launch (0/11) (+12 more)
+Nodes (20): Backlog / Ideas (not counted), Phase 0: Planning & Documentation (7/7), Phase 10: Security, Entry/Exit & CCTV (optional module) (8/11, 🅿 skipped), Phase 11: Reviews, Ratings & Trust (6/7), Phase 12: Dashboards, Analytics & Reports (0/6), Phase 13: AI Layer (0/12), Phase 14: PWA, Push & Performance (0/4), Phase 15: Testing, Hardening & Launch (0/11) (+12 more)
 
 ### Community 172 - "checkpoints.md"
 Cohesion: 0.10
@@ -1088,8 +1091,8 @@ Nodes (17): cmdMigrateConfig(), {
 }, CONFIG_DEFAULTS, deepMergeConfig(), DEPTH_TO_GRANULARITY, detectSubRepos(), DYNAMIC_KEY_PATTERNS, { join } (+9 more)
 
 ### Community 177 - "graphify.cjs"
-Cohesion: 0.21
-Nodes (18): applyBudget(), buildAdjacencyMap(), checkGraphifyInstalled(), checkGraphifyVersion(), disabledResponse(), execGraphify(), { execTool, execGit, platformWriteSync }, fs (+10 more)
+Cohesion: 0.10
+Nodes (33): CHECK_REASON, checkLatestVersion(), { execNpm }, main(), applyBudget(), buildAdjacencyMap(), checkGraphifyInstalled(), checkGraphifyVersion() (+25 more)
 
 ### Community 178 - "Framework Profiles"
 Cohesion: 0.11
@@ -1168,8 +1171,8 @@ Cohesion: 0.12
 Nodes (15): 22 Art Direction Styles, Banner Sizes & Art Direction Styles Reference, Complete Banner Sizes, CTA Rules, Design Principles, Pinterest Research Queries, Print, Print Specs (+7 more)
 
 ### Community 197 - "Project Memory — Dormio"
-Cohesion: 0.15
-Nodes (14): withTenantScope(), 10. AI Tooling Notes, 12. End-of-Session Checklist, 13. Archive, 1. Current Status, 2. Decisions (settled; do not relitigate without an ADR), 3. Completed Work (log), 4. In Progress (+6 more)
+Cohesion: 0.08
+Nodes (24): withTenantScope(), ContextSwitcher(), Components used and new components needed, 10. AI Tooling Notes, 11. Session Log (newest first), 12. End-of-Session Checklist, 13. Archive, 1. Current Status (+16 more)
 
 ### Community 198 - "Common Bug Patterns"
 Cohesion: 0.13
@@ -1272,15 +1275,15 @@ Cohesion: 0.15
 Nodes (12): Available Styles, Color Psychology, Commands, Design Brief (Start Here), Detailed References, Generate Logo, Industry Defaults, Logo Design Reference (+4 more)
 
 ### Community 223 - "dependencies"
-Cohesion: 0.08
-Nodes (26): dependencies, argon2, @asteasolutions/zod-to-openapi, @aws-sdk/client-s3, @aws-sdk/s3-request-presigner, bullmq, @casl/ability, cookie-parser (+18 more)
+Cohesion: 0.06
+Nodes (34): dependencies, argon2, @asteasolutions/zod-to-openapi, @aws-sdk/client-s3, @aws-sdk/s3-request-presigner, bullmq, @casl/ability, cookie-parser (+26 more)
 
 ### Community 224 - "Token Architecture"
 Cohesion: 0.15
 Nodes (12): Categories, Dark Mode, File Organization, Layer 1: Primitive Tokens, Layer 2: Semantic Tokens, Layer 3: Component Tokens, Layer Overview, Migration from Flat Tokens (+4 more)
 
 ### Community 225 - "Design System & UI Process — Dormio"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (12): 10. Accessibility and Motion, 1. Design Brief (input to the skill; not a design), 2.1 Generate the Master (once, then refine via the skill), 2. The UI Gate (mandatory for EVERY UI task), 3. Bans (restrictions only; checked by review and scripts), 4. Query Playbook (which skill query decides which UI part), 5. Page Spec Template (`design-system/dormio/pages/<name>.md`), 6. What the agent may decide vs. must query (+4 more)
 
 ### Community 226 - "Domain-Aware Probing Patterns"
@@ -1555,10 +1558,6 @@ Nodes (8): Step 1: Initialize, Step 2: Scout Codebase, Step 3: First Ambiguity A
 Cohesion: 0.29
 Nodes (6): Compare Page — route `/compare`, Composition, Layout sketch 1280px:, Layout sketch 360px:, Screenshot review log, UI UX Pro Max evidence
 
-### Community 295 - "db.js"
-Cohesion: 0.10
-Nodes (22): createApp(), mealScans, mealSkips, messAnnouncements, messCoupons, messFeedback, messInvoices, messMenus (+14 more)
-
 ### Community 296 - "gsd-codebase-mapper.md"
 Cohesion: 0.25
 Nodes (7): ARCHITECTURE.md Template (arch focus), CONCERNS.md Template (concerns focus), CONVENTIONS.md Template (quality focus), INTEGRATIONS.md Template (tech focus), STACK.md Template (tech focus), STRUCTURE.md Template (arch focus), TESTING.md Template (quality focus)
@@ -1715,9 +1714,9 @@ Nodes (10): 0. What you need installed, 1. Create the repository, 2. Install the
 Cohesion: 0.33
 Nodes (5): 3-Tier Verification, Intelligent Fix Application, Partial Failure Semantics, Robust REVIEW.md Parsing, Safe Per-Finding Rollback
 
-### Community 335 - "seed-phase4.js"
-Cohesion: 0.10
-Nodes (17): geocodeCache, placesSeed, amenities, curfewRules, media, nearbyPlaces, rules, listings (+9 more)
+### Community 335 - "src/index.js"
+Cohesion: 0.11
+Nodes (24): auditLogs, geocodeCache, placesSeed, amenities, curfewRules, media, nearbyPlaces, rules (+16 more)
 
 ### Community 336 - "Decimal Phase Calculation"
 Cohesion: 0.33
@@ -1832,7 +1831,7 @@ Cohesion: 0.40
 Nodes (4): 1. Decisions, 2. Lessons, 3. Patterns, 4. Surprises
 
 ### Community 364 - "README.md"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (4): 1. Protected Branch: `main`, 2. GitHub CLI Setup (Owner can run once), Branch Protection Policy — Dormio, Required Settings:
 
 ### Community 365 - "gsd-quick/SKILL.md"
@@ -1880,8 +1879,8 @@ Cohesion: 0.67
 Nodes (3): 8.5.1 Outline Phase (outline-only mode, ~2 min), 8.5.2 Per-Plan Tasks (single-plan mode, ~3-5 min each), 8.5. Chunked Planning Mode
 
 ### Community 431 - "communication/service.js"
-Cohesion: 0.06
-Nodes (22): circularAcknowledgments, complaintComments, complaints, emergencyAlerts, notices, notificationPreferences, notifications, outpasses (+14 more)
+Cohesion: 0.05
+Nodes (29): env, envSchema, parsed, circularAcknowledgments, complaintComments, complaints, emergencyAlerts, notices (+21 more)
 
 ### Community 457 - "Owner Lead Inbox Page — route `/manage/leads`"
 Cohesion: 0.29
@@ -1891,9 +1890,9 @@ Nodes (6): Composition, Layout sketch 1280px:, Layout sketch 360px:, Owner Lead 
 Cohesion: 0.20
 Nodes (10): 1. Prerequisites, 2. Setup Services, 3. Verify Local Services, 🔒 Branch & Contribution Policy, 📚 Documentation Index, Dormio, 📄 License, 🚀 Quickstart & Local Development (+2 more)
 
-### Community 544 - "scope.js"
-Cohesion: 0.13
-Nodes (6): __dirname, __filename, orgMembers, propertyMembers, client, verifyDb()
+### Community 544 - "db.js"
+Cohesion: 0.11
+Nodes (8): __dirname, __filename, reviewReplies, client, logger, app, server, verifyDb()
 
 ### Community 545 - "logo/core.py"
 Cohesion: 0.12
@@ -1924,12 +1923,12 @@ Cohesion: 0.25
 Nodes (7): compilerOptions, allowJs, baseUrl, checkJs, module, moduleResolution, target
 
 ### Community 553 - "bookings/routes.js"
-Cohesion: 0.15
-Nodes (11): router, AllotBedSchema, BookingDecisionSchema, CheckInChecklistSchema, CreateBookingRequestSchema, DepositRefundSettlementSchema, StayTransferRequestSchema, SubmitTokenPaymentSchema (+3 more)
+Cohesion: 0.16
+Nodes (10): AllotBedSchema, BookingDecisionSchema, CheckInChecklistSchema, CreateBookingRequestSchema, DepositRefundSettlementSchema, StayTransferRequestSchema, SubmitTokenPaymentSchema, UpdateBookingPoliciesSchema (+2 more)
 
-### Community 554 - "output"
-Cohesion: 0.05
-Nodes (88): _dispatchNonFamily(), runCommand(), collectCustomFiles(), getExecuteForCjs(), cmdCheckCommit(), cmdCommit(), cmdCommitToSubrepo(), cmdCurrentTimestamp() (+80 more)
+### Community 554 - "5. Cross-Cutting Design"
+Cohesion: 0.20
+Nodes (10): 5.10 Marketplace Search and SEO, 5.2 API Conventions, 5.3 Payments Flow (UPI-direct), 5.4 Notifications, 5.5 Security Module (Gate), 5.6 CCTV Integration (optional, per hostel), 5.7 AI Architecture, 5.8 Observability and Operations (+2 more)
 
 ### Community 556 - ".prettierrc.json"
 Cohesion: 0.33
@@ -1943,9 +1942,9 @@ Nodes (4): padding-y, padding-y, $type, $value
 Cohesion: 0.25
 Nodes (7): Composition, Copy deck, Layout sketch 1280px:, Layout sketch 360px:, Owner Onboarding Page — route `/owner/onboarding`, Screenshot review log, UI UX Pro Max evidence
 
-### Community 559 - "check-latest-version.cjs"
-Cohesion: 0.38
-Nodes (6): CHECK_REASON, checkLatestVersion(), { execNpm }, main(), execNpm(), _spawnResult()
+### Community 559 - "gsd-update-banner.js"
+Cohesion: 0.33
+Nodes (8): buildBannerOutput(), fs, main(), os, path, readCache(), recordFailureWarning(), shouldSuppressFailureWarning()
 
 ### Community 560 - "Admin Verification Page — route `/admin/verification`"
 Cohesion: 0.29
@@ -1972,28 +1971,28 @@ Cohesion: 0.17
 Nodes (6): router, CreateAmenitySchema, CreateCurfewRuleSchema, CreateListingSchema, CreateNearbyPlaceSchema, CreateRuleSchema
 
 ### Community 568 - "search/page.jsx"
-Cohesion: 0.29
-Nodes (8): INITIAL_FILTERS, MOCK_LISTINGS, SearchPage(), FilterBar(), ListingCard(), MapView(), ViewTogglePill(), Components used and new components needed
+Cohesion: 0.33
+Nodes (7): INITIAL_FILTERS, MOCK_LISTINGS, SearchPage(), FilterBar(), MapView(), ViewTogglePill(), Components used and new components needed
 
 ### Community 569 - "run-checks.js"
 Cohesion: 0.29
 Nodes (6): BANS, checkPackages(), checkUiRules(), scanAppPages(), scanDirForTs(), uiDirs
 
+### Community 570 - "scope.js"
+Cohesion: 0.13
+Nodes (5): invites, orgMembers, propertyMembers, InvitesController, InvitesService
+
 ### Community 571 - "5. Core Features"
 Cohesion: 0.18
 Nodes (11): 5.10 AI features ("beyond a chatbot"), 5.1 Discovery (marketplace), 5.2 Owner / operator onboarding and listing, 5.3 Booking and stay lifecycle, 5.4 Rent and payments (UPI-direct), 5.5 Mess (marketplace + operations), 5.6 Communication and complaints, 5.7 Security, entry/exit, CCTV (all per property) (+3 more)
 
-### Community 573 - "graphifyStatus"
-Cohesion: 0.27
-Nodes (9): countCommitsBetween(), graphifyStatus(), readGitHead(), Graphify Auto-Update — Status Surfacing, How the planner surfaces it (zero new prompt content), Opt-in reminder, The status file, Why this design (+1 more)
-
-### Community 577 - "scripts"
-Cohesion: 0.25
-Nodes (8): scripts, db:generate, db:migrate, db:verify, dev, lint, start, test
-
 ### Community 578 - "Composition"
 Cohesion: 0.25
 Nodes (7): Composition, Layout sketch 1280px:, Layout sketch 360px:, Layout sketch 768px:, Mess Counter Scan Page — route `/manage/mess/scan`, Screenshot review log, UI UX Pro Max evidence
+
+### Community 579 - "input"
+Cohesion: 0.29
+Nodes (8): padding-x, input, $type, $value, focus-ring, padding-x, $type, $value
 
 ### Community 580 - "Complaints & Maintenance Page — route `/stay/complaints`"
 Cohesion: 0.20
@@ -2003,37 +2002,81 @@ Nodes (9): Complaints & Maintenance Page — route `/stay/complaints`, Compositi
 Cohesion: 0.20
 Nodes (9): Composition, Copy deck, Layout sketch 1280px:, Layout sketch 360px:, Layout sketch 768px:, Notices Page — route `/stay/notices`, Screenshot review log, States (+1 more)
 
-### Community 582 - "11. Session Log (newest first)"
-Cohesion: 0.25
-Nodes (8): 11. Session Log (newest first), 2026-10-08 — Re-scope and starter kit, 2026-10-19 — Phase 5 Marketplace Discovery & Alpha Acceptance Complete, 2026-11-16 — Phase 6.3 Mess Discovery & Detail Page (P-04d) via UI Gate, 2026-11-16 — Phase 6.4 Weekly Menu Management & Resident Menu View, 2026-11-16 — Phase 6.5 Plans and Subscription Purchase (UPI Flow), 2026-11-16 — Phase 6.6 Meal Coupons & Guest Tokens, 2026-11-16 — Phase 6.7 Meal Scan at Counter (Duplicate Guard & Balance)
+### Community 582 - "$type"
+Cohesion: 0.60
+Nodes (5): $type, $value, 700, 700, 700
 
 ### Community 584 - "Maintenance Management Page — route `/manage/maintenance`"
 Cohesion: 0.29
 Nodes (6): Composition, Layout sketch 360px:, Layout sketch 768px / 1280px:, Maintenance Management Page — route `/manage/maintenance`, Screenshot review log, UI UX Pro Max evidence
 
+### Community 585 - "$type"
+Cohesion: 0.60
+Nodes (5): $type, $value, border, border, border
+
+### Community 586 - "radius"
+Cohesion: 0.60
+Nodes (5): radius, radius, radius, $type, $value
+
+### Community 588 - "50"
+Cohesion: 0.67
+Nodes (4): $type, $value, 50, 50
+
+### Community 589 - "800"
+Cohesion: 0.67
+Nodes (4): $type, $value, 800, 800
+
+### Community 590 - "destructive"
+Cohesion: 0.67
+Nodes (3): destructive, $type, $value
+
+### Community 591 - "destructive-foreground"
+Cohesion: 0.67
+Nodes (3): destructive-foreground, $type, $value
+
+### Community 592 - "muted"
+Cohesion: 0.67
+Nodes (3): muted, $type, $value
+
 ### Community 593 - "api/package.json"
-Cohesion: 0.05
-Nodes (36): devDependencies, drizzle-kit, supertest, vitest, @dormio/config, @dormio/shared, zod, main (+28 more)
+Cohesion: 0.06
+Nodes (34): devDependencies, drizzle-kit, supertest, vitest, @dormio/config, @dormio/shared, zod, main (+26 more)
+
+### Community 594 - "primary-foreground"
+Cohesion: 0.67
+Nodes (3): primary-foreground, $type, $value
+
+### Community 595 - "ring"
+Cohesion: 0.67
+Nodes (3): ring, $type, $value
+
+### Community 596 - "secondary-foreground"
+Cohesion: 0.67
+Nodes (3): secondary-foreground, $type, $value
+
+### Community 597 - "white"
+Cohesion: 0.67
+Nodes (3): white, $type, $value
 
 ## Knowledge Gaps
-- **3505 isolated node(s):** `{ execNpm }`, `CHECK_REASON`, `fs`, `path`, `core` (+3500 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4538 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **226 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **3514 isolated node(s):** `{ execNpm }`, `CHECK_REASON`, `fs`, `path`, `core` (+3509 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4552 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **212 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `capture()` connect `GSD — Get Shit Done` to `DesignSystemGenerator`?**
-  _High betweenness centrality (0.105) - this node is a cross-community bridge._
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `error()` (e.g. with `runCommand()` and `core.cjs`) actually correct?**
   _`error()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `{ execNpm }`, `CHECK_REASON`, `fs` to the rest of the system?**
-  _3505 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _3514 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `components/page.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.09805735430157261 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09438775510204081 - nodes in this community are weakly interconnected._
 - **Why does `VerifyEmailContent()` connect `react` to `GSD — Get Shit Done`?**
-  _High betweenness centrality (0.105) - this node is a cross-community bridge._
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `runCommand()` (e.g. with `parseNamedArgs()` and `error()`) actually correct?**
   _`runCommand()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `phase.cjs` be split into smaller, more focused modules?**
-  _Cohesion score 0.06676342525399129 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0953058321479374 - nodes in this community are weakly interconnected._

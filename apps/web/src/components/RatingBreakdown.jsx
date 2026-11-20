@@ -57,18 +57,22 @@ export default function RatingBreakdown({ overallRating = 4.8, totalReviews = 38
       {/* Verified Reviews Cards Stream */}
       <div className="space-y-3 pt-2">
         {reviews.map((rev) => (
-          <div key={rev.author} className="p-4 rounded-lg bg-card border border-border shadow-sm">
-            <div className="flex items-start justify-between mb-2">
+          <div
+            key={rev.author || rev.id}
+            className="p-4 rounded-xl bg-card border border-border shadow-sm space-y-2"
+          >
+            <div className="flex items-start justify-between">
               <div>
                 <div className="font-heading font-bold text-sm text-foreground flex items-center gap-2">
                   <span>{rev.author}</span>
-                  <span className="px-2 py-0.5 rounded-pill bg-muted text-mess text-xs font-semibold flex items-center gap-1">
+                  <span className="px-2 py-0.5 rounded-full bg-mess/10 text-mess text-xs font-semibold flex items-center gap-1 border border-mess/20">
                     <ShieldCheck size={12} weight="fill" />
-                    Verified Resident
+                    Verified Stay
                   </span>
                 </div>
                 <div className="text-xs text-muted-foreground mt-0.5">
-                  {rev.college} · Stayed in {rev.roomType} · {rev.duration}
+                  {rev.college ? `${rev.college} · ` : ''}Stayed in{' '}
+                  {rev.roomType || 'Standard Room'} · {rev.duration || '6 months'}
                 </div>
               </div>
               <div className="flex items-center gap-1 text-xs font-bold text-secondary">
@@ -76,9 +80,25 @@ export default function RatingBreakdown({ overallRating = 4.8, totalReviews = 38
                 <span>{rev.rating}</span>
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed italic">
+            <p className="text-xs sm:text-sm text-foreground leading-relaxed italic">
               &ldquo;{rev.comment}&rdquo;
             </p>
+
+            {/* Owner Reply if present */}
+            {rev.reply && (
+              <div className="p-3 bg-muted/50 rounded-lg border-l-2 border-primary text-xs space-y-1 mt-2">
+                <div className="font-bold text-foreground flex items-center gap-1.5">
+                  <CheckCircle size={13} weight="fill" className="text-primary" />
+                  <span>Owner Response</span>
+                  {rev.reply.repliedAt && (
+                    <span className="text-muted-foreground font-normal">
+                      · {new Date(rev.reply.repliedAt).toLocaleDateString()}
+                    </span>
+                  )}
+                </div>
+                <p className="text-muted-foreground">{rev.reply.replyText}</p>
+              </div>
+            )}
           </div>
         ))}
       </div>

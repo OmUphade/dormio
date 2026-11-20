@@ -34,6 +34,11 @@ import {
   IncidentCategory,
   IncidentSeverity,
   IncidentStatus,
+  ReviewType,
+  ReviewStatus,
+  ReportTargetType,
+  ReportReason,
+  ReportStatus,
 } from './enums.js';
 
 export const PropertyKindSchema = z.nativeEnum(PropertyKind);
@@ -832,4 +837,62 @@ export const CreateIncidentSchema = z.object({
 export const UpdateIncidentStatusSchema = z.object({
   status: IncidentStatusSchema,
   resolutionNotes: z.string().max(1000).optional(),
+});
+
+export const ReviewTypeSchema = z.nativeEnum(ReviewType);
+export const ReviewStatusSchema = z.nativeEnum(ReviewStatus);
+export const ReportTargetTypeSchema = z.nativeEnum(ReportTargetType);
+export const ReportReasonSchema = z.nativeEnum(ReportReason);
+export const ReportStatusSchema = z.nativeEnum(ReportStatus);
+
+export const StayRatingDimensionsSchema = z.object({
+  cleanliness: z.number().min(1).max(5),
+  safety: z.number().min(1).max(5),
+  food: z.number().min(1).max(5),
+  value: z.number().min(1).max(5),
+  owner: z.number().min(1).max(5),
+});
+
+export const MessRatingDimensionsSchema = z.object({
+  taste: z.number().min(1).max(5),
+  hygiene: z.number().min(1).max(5),
+  quantity: z.number().min(1).max(5),
+  value: z.number().min(1).max(5),
+});
+
+export const CreateStayReviewSchema = z.object({
+  propertyId: z.string().uuid(),
+  bookingId: z.string().uuid().optional(),
+  stayId: z.string().uuid().optional(),
+  dimensions: StayRatingDimensionsSchema,
+  title: z.string().min(3).max(100),
+  comment: z.string().min(10).max(1500),
+  photos: z.array(z.string().url()).default([]),
+});
+
+export const CreateMessReviewSchema = z.object({
+  propertyId: z.string().uuid(),
+  messSubscriptionId: z.string().uuid(),
+  dimensions: MessRatingDimensionsSchema,
+  title: z.string().min(3).max(100),
+  comment: z.string().min(10).max(1500),
+  photos: z.array(z.string().url()).default([]),
+});
+
+export const CreateReviewReplySchema = z.object({
+  replyText: z.string().min(5).max(1000),
+});
+
+export const CreateModerationReportSchema = z.object({
+  propertyId: z.string().uuid().optional(),
+  targetType: ReportTargetTypeSchema,
+  targetId: z.string().min(1),
+  reason: ReportReasonSchema,
+  details: z.string().min(5).max(1000),
+});
+
+export const ResolveModerationReportSchema = z.object({
+  status: ReportStatusSchema,
+  resolutionNotes: z.string().max(1000).optional(),
+  actionTaken: z.enum(['NONE', 'HIDE_CONTENT', 'SUSPEND_LISTING', 'WARN_USER']).default('NONE'),
 });

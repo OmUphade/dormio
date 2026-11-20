@@ -2,7 +2,7 @@
 
 > The living brain of the project. Agents read this **first** every session and update it **last**. Keep it short and factual; archive old detail.
 
-**Last updated:** 2026-11-20 | **Updated by:** Agent closeout (Phase 10 completion)
+**Last updated:** 2026-11-20 | **Updated by:** Agent closeout (Phase 11 completion)
 
 ---
 
@@ -11,13 +11,13 @@
 | Item           | Value                                                                                                                                             |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Product        | **Dormio**: marketplace (find hostel/PG/mess by area) + stay manager (rent, complaints, notices, meals) + operator console (owners, institutions) |
-| Current phase  | Phase 10 Complete (Security, Entry/Exit & CCTV) / Next: Phase 11 (Reviews, Ratings & Trust)                                                       |
-| Progress       | 106 / 149 tasks (71%)                                                                                                                             |
-| Active task    | Ready for Phase 11 (11.1 Verified reviews)                                                                                                        |
-| Next task      | Phase 11: Task 11.1: Verified reviews                                                                                                             |
-| Release target | Alpha "Find" = Phases 1–5 (Fully Achieved & Verified); Beta "Live" = Phases 6–11 (In Progress)                                                    |
+| Current phase  | Phase 11 Complete (Reviews, Ratings & Trust) / Next: Phase 12 (Dashboards, Analytics & Reports)                                                   |
+| Progress       | 112 / 149 tasks (75%)                                                                                                                             |
+| Active task    | Ready for Phase 12 (12.1 Owner dashboard)                                                                                                         |
+| Next task      | Phase 12: Task 12.1: Owner dashboard                                                                                                              |
+| Release target | Alpha "Find" = Phases 1–5 (Fully Achieved & Verified); Beta "Live" = Phases 6–11 (Fully Achieved & Verified)                                      |
 | Blocker        | None                                                                                                                                              |
-| Repo state     | Monorepo active, apps/web with 29 static pages, apps/api with 186 passing tests across 22 test suites, CI gate checks clean                       |
+| Repo state     | Monorepo active, apps/web with 29 static pages, apps/api with 203 passing tests across 23 test suites, CI gate checks clean                       |
 | Deployed?      | No                                                                                                                                                |
 
 ---
@@ -90,12 +90,13 @@
 | 2026-11-20 | 8.1–8.9 | Implemented Phase 8 Rent & Payments (UPI-direct): Fee structures & recurring monthly rent invoices, per-owner UPI VPA, dynamic NPCI UPI QR (SVG) & upi:// deep links, UTR submission with unique(property_id, utr) index, staff verification queue (payments never marked paid from resident claim/screenshot alone), offline cash/bank payment recording, printable PDF receipts and invoice downloads, dues dashboard & BullMQ reminders, late-fee rules engine (grace period, daily rate, cap), append-only immutable deposit ledger, bank-statement CSV import with UTR auto-match, financial reports and RFC-4180 CSV export, Rent Ledger UI (P-04g) at /stay/rent, 20 unit tests, and 12 multi-tenant isolation tests (132 tests passing) |
 | 2026-11-20 | 9.1–9.10 | Implemented Phase 9 Communication & Complaints: Notices with audience targeting & pin/expiry, circular read-acknowledgment tracking, notification service (in-app + email dispatch via Mailpit with preferences & retries), real-time emergency alert broadcast with SSE stream, complaint lifecycle with category-specific SLA timers (12h-72h) & auto-escalation, complaint comments timeline, maintenance technician view with resolution proof photo capture, resident satisfaction rating & reopen flow, complaint analytics, dual-approval outpass/leave workflow (guardian + warden), visitor pre-registration with gate check-in/out, Notice Board UI (P-04h at /stay/notices), Complaints Desk UI (P-04i at /stay/complaints), Maintenance Station UI (/manage/maintenance), 23 unit tests, and 15 multi-tenant isolation tests (158 tests passing) |
 | 2026-11-20 | 10.1–10.9 | Implemented Phase 10 Security, Entry/Exit & CCTV (core tasks, 🅿 items deferred): Rotating HMAC-signed 60s QR gate pass with countdown ring, Gate scan verification API with anti-passback and idempotency protection, Curfew rules engine with IST late-entry breach calculations (minutes late) and guardian alert notifications, Visitor gate management (pre-registered pass verification code and walk-in ID proof registration & departure checkout), Guard PWA Console (P-04j at /guard/scan) with glanceable high-contrast color-coded verdict banners (Green/Amber/Red), direction toggle, offline scan queue with localStorage persistence & sync, CCTV camera registry and feature flag with "CCTV-monitored" trust badge on listings, Edge connector Docker kit (go2rtc + cloudflared) with 24h pairing token handshake, signed ephemeral live view stream URLs (5m TTL) restricted to security staff/wardens with audit log recording in cctv_view_audit_logs, Security incidents and theft reporting desk with severity/category filters and evidence link, 23 unit tests, and 20 multi-tenant isolation tests (186 tests passing) |
+| 2026-11-20 | 11.1–11.6 | Implemented Phase 11 Reviews, Ratings & Trust (core tasks, 🅿 items deferred): DB-enforced verified reviews requiring real Booking or MessSubscription linkage with multi-dimensional ratings (cleanliness, safety, food, value, owner for stays; taste, hygiene, quantity, value for dining messes), owner replies (1 verified reply per review), Bayesian rating aggregates (C=5, M=4.0 prior) wired into search ranking and listing cards, user reporting and admin moderation queue with automated resolution actions (HIDE_CONTENT, SUSPEND_LISTING), verified-stay and verified-owner badges with multi-factor trust score (0–100), spam throttles on seeker enquiries (max 5/hour), contact masking and PII sanitization in public reviews DTO, 13 unit tests, and 24 multi-tenant isolation tests (203 tests passing) |
 
 ## 4. In Progress
 
-| Task | Started | State | Next step                                  |
-| ---- | ------- | ----- | ------------------------------------------ |
-| —    | —       | Idle  | Ready for Phase 11 (11.1 Verified reviews) |
+| Task | Started | State | Next step                                 |
+| ---- | ------- | ----- | ----------------------------------------- |
+| —    | —       | Idle  | Ready for Phase 12 (12.1 Owner dashboard) |
 
 ## 5. Changes Log
 

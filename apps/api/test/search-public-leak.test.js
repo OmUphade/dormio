@@ -195,6 +195,12 @@ describe('Phase 5: Search Discovery, Public-Leak & Lead Inquiries Suite', () => 
   });
 
   it('POST /api/v1/leads/enquiries records new prospective lead', async () => {
+    vi.spyOn(db, 'select').mockReturnValueOnce({
+      from: () => ({
+        where: async () => [],
+      }),
+    });
+
     vi.spyOn(db, 'insert').mockReturnValueOnce({
       values: () => ({
         returning: async () => [
