@@ -1,7 +1,7 @@
 // ui-spec: design-system/dormio/pages/my-stay.md
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -33,6 +33,24 @@ export default function MyStayPage() {
   const [rateComment, setRateComment] = useState('');
   const [rateSubmitted, setRateSubmitted] = useState(false);
   const [showVacateModal, setShowVacateModal] = useState(false);
+  const [qrSecondsLeft, setQrSecondsLeft] = useState(58);
+  const [qrToken, setQrToken] = useState('DRM-PASS-8888-A9F2');
+
+  useEffect(() => {
+    if (!showQrModal) return;
+    const interval = setInterval(() => {
+      setQrSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setQrToken(
+            `DRM-PASS-${Math.floor(1000 + Math.random() * 9000)}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`
+          );
+          return 60;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [showQrModal]);
   const [vacateDate, setVacateDate] = useState('');
   const [vacateReason, setVacateReason] = useState('');
   const [vacateSubmitted, setVacateSubmitted] = useState(false);
@@ -356,11 +374,17 @@ export default function MyStayPage() {
               </button>
             </div>
 
-            <div className="space-y-2">
-              <div className="w-48 h-48 mx-auto bg-muted border-2 border-primary/40 rounded-xl flex items-center justify-center shadow-inner">
+            <div className="space-y-3">
+              <div className="w-48 h-48 mx-auto bg-muted border-2 border-primary/40 rounded-xl flex items-center justify-center shadow-inner relative">
                 <QrCode className="w-36 h-36 text-primary" />
               </div>
-              <p className="text-xs font-mono text-muted-foreground">TOKEN-DORMIO-RES-8888</p>
+              <div className="space-y-1">
+                <p className="text-xs font-mono font-bold text-foreground">{qrToken}</p>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-security/10 text-security text-xs font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-security animate-ping" />
+                  <span>Rotating pass · {qrSecondsLeft}s remaining</span>
+                </div>
+              </div>
             </div>
 
             <div className="text-xs text-left bg-muted/40 p-3 rounded-lg border border-border space-y-1">

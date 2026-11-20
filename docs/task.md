@@ -11,31 +11,31 @@
 | Metric               | Count   |
 | -------------------- | ------- |
 | **Total tasks**      | **149** |
-| ✅ Completed         | 58      |
+| ✅ Completed         | 106     |
 | 🔄 In progress       | 0       |
-| ⬜ Not started       | 91      |
-| ⏸ Blocked            | 0       |
-| **Overall progress** | **39%** |
+| ⬜ Not started       | 40      |
+| ⏸ Blocked / Deferred | 3       |
+| **Overall progress** | **71%** |
 
-| Phase | Name                                          | Tasks   | Done   | In progress | Release |
-| ----- | --------------------------------------------- | ------- | ------ | ----------- | ------- |
-| 0     | Planning & Documentation                      | 7       | 7      | 0           | —       |
-| 1     | Project Setup & Agent Tooling                 | 10      | 10     | 0           | 🅰       |
-| 2     | UI Foundation via UI UX Pro Max               | 9       | 9      | 0           | 🅰       |
-| 3     | Auth, Accounts & Access Control               | 9       | 9      | 0           | 🅰       |
-| 4     | Owner Onboarding & Listing Management         | 11      | 11     | 0           | 🅰       |
-| 5     | Marketplace Discovery (Hostels & PGs)         | 12      | 12     | 0           | 🅰       |
-| 6     | Mess Marketplace & Mess Management            | 12      | 0      | 0           | 🅱       |
-| 7     | Booking & Stay Lifecycle                      | 9       | 0      | 0           | 🅱       |
-| 8     | Rent & Payments (UPI-direct)                  | 9       | 0      | 0           | 🅱       |
-| 9     | Communication & Complaints                    | 10      | 0      | 0           | 🅱       |
-| 10    | Security, Entry/Exit & CCTV (optional module) | 11      | 0      | 0           | 🅱/🏁    |
-| 11    | Reviews, Ratings & Trust                      | 7       | 0      | 0           | 🅱       |
-| 12    | Dashboards, Analytics & Reports               | 6       | 0      | 0           | 🏁      |
-| 13    | AI Layer                                      | 12      | 0      | 0           | 🅱/🏁    |
-| 14    | PWA, Push & Performance                       | 4       | 0      | 0           | 🏁      |
-| 15    | Testing, Hardening & Launch                   | 11      | 0      | 0           | 🏁      |
-|       | **Total**                                     | **149** | **58** | **0**       |         |
+| Phase | Name                                          | Tasks   | Done    | In progress | Release |
+| ----- | --------------------------------------------- | ------- | ------- | ----------- | ------- |
+| 0     | Planning & Documentation                      | 7       | 7       | 0           | —       |
+| 1     | Project Setup & Agent Tooling                 | 10      | 10      | 0           | 🅰       |
+| 2     | UI Foundation via UI UX Pro Max               | 9       | 9       | 0           | 🅰       |
+| 3     | Auth, Accounts & Access Control               | 9       | 9       | 0           | 🅰       |
+| 4     | Owner Onboarding & Listing Management         | 11      | 11      | 0           | 🅰       |
+| 5     | Marketplace Discovery (Hostels & PGs)         | 12      | 12      | 0           | 🅰       |
+| 6     | Mess Marketplace & Mess Management            | 12      | 12      | 0           | 🅱       |
+| 7     | Booking & Stay Lifecycle                      | 9       | 9       | 0           | 🅱       |
+| 8     | Rent & Payments (UPI-direct)                  | 9       | 9       | 0           | 🅱       |
+| 9     | Communication & Complaints                    | 10      | 10      | 0           | 🅱       |
+| 10    | Security, Entry/Exit & CCTV (optional module) | 11      | 8       | 0           | 🅱/🏁    |
+| 11    | Reviews, Ratings & Trust                      | 7       | 0       | 0           | 🅱       |
+| 12    | Dashboards, Analytics & Reports               | 6       | 0       | 0           | 🏁      |
+| 13    | AI Layer                                      | 12      | 0       | 0           | 🅱/🏁    |
+| 14    | PWA, Push & Performance                       | 4       | 0       | 0           | 🏁      |
+| 15    | Testing, Hardening & Launch                   | 11      | 0       | 0           | 🏁      |
+|       | **Total**                                     | **149** | **106** | **0**       |         |
 
 **Suggested build order:** 0 → 1 → 2 → 3 → 4 → 5 (Alpha: marketplace live) → 8 → 7 → 9 → 6 → 11 → 10 → 12 → 13 → 14 → 15.
 Reason: owners and seekers must meet first (listings + search), then money and stays, then daily-living features, then AI.
@@ -172,19 +172,19 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 9.9 Outpass / leave with manager and guardian approval
 - ✅ 9.10 Visitor pre-registration (resident side)
 
-## Phase 10: Security, Entry/Exit & CCTV (optional module) (0/11)
+## Phase 10: Security, Entry/Exit & CCTV (optional module) (8/11, 🅿 skipped)
 
-- ⬜ 10.1 Gate entry/exit by rotating QR scan 🅱
-- ⬜ 10.2 Curfew rules, late-entry flags, blocked-resident handling 🅱
-- ⬜ 10.3 Visitor management at gate (approve/deny, ID photo, times)
-- ⬜ 10.4 Guardian notification on entry/exit and late entry
-- ⬜ 10.5 Guard PWA screen with offline queue + sync
-- ⬜ 10.6 CCTV feature flag + camera registry + "CCTV-monitored" badge on listing/detail
-- ⬜ 10.7 Edge connector kit (`infra/edge-connector`) + pairing + live view via signed URLs + view audit log
-- ⬜ 10.8 CCTV event ingestion from Frigate + snapshot retention job 🅿
-- ⬜ 10.9 Incident and theft reporting (evidence, severity, timeline, link to camera events) 🅱
-- ⬜ 10.10 Lost and found 🅿
-- ⬜ 10.11 Security dashboard and patrol check-ins 🅿
+- ✅ 10.1 Gate entry/exit by rotating QR scan 🅱
+- ✅ 10.2 Curfew rules, late-entry flags, blocked-resident handling 🅱
+- ✅ 10.3 Visitor management at gate (approve/deny, ID photo, times)
+- ✅ 10.4 Guardian notification on entry/exit and late entry
+- ✅ 10.5 Guard PWA screen with offline queue + sync
+- ✅ 10.6 CCTV feature flag + camera registry + "CCTV-monitored" badge on listing/detail
+- ✅ 10.7 Edge connector kit (`infra/edge-connector`) + pairing + live view via signed URLs + view audit log
+- ⏸️ 10.8 CCTV event ingestion from Frigate + snapshot retention job 🅿 (deferred)
+- ✅ 10.9 Incident and theft reporting (evidence, severity, timeline, link to camera events) 🅱
+- ⏸️ 10.10 Lost and found 🅿 (deferred)
+- ⏸️ 10.11 Security dashboard and patrol check-ins 🅿 (deferred)
 
 ## Phase 11: Reviews, Ratings & Trust (0/7)
 

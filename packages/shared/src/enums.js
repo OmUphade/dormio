@@ -309,5 +309,68 @@ export const NotificationType = {
   EMERGENCY: 'EMERGENCY',
   OUTPASS: 'OUTPASS',
   VISITOR: 'VISITOR',
+  GATE_ALERT: 'GATE_ALERT',
+  CURFEW_ALERT: 'CURFEW_ALERT',
   GENERAL: 'GENERAL',
+};
+
+export const GateDirection = {
+  ENTRY: 'ENTRY',
+  EXIT: 'EXIT',
+};
+
+export const GatePassType = {
+  ROTATING_QR: 'ROTATING_QR',
+  MANUAL_ROOM: 'MANUAL_ROOM',
+  OUTPASS: 'OUTPASS',
+  VISITOR_PASS: 'VISITOR_PASS',
+  WALK_IN_VISITOR: 'WALK_IN_VISITOR',
+};
+
+export const GateScanStatus = {
+  APPROVED: 'APPROVED',
+  LATE: 'LATE',
+  BLOCKED: 'BLOCKED',
+  DENIED: 'DENIED',
+};
+
+export const CurfewLateAction = {
+  FLAG_LATE: 'FLAG_LATE',
+  BLOCK: 'BLOCK',
+  REQUIRE_WARDEN: 'REQUIRE_WARDEN',
+};
+
+export const CameraStatus = {
+  ACTIVE: 'ACTIVE',
+  OFFLINE: 'OFFLINE',
+  MAINTENANCE: 'MAINTENANCE',
+};
+
+export const PairingTokenStatus = {
+  PENDING: 'PENDING',
+  PAIRED: 'PAIRED',
+  REVOKED: 'REVOKED',
+};
+
+export const IncidentCategory = {
+  THEFT: 'THEFT',
+  DAMAGE: 'DAMAGE',
+  DISCIPLINE: 'DISCIPLINE',
+  TRESPASS: 'TRESPASS',
+  SAFETY: 'SAFETY',
+  OTHER: 'OTHER',
+};
+
+export const IncidentSeverity = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL',
+};
+
+export const IncidentStatus = {
+  REPORTED: 'REPORTED',
+  INVESTIGATING: 'INVESTIGATING',
+  RESOLVED: 'RESOLVED',
+  DISMISSED: 'DISMISSED',
 };

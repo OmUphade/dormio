@@ -32,6 +32,8 @@ import messRouter from './modules/mess/routes.js';
 import bookingsRouter from './modules/bookings/routes.js';
 import { paymentRoutes } from './modules/payments/routes.js';
 import { communicationRoutes } from './modules/communication/routes.js';
+import { securityRoutes } from './modules/security/routes.js';
+import { cctvRoutes } from './modules/cctv/routes.js';
 
 export function createApp() {
   const app = express();
@@ -126,6 +128,8 @@ export function createApp() {
   v1Router.use('/bookings', bookingsRouter);
   v1Router.use('/payments', paymentRoutes);
   v1Router.use('/communication', communicationRoutes);
+  v1Router.use('/security', securityRoutes);
+  v1Router.use('/cctv', cctvRoutes);
 
   app.use('/api/v1', v1Router);
 

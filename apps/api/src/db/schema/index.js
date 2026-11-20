@@ -15,3 +15,4 @@ export * from './mess.js';
 export * from './bookings.js';
 export * from './payments.js';
 export * from './communication.js';
+export * from './security.js';

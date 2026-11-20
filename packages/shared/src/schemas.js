@@ -26,6 +26,14 @@ import {
   ApprovalStatus,
   VisitorStatus,
   NotificationType,
+  GateDirection,
+  GatePassType,
+  GateScanStatus,
+  CurfewLateAction,
+  CameraStatus,
+  IncidentCategory,
+  IncidentSeverity,
+  IncidentStatus,
 } from './enums.js';
 
 export const PropertyKindSchema = z.nativeEnum(PropertyKind);
@@ -718,4 +726,110 @@ export const CreateVisitorPreRegistrationSchema = z.object({
 
 export const UpdateVisitorStatusSchema = z.object({
   status: VisitorStatusSchema,
+});
+
+export const GateDirectionSchema = z.nativeEnum(GateDirection);
+export const GatePassTypeSchema = z.nativeEnum(GatePassType);
+export const GateScanStatusSchema = z.nativeEnum(GateScanStatus);
+export const CurfewLateActionSchema = z.nativeEnum(CurfewLateAction);
+export const CameraStatusSchema = z.nativeEnum(CameraStatus);
+export const IncidentCategorySchema = z.nativeEnum(IncidentCategory);
+export const IncidentSeveritySchema = z.nativeEnum(IncidentSeverity);
+export const IncidentStatusSchema = z.nativeEnum(IncidentStatus);
+
+export const GateScanRequestSchema = z.object({
+  scannedToken: z.string().min(10, 'Invalid pass token'),
+  direction: GateDirectionSchema,
+  idempotencyKey: z.string().min(8).max(64).optional(),
+  notes: z.string().max(255).optional(),
+  overrideAllow: z.boolean().default(false),
+});
+
+export const GateManualScanRequestSchema = z.object({
+  stayId: z.string().uuid().optional(),
+  userId: z.string().uuid().optional(),
+  roomNumber: z.string().optional(),
+  direction: GateDirectionSchema,
+  idempotencyKey: z.string().min(8).max(64).optional(),
+  notes: z.string().max(255).optional(),
+});
+
+export const UpdateCurfewConfigSchema = z.object({
+  curfewTime: z.string().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Invalid 24-hr time format HH:MM'),
+  morningUnlockTime: z
+    .string()
+    .regex(/^([01]\d|2[0-3]):([0-5]\d)$/, 'Invalid 24-hr time format HH:MM')
+    .default('06:00'),
+  graceMinutes: z.number().int().min(0).max(120).default(15),
+  lateAction: CurfewLateActionSchema.default(CurfewLateAction.FLAG_LATE),
+  notifyGuardianOnExit: z.boolean().default(true),
+  notifyGuardianOnLate: z.boolean().default(true),
+  isEnabled: z.boolean().default(true),
+});
+
+export const VerifyVisitorPassSchema = z.object({
+  passCode: z.string().min(4).max(32),
+  direction: GateDirectionSchema.default(GateDirection.ENTRY),
+  idempotencyKey: z.string().min(8).max(64).optional(),
+});
+
+export const CreateWalkInVisitorSchema = z.object({
+  propertyId: z.string().uuid(),
+  residentStayId: z.string().uuid().optional(),
+  residentUserId: z.string().uuid().optional(),
+  visitorName: z.string().min(2).max(100),
+  visitorPhone: z.string().regex(/^\+?[1-9]\d{9,14}$/, 'Invalid phone number format'),
+  purpose: z.string().min(3).max(200),
+  idProofType: z.enum(['AADHAAR', 'DRIVING_LICENSE', 'COLLEGE_ID', 'OTHER']).default('OTHER'),
+  idPhotoUrl: z.string().url().optional(),
+  idempotencyKey: z.string().min(8).max(64).optional(),
+});
+
+export const CheckoutVisitorSchema = z.object({
+  notes: z.string().max(255).optional(),
+});
+
+export const CreateCameraSchema = z.object({
+  propertyId: z.string().uuid(),
+  name: z.string().min(2).max(100),
+  location: z.string().min(2).max(150),
+  rtspPath: z.string().min(5).max(255),
+  webrtcStreamName: z.string().min(2).max(64),
+});
+
+export const UpdateCameraSchema = z.object({
+  name: z.string().min(2).max(100).optional(),
+  location: z.string().min(2).max(150).optional(),
+  rtspPath: z.string().min(5).max(255).optional(),
+  webrtcStreamName: z.string().min(2).max(64).optional(),
+  isOnline: z.boolean().optional(),
+  status: CameraStatusSchema.optional(),
+});
+
+export const CreatePairingTokenSchema = z.object({
+  propertyId: z.string().uuid(),
+});
+
+export const PairEdgeConnectorSchema = z.object({
+  token: z.string().min(16),
+  connectorVersion: z.string().max(32).default('1.0.0'),
+  connectorIp: z.string().ip().optional(),
+});
+
+export const CreateIncidentSchema = z.object({
+  propertyId: z.string().uuid(),
+  title: z.string().min(3).max(150),
+  description: z.string().min(10).max(1500),
+  category: IncidentCategorySchema,
+  severity: IncidentSeveritySchema.default(IncidentSeverity.MEDIUM),
+  occurredAt: z.string(),
+  location: z.string().max(150).optional(),
+  evidenceUrls: z.array(z.string().url()).default([]),
+  linkedCameraId: z.string().uuid().optional(),
+  linkedGateEventId: z.string().uuid().optional(),
+});
+
+export const UpdateIncidentStatusSchema = z.object({
+  status: IncidentStatusSchema,
+  resolutionNotes: z.string().max(1000).optional(),
 });

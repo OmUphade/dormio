@@ -210,5 +210,46 @@ describe('Tenant Isolation & Public Leak Tests', () => {
       });
       expect(res.status).toBe(401);
     });
+
+    it('Gate pass scan requires authentication', async () => {
+      const res = await request(app).post('/api/v1/security/gate/scan').send({
+        scannedToken: 'DRM-TOKEN-SAMPLE-1234',
+        direction: 'ENTRY',
+      });
+      expect(res.status).toBe(401);
+    });
+
+    it('Walk-in visitor registration requires authentication', async () => {
+      const res = await request(app).post('/api/v1/security/visitors/walk-in').send({
+        propertyId: '11111111-2222-3333-4444-555555555555',
+        visitorName: 'Guest',
+        visitorPhone: '9876543210',
+        purpose: 'Meeting resident',
+      });
+      expect(res.status).toBe(401);
+    });
+
+    it('CCTV camera list requires authentication', async () => {
+      const res = await request(app).get('/api/v1/cctv/cameras');
+      expect(res.status).toBe(401);
+    });
+
+    it('CCTV stream token requires authentication', async () => {
+      const res = await request(app).get(
+        '/api/v1/cctv/stream-token/aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa'
+      );
+      expect(res.status).toBe(401);
+    });
+
+    it('Incident reporting requires authentication', async () => {
+      const res = await request(app).post('/api/v1/security/incidents').send({
+        propertyId: '11111111-2222-3333-4444-555555555555',
+        title: 'Suspicious intruder',
+        description: 'Unidentified person outside block',
+        category: 'SAFETY',
+        occurredAt: '2026-10-25T14:00:00Z',
+      });
+      expect(res.status).toBe(401);
+    });
   });
 });

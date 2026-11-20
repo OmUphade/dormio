@@ -27,6 +27,8 @@ export const Subjects = {
   AUDIT: 'AuditLog',
   KYC: 'KycDocument',
   INVITE: 'Invite',
+  CCTV: 'CCTV',
+  INCIDENT: 'Incident',
 };
 
 /**
@@ -84,6 +86,8 @@ export const PermissionRules = {
     { action: Actions.MANAGE, subject: Subjects.GATE },
     { action: Actions.MANAGE, subject: Subjects.MESS },
     { action: Actions.MANAGE, subject: Subjects.INVITE },
+    { action: Actions.MANAGE, subject: Subjects.CCTV },
+    { action: Actions.MANAGE, subject: Subjects.INCIDENT },
     { action: Actions.READ, subject: Subjects.AUDIT },
   ],
   [`PROP_${PropertyRole.MANAGER}`]: [
@@ -96,6 +100,8 @@ export const PermissionRules = {
     { action: Actions.MANAGE, subject: Subjects.GATE },
     { action: Actions.MANAGE, subject: Subjects.MESS },
     { action: Actions.MANAGE, subject: Subjects.INVITE },
+    { action: Actions.MANAGE, subject: Subjects.CCTV },
+    { action: Actions.MANAGE, subject: Subjects.INCIDENT },
   ],
   [`PROP_${PropertyRole.ACCOUNTANT}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },
@@ -108,11 +114,16 @@ export const PermissionRules = {
     { action: Actions.MANAGE, subject: Subjects.GATE },
     { action: Actions.MANAGE, subject: Subjects.COMPLAINT },
     { action: Actions.READ, subject: Subjects.BOOKING },
+    { action: Actions.READ, subject: Subjects.CCTV },
+    { action: Actions.MANAGE, subject: Subjects.INCIDENT },
   ],
   [`PROP_${PropertyRole.GUARD}`]: [
     { action: Actions.READ, subject: Subjects.GATE },
     { action: Actions.CREATE, subject: Subjects.GATE },
     { action: Actions.UPDATE, subject: Subjects.GATE },
+    { action: Actions.READ, subject: Subjects.CCTV },
+    { action: Actions.CREATE, subject: Subjects.INCIDENT },
+    { action: Actions.READ, subject: Subjects.INCIDENT },
   ],
   [`PROP_${PropertyRole.MESS_MANAGER}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },
@@ -130,6 +141,8 @@ export const PermissionRules = {
     { action: Actions.READ, subject: Subjects.PAYMENT },
     { action: Actions.READ, subject: Subjects.MESS },
     { action: Actions.READ, subject: Subjects.GATE },
+    { action: Actions.CREATE, subject: Subjects.INCIDENT },
+    { action: Actions.READ, subject: Subjects.INCIDENT },
   ],
   [`PROP_${PropertyRole.SUBSCRIBER}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },
