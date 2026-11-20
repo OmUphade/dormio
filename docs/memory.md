@@ -2,7 +2,7 @@
 
 > The living brain of the project. Agents read this **first** every session and update it **last**. Keep it short and factual; archive old detail.
 
-**Last updated:** 2026-11-20 | **Updated by:** Agent closeout (Phase 11 completion)
+**Last updated:** 2026-11-20 | **Updated by:** Agent closeout (Phase 12 completion)
 
 ---
 
@@ -11,13 +11,13 @@
 | Item           | Value                                                                                                                                             |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Product        | **Dormio**: marketplace (find hostel/PG/mess by area) + stay manager (rent, complaints, notices, meals) + operator console (owners, institutions) |
-| Current phase  | Phase 11 Complete (Reviews, Ratings & Trust) / Next: Phase 12 (Dashboards, Analytics & Reports)                                                   |
-| Progress       | 112 / 149 tasks (75%)                                                                                                                             |
-| Active task    | Ready for Phase 12 (12.1 Owner dashboard)                                                                                                         |
-| Next task      | Phase 12: Task 12.1: Owner dashboard                                                                                                              |
-| Release target | Alpha "Find" = Phases 1–5 (Fully Achieved & Verified); Beta "Live" = Phases 6–11 (Fully Achieved & Verified)                                      |
+| Current phase  | Phase 12 Complete (Dashboards, Analytics & Reports) / Next: Phase 13 (AI Layer)                                                                   |
+| Progress       | 118 / 149 tasks (79%)                                                                                                                             |
+| Active task    | Ready for Phase 13 (13.1 AI Gateway)                                                                                                              |
+| Next task      | Phase 13: Task 13.1: AI Gateway (Ollama provider, rate limits, non-PII cloud fallback)                                                            |
+| Release target | Alpha "Find" = Phases 1–5 (Fully Achieved & Verified); Beta "Live" = Phases 6–12 (Fully Achieved & Verified)                                      |
 | Blocker        | None                                                                                                                                              |
-| Repo state     | Monorepo active, apps/web with 29 static pages, apps/api with 203 passing tests across 23 test suites, CI gate checks clean                       |
+| Repo state     | Monorepo active, apps/web with 34 static pages, apps/api with 215 passing tests across 24 test suites, CI gate checks clean                       |
 | Deployed?      | No                                                                                                                                                |
 
 ---
@@ -91,12 +91,13 @@
 | 2026-11-20 | 9.1–9.10 | Implemented Phase 9 Communication & Complaints: Notices with audience targeting & pin/expiry, circular read-acknowledgment tracking, notification service (in-app + email dispatch via Mailpit with preferences & retries), real-time emergency alert broadcast with SSE stream, complaint lifecycle with category-specific SLA timers (12h-72h) & auto-escalation, complaint comments timeline, maintenance technician view with resolution proof photo capture, resident satisfaction rating & reopen flow, complaint analytics, dual-approval outpass/leave workflow (guardian + warden), visitor pre-registration with gate check-in/out, Notice Board UI (P-04h at /stay/notices), Complaints Desk UI (P-04i at /stay/complaints), Maintenance Station UI (/manage/maintenance), 23 unit tests, and 15 multi-tenant isolation tests (158 tests passing) |
 | 2026-11-20 | 10.1–10.9 | Implemented Phase 10 Security, Entry/Exit & CCTV (core tasks, 🅿 items deferred): Rotating HMAC-signed 60s QR gate pass with countdown ring, Gate scan verification API with anti-passback and idempotency protection, Curfew rules engine with IST late-entry breach calculations (minutes late) and guardian alert notifications, Visitor gate management (pre-registered pass verification code and walk-in ID proof registration & departure checkout), Guard PWA Console (P-04j at /guard/scan) with glanceable high-contrast color-coded verdict banners (Green/Amber/Red), direction toggle, offline scan queue with localStorage persistence & sync, CCTV camera registry and feature flag with "CCTV-monitored" trust badge on listings, Edge connector Docker kit (go2rtc + cloudflared) with 24h pairing token handshake, signed ephemeral live view stream URLs (5m TTL) restricted to security staff/wardens with audit log recording in cctv_view_audit_logs, Security incidents and theft reporting desk with severity/category filters and evidence link, 23 unit tests, and 20 multi-tenant isolation tests (186 tests passing) |
 | 2026-11-20 | 11.1–11.6 | Implemented Phase 11 Reviews, Ratings & Trust (core tasks, 🅿 items deferred): DB-enforced verified reviews requiring real Booking or MessSubscription linkage with multi-dimensional ratings (cleanliness, safety, food, value, owner for stays; taste, hygiene, quantity, value for dining messes), owner replies (1 verified reply per review), Bayesian rating aggregates (C=5, M=4.0 prior) wired into search ranking and listing cards, user reporting and admin moderation queue with automated resolution actions (HIDE_CONTENT, SUSPEND_LISTING), verified-stay and verified-owner badges with multi-factor trust score (0–100), spam throttles on seeker enquiries (max 5/hour), contact masking and PII sanitization in public reviews DTO, 13 unit tests, and 24 multi-tenant isolation tests (203 tests passing) |
+| 2026-11-20 | 12.1–12.6 | Implemented Phase 12 Dashboards, Analytics & Reports: Specialized composition patterns per persona with UI UX Pro Max chart guidance (--domain chart) and module colors per Design.md; Owner Dashboard (P-04k at /owner/dashboard) with 2-column command layout (65%/35%), top KPI strip, action queue for UTR verification, floor occupancy matrix, and accessible 6-month revenue benchmark bars; Warden / Manager Console (/manage/warden) with live operational status ribbon, complaints SLA countdown timers, outpass registry with 1-click approvals, and real-time gate scan feed; Institution Campus Analytics (/manage/institution/analytics) with multi-wing comparative capacity bars, departmental student distribution, dining telemetry, and compliance ribbon; Platform Admin Dashboard (/admin/dashboard) with network liquidity KPIs (GMV, active beds, verified listings), trust & safety moderation triage desk, and regional marketplace conversion matrix; Guardian Portal (/guardian/portal) with student ward status hero, 1-tap parental outpass consent banner, timestamped gate logs, and tax receipt downloads; Reusable Export Service (CSV per RFC-4180 and printable PDF/HTML) for Rent Roll, Occupancy, Gate Curfew Audit, and Complaints SLA; 8 unit tests and 4 multi-tenant isolation tests (215 tests passing across 24 test files) |
 
 ## 4. In Progress
 
-| Task | Started | State | Next step                                 |
-| ---- | ------- | ----- | ----------------------------------------- |
-| —    | —       | Idle  | Ready for Phase 12 (12.1 Owner dashboard) |
+| Task | Started | State | Next step                            |
+| ---- | ------- | ----- | ------------------------------------ |
+| —    | —       | Idle  | Ready for Phase 13 (13.1 AI Gateway) |
 
 ## 5. Changes Log
 

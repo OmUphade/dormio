@@ -31,6 +31,8 @@ export const Subjects = {
   INCIDENT: 'Incident',
   REVIEW: 'Review',
   MODERATION: 'Moderation',
+  ANALYTICS: 'Analytics',
+  REPORT: 'Report',
 };
 
 /**
@@ -62,6 +64,8 @@ export const PermissionRules = {
     { action: Actions.MANAGE, subject: Subjects.PAYMENT },
     { action: Actions.MANAGE, subject: Subjects.INVITE },
     { action: Actions.READ, subject: Subjects.AUDIT },
+    { action: Actions.READ, subject: Subjects.ANALYTICS },
+    { action: Actions.READ, subject: Subjects.REPORT },
   ],
   [`ORG_${OrgRole.ADMIN}`]: [
     { action: Actions.READ, subject: Subjects.ORG },
@@ -71,6 +75,8 @@ export const PermissionRules = {
     { action: Actions.READ, subject: Subjects.PAYMENT },
     { action: Actions.UPDATE, subject: Subjects.PAYMENT },
     { action: Actions.MANAGE, subject: Subjects.INVITE },
+    { action: Actions.READ, subject: Subjects.ANALYTICS },
+    { action: Actions.READ, subject: Subjects.REPORT },
   ],
   [`ORG_${OrgRole.MEMBER}`]: [
     { action: Actions.READ, subject: Subjects.ORG },
@@ -92,6 +98,8 @@ export const PermissionRules = {
     { action: Actions.MANAGE, subject: Subjects.INCIDENT },
     { action: Actions.MANAGE, subject: Subjects.REVIEW },
     { action: Actions.READ, subject: Subjects.AUDIT },
+    { action: Actions.READ, subject: Subjects.ANALYTICS },
+    { action: Actions.READ, subject: Subjects.REPORT },
   ],
   [`PROP_${PropertyRole.MANAGER}`]: [
     { action: Actions.MANAGE, subject: Subjects.PROPERTY },
@@ -106,12 +114,15 @@ export const PermissionRules = {
     { action: Actions.MANAGE, subject: Subjects.CCTV },
     { action: Actions.MANAGE, subject: Subjects.INCIDENT },
     { action: Actions.MANAGE, subject: Subjects.REVIEW },
+    { action: Actions.READ, subject: Subjects.ANALYTICS },
+    { action: Actions.READ, subject: Subjects.REPORT },
   ],
   [`PROP_${PropertyRole.ACCOUNTANT}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },
     { action: Actions.READ, subject: Subjects.BOOKING },
     { action: Actions.MANAGE, subject: Subjects.PAYMENT },
     { action: Actions.MANAGE, subject: Subjects.INVOICE },
+    { action: Actions.READ, subject: Subjects.REPORT },
   ],
   [`PROP_${PropertyRole.WARDEN}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },
@@ -120,6 +131,8 @@ export const PermissionRules = {
     { action: Actions.READ, subject: Subjects.BOOKING },
     { action: Actions.READ, subject: Subjects.CCTV },
     { action: Actions.MANAGE, subject: Subjects.INCIDENT },
+    { action: Actions.READ, subject: Subjects.ANALYTICS },
+    { action: Actions.READ, subject: Subjects.REPORT },
   ],
   [`PROP_${PropertyRole.GUARD}`]: [
     { action: Actions.READ, subject: Subjects.GATE },
@@ -161,5 +174,7 @@ export const PermissionRules = {
     { action: Actions.READ, subject: Subjects.PROPERTY },
     { action: Actions.READ, subject: Subjects.GATE },
     { action: Actions.READ, subject: Subjects.PAYMENT },
+    { action: Actions.READ, subject: Subjects.ANALYTICS },
+    { action: Actions.UPDATE, subject: Subjects.GATE },
   ],
 };

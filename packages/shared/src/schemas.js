@@ -39,6 +39,8 @@ import {
   ReportTargetType,
   ReportReason,
   ReportStatus,
+  ReportExportType,
+  ExportFormat,
 } from './enums.js';
 
 export const PropertyKindSchema = z.nativeEnum(PropertyKind);
@@ -895,4 +897,24 @@ export const ResolveModerationReportSchema = z.object({
   status: ReportStatusSchema,
   resolutionNotes: z.string().max(1000).optional(),
   actionTaken: z.enum(['NONE', 'HIDE_CONTENT', 'SUSPEND_LISTING', 'WARN_USER']).default('NONE'),
+});
+
+/**
+ * Phase 12: Dashboards, Analytics & Report Export Schemas
+ */
+export const ReportExportTypeSchema = z.nativeEnum(ReportExportType);
+export const ExportFormatSchema = z.nativeEnum(ExportFormat);
+
+export const ExportReportQuerySchema = z.object({
+  propertyId: z.string().uuid().optional(),
+  type: ReportExportTypeSchema,
+  format: ExportFormatSchema.default(ExportFormat.CSV),
+  startDate: z.string().optional(),
+  endDate: z.string().optional(),
+});
+
+export const GuardianOutpassDecisionSchema = z.object({
+  outpassId: z.string().uuid(),
+  decision: z.enum(['APPROVED', 'REJECTED']),
+  note: z.string().max(500).optional(),
 });

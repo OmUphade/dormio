@@ -11,11 +11,11 @@
 | Metric               | Count   |
 | -------------------- | ------- |
 | **Total tasks**      | **149** |
-| ✅ Completed         | 112     |
+| ✅ Completed         | 118     |
 | 🔄 In progress       | 0       |
-| ⬜ Not started       | 34      |
+| ⬜ Not started       | 28      |
 | ⏸ Blocked / Deferred | 3       |
-| **Overall progress** | **75%** |
+| **Overall progress** | **79%** |
 
 | Phase | Name                                          | Tasks   | Done    | In progress | Release |
 | ----- | --------------------------------------------- | ------- | ------- | ----------- | ------- |
@@ -31,11 +31,11 @@
 | 9     | Communication & Complaints                    | 10      | 10      | 0           | 🅱       |
 | 10    | Security, Entry/Exit & CCTV (optional module) | 11      | 8       | 0           | 🅱/🏁    |
 | 11    | Reviews, Ratings & Trust                      | 7       | 6       | 0           | 🅱       |
-| 12    | Dashboards, Analytics & Reports               | 6       | 0       | 0           | 🏁      |
+| 12    | Dashboards, Analytics & Reports               | 6       | 6       | 0           | 🏁      |
 | 13    | AI Layer                                      | 12      | 0       | 0           | 🅱/🏁    |
 | 14    | PWA, Push & Performance                       | 4       | 0       | 0           | 🏁      |
 | 15    | Testing, Hardening & Launch                   | 11      | 0       | 0           | 🏁      |
-|       | **Total**                                     | **149** | **112** | **0**       |         |
+|       | **Total**                                     | **149** | **118** | **0**       |         |
 
 **Suggested build order:** 0 → 1 → 2 → 3 → 4 → 5 (Alpha: marketplace live) → 8 → 7 → 9 → 6 → 11 → 10 → 12 → 13 → 14 → 15.
 Reason: owners and seekers must meet first (listings + search), then money and stays, then daily-living features, then AI.
@@ -196,14 +196,14 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 11.6 Spam/abuse controls: rate limits, contact masking, enquiry throttles 🅱
 - 🅿 11.7 Fake-review and stale-listing detection rules 🅿
 
-## Phase 12: Dashboards, Analytics & Reports (0/6)
+## Phase 12: Dashboards, Analytics & Reports (6/6)
 
-- ⬜ 12.1 Owner dashboard: occupancy, rent collected/due, leads, complaints
-- ⬜ 12.2 Warden/manager dashboard: approvals, complaints SLA, gate feed
-- ⬜ 12.3 Institution dashboard + reports
-- ⬜ 12.4 Platform admin dashboard: listings, verification, reports, growth
-- ⬜ 12.5 Guardian portal
-- ⬜ 12.6 Report exports (CSV, PDF) for key reports
+- ✅ 12.1 Owner dashboard: occupancy, rent collected/due, leads, complaints
+- ✅ 12.2 Warden/manager dashboard: approvals, complaints SLA, gate feed
+- ✅ 12.3 Institution dashboard + reports
+- ✅ 12.4 Platform admin dashboard: listings, verification, reports, growth
+- ✅ 12.5 Guardian portal
+- ✅ 12.6 Report exports (CSV, PDF) for key reports
 
 ## Phase 13: AI Layer (0/12)
 

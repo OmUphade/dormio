@@ -52,6 +52,7 @@ export const UserRole = {
   GUARD: 'GUARD',
   RESIDENT: 'RESIDENT',
   SEEKER: 'SEEKER',
+  GUARDIAN: 'GUARDIAN',
 };
 
 export const BookingStatus = {
@@ -407,4 +408,16 @@ export const ReportStatus = {
   INVESTIGATING: 'INVESTIGATING',
   RESOLVED: 'RESOLVED',
   DISMISSED: 'DISMISSED',
+};
+
+export const ReportExportType = {
+  RENT_ROLL_DUES: 'RENT_ROLL_DUES',
+  OCCUPANCY_VACANCY: 'OCCUPANCY_VACANCY',
+  GATE_ATTENDANCE: 'GATE_ATTENDANCE',
+  COMPLAINTS_SLA: 'COMPLAINTS_SLA',
+};
+
+export const ExportFormat = {
+  CSV: 'CSV',
+  PDF: 'PDF',
 };

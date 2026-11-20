@@ -297,5 +297,29 @@ describe('Tenant Isolation & Public Leak Tests', () => {
 
       expect(res.status).toBe(403);
     });
+
+    it('Owner dashboard requires authentication', async () => {
+      const res = await request(app).get(
+        '/api/v1/analytics/owner?propertyId=11111111-2222-3333-4444-555555555555'
+      );
+      expect(res.status).toBe(401);
+    });
+
+    it('Warden dashboard requires authentication', async () => {
+      const res = await request(app).get(
+        '/api/v1/analytics/warden?propertyId=11111111-2222-3333-4444-555555555555'
+      );
+      expect(res.status).toBe(401);
+    });
+
+    it('Guardian portal requires authentication', async () => {
+      const res = await request(app).get('/api/v1/analytics/guardian');
+      expect(res.status).toBe(401);
+    });
+
+    it('Report export requires authentication', async () => {
+      const res = await request(app).get('/api/v1/analytics/export?type=RENT_ROLL_DUES');
+      expect(res.status).toBe(401);
+    });
   });
 });
