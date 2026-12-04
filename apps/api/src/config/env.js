@@ -29,6 +29,14 @@ const envSchema = z.object({
   S3_BUCKET: z.string().default('dormio'),
   S3_REGION: z.string().default('us-east-1'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
+  AI_PROVIDER: z.enum(['ollama', 'gemini', 'groq']).default('ollama'),
+  OLLAMA_URL: z.string().default('http://127.0.0.1:11434'),
+  OLLAMA_CHAT_MODEL: z.string().default('qwen3.5:4b'),
+  OLLAMA_EMBED_MODEL: z.string().default('nomic-embed-text'),
+  AI_TIMEOUT_MS: z.coerce.number().int().default(15000),
+  AI_RATE_LIMIT_PER_MIN: z.coerce.number().int().default(20),
+  GEMINI_API_KEY: z.string().optional().default(''),
+  GROQ_API_KEY: z.string().optional().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);

@@ -421,3 +421,43 @@ export const ExportFormat = {
   CSV: 'CSV',
   PDF: 'PDF',
 };
+
+/**
+ * Phase 13: AI Layer Enums
+ */
+export const AiProvider = {
+  OLLAMA: 'OLLAMA',
+  GEMINI: 'GEMINI',
+  GROQ: 'GROQ',
+  FALLBACK_RULE: 'FALLBACK_RULE',
+};
+
+export const AiConversationMode = {
+  RESIDENT_ASSISTANT: 'RESIDENT_ASSISTANT',
+  SEARCH_CONCIERGE: 'SEARCH_CONCIERGE',
+  OWNER_ASSISTANT: 'OWNER_ASSISTANT',
+};
+
+export const AiMessageRole = {
+  USER: 'USER',
+  ASSISTANT: 'ASSISTANT',
+  SYSTEM: 'SYSTEM',
+  TOOL: 'TOOL',
+};
+
+export const AiActionStatus = {
+  PROPOSED: 'PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  EXECUTED: 'EXECUTED',
+  CANCELLED: 'CANCELLED',
+  REJECTED: 'REJECTED',
+  FAILED: 'FAILED',
+};
+
+export const KnowledgeSourceType = {
+  RULE: 'RULE',
+  FAQ: 'FAQ',
+  NOTICE: 'NOTICE',
+  MENU: 'MENU',
+  HOUSE_POLICY: 'HOUSE_POLICY',
+};

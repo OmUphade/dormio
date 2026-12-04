@@ -49,6 +49,13 @@ export default function Navbar() {
               <span>Daily Messes</span>
             </Link>
             <Link
+              href="/assistant"
+              className="hover:text-ai transition-colors flex items-center gap-1.5"
+            >
+              <ShieldCheck size={16} />
+              <span>AI Concierge</span>
+            </Link>
+            <Link
               href="#why-dormio"
               className="hover:text-foreground transition-colors flex items-center gap-1.5"
             >

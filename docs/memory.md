@@ -2,23 +2,23 @@
 
 > The living brain of the project. Agents read this **first** every session and update it **last**. Keep it short and factual; archive old detail.
 
-**Last updated:** 2026-11-20 | **Updated by:** Agent closeout (Phase 12 completion)
+**Last updated:** 2026-12-04 | **Updated by:** Agent closeout (Phase 13 completion)
 
 ---
 
 ## 1. Current Status
 
-| Item           | Value                                                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Product        | **Dormio**: marketplace (find hostel/PG/mess by area) + stay manager (rent, complaints, notices, meals) + operator console (owners, institutions) |
-| Current phase  | Phase 12 Complete (Dashboards, Analytics & Reports) / Next: Phase 13 (AI Layer)                                                                   |
-| Progress       | 118 / 149 tasks (79%)                                                                                                                             |
-| Active task    | Ready for Phase 13 (13.1 AI Gateway)                                                                                                              |
-| Next task      | Phase 13: Task 13.1: AI Gateway (Ollama provider, rate limits, non-PII cloud fallback)                                                            |
-| Release target | Alpha "Find" = Phases 1–5 (Fully Achieved & Verified); Beta "Live" = Phases 6–12 (Fully Achieved & Verified)                                      |
-| Blocker        | None                                                                                                                                              |
-| Repo state     | Monorepo active, apps/web with 34 static pages, apps/api with 215 passing tests across 24 test suites, CI gate checks clean                       |
-| Deployed?      | No                                                                                                                                                |
+| Item           | Value                                                                                                                                                |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product        | **Dormio**: marketplace (find hostel/PG/mess by area) + stay manager (rent, complaints, notices, meals) + operator console (owners, institutions)    |
+| Current phase  | Phase 13 Complete (AI Layer, 🅿 items deferred) / Next: Phase 14 (PWA, Push & Performance)                                                            |
+| Progress       | 127 / 149 tasks (85%)                                                                                                                                |
+| Active task    | Ready for Phase 14 (14.1 PWA manifest, service worker, offline shell)                                                                                |
+| Next task      | Phase 14: Task 14.1: PWA manifest, service worker, install prompt, offline shell                                                                     |
+| Release target | Alpha "Find" = Phases 1–5 (Fully Achieved & Verified); Beta "Live" = Phases 6–13 (Core Complete); v1.0 "Run" = Phases 14–15                          |
+| Blocker        | None (Note: shared Navbar/Footer `#EA580C` white-text buttons show 3.55:1 contrast in Axe; schedule contrast dark-orange token check in Phase 14/15) |
+| Repo state     | Monorepo active, apps/web with 35 static pages, apps/api with 232 passing tests across 25 test suites, CI gate checks clean                          |
+| Deployed?      | No                                                                                                                                                   |
 
 ---
 
@@ -45,6 +45,7 @@
 | D17 | Auth & Access Control: JWT access (jose, 15m) + rotating refresh token (7d, SHA-256 hashed in DB) in httpOnly same-origin cookies; Argon2id password hashing; CASL RBAC middleware (auth → scope → policies → feature); PostgreSQL RLS via `SET LOCAL app.property_id` with `withTenantScope` helper; append-only audit logging; Mailpit email transport; S3 presigned URLs for direct KYC upload to MinIO.                                                                                                                                                                                                                                                                               | 2026-10-18 |
 | D18 | Owner & Listing Management: Unit/Room/Bed hierarchy with automated bed inventory generation; Sharp WebP image compression + thumbnail pipeline in MinIO/S3; OpenStreetMap Nominatim geocoder with DB caching table and local places seed; 5-step listing creation wizard with live mobile preview; platform admin verification queue; weekly freshness confirmation ping; CSV bulk resident import for campus institutions.                                                                                                                                                                                                                                                               | 2026-10-19 |
 | D19 | Marketplace Discovery & Search: `listing_public` DTO strictly strips all tenant/owner PII and unapproved/hidden institution listings; PostGIS spatial search with multi-parameter filter clauses; Area autocomplete using indexed place seeds; Protected contact reveals (phone/WhatsApp) gated behind seeker login; Shortlist/saved listings hub (`/saved`); Side-by-side comparison matrix (`/compare`) with lowest rent/deposit highlights; SEO area landing pages (`/pg-in/[city]/[locality]`, `/hostels-in/[city]/[locality]`) with JSON-LD Accommodation schema; dynamic sitemap (`/sitemap.xml`) & robots.txt; Owner lead inbox (`/manage/leads`) with instant status transitions. | 2026-10-19 |
+| D20 | **ASSUMPTION / AI Layer Benchmark (`qwen3.5:4b`):** Local Ollama `qwen3.5:4b` (3.3 GB) benchmarked at 10.3s cold load / 3.31s warm structured JSON (10.54 tok/s with `think: false`), while `/api/embed` reported `--embeddings` unsupported locally. `AiGateway` defaults to `qwen3.5:4b` with `think: false` and strict `isPersonal` cloud-fallback block; `knowledge_chunks` uses deterministic 384-dim feature-hash + lexical cosine embeddings (`vector(384)`) so RAG works offline without extra pulled embed models, plus deterministic fallbacks across all AI endpoints.                                                                                                         | 2026-12-04 |
 
 ---
 
@@ -92,12 +93,13 @@
 | 2026-11-20 | 10.1–10.9 | Implemented Phase 10 Security, Entry/Exit & CCTV (core tasks, 🅿 items deferred): Rotating HMAC-signed 60s QR gate pass with countdown ring, Gate scan verification API with anti-passback and idempotency protection, Curfew rules engine with IST late-entry breach calculations (minutes late) and guardian alert notifications, Visitor gate management (pre-registered pass verification code and walk-in ID proof registration & departure checkout), Guard PWA Console (P-04j at /guard/scan) with glanceable high-contrast color-coded verdict banners (Green/Amber/Red), direction toggle, offline scan queue with localStorage persistence & sync, CCTV camera registry and feature flag with "CCTV-monitored" trust badge on listings, Edge connector Docker kit (go2rtc + cloudflared) with 24h pairing token handshake, signed ephemeral live view stream URLs (5m TTL) restricted to security staff/wardens with audit log recording in cctv_view_audit_logs, Security incidents and theft reporting desk with severity/category filters and evidence link, 23 unit tests, and 20 multi-tenant isolation tests (186 tests passing) |
 | 2026-11-20 | 11.1–11.6 | Implemented Phase 11 Reviews, Ratings & Trust (core tasks, 🅿 items deferred): DB-enforced verified reviews requiring real Booking or MessSubscription linkage with multi-dimensional ratings (cleanliness, safety, food, value, owner for stays; taste, hygiene, quantity, value for dining messes), owner replies (1 verified reply per review), Bayesian rating aggregates (C=5, M=4.0 prior) wired into search ranking and listing cards, user reporting and admin moderation queue with automated resolution actions (HIDE_CONTENT, SUSPEND_LISTING), verified-stay and verified-owner badges with multi-factor trust score (0–100), spam throttles on seeker enquiries (max 5/hour), contact masking and PII sanitization in public reviews DTO, 13 unit tests, and 24 multi-tenant isolation tests (203 tests passing) |
 | 2026-11-20 | 12.1–12.6 | Implemented Phase 12 Dashboards, Analytics & Reports: Specialized composition patterns per persona with UI UX Pro Max chart guidance (--domain chart) and module colors per Design.md; Owner Dashboard (P-04k at /owner/dashboard) with 2-column command layout (65%/35%), top KPI strip, action queue for UTR verification, floor occupancy matrix, and accessible 6-month revenue benchmark bars; Warden / Manager Console (/manage/warden) with live operational status ribbon, complaints SLA countdown timers, outpass registry with 1-click approvals, and real-time gate scan feed; Institution Campus Analytics (/manage/institution/analytics) with multi-wing comparative capacity bars, departmental student distribution, dining telemetry, and compliance ribbon; Platform Admin Dashboard (/admin/dashboard) with network liquidity KPIs (GMV, active beds, verified listings), trust & safety moderation triage desk, and regional marketplace conversion matrix; Guardian Portal (/guardian/portal) with student ward status hero, 1-tap parental outpass consent banner, timestamped gate logs, and tax receipt downloads; Reusable Export Service (CSV per RFC-4180 and printable PDF/HTML) for Rent Roll, Occupancy, Gate Curfew Audit, and Complaints SLA; 8 unit tests and 4 multi-tenant isolation tests (215 tests passing across 24 test files) |
+| 2026-12-04 | 13.1–13.8, 13.12 | Implemented Phase 13 AI Layer (core tasks; 13.9–13.11 🅿 deferred): Schema & migration `0010_ai_layer.sql` (`ai_conversations`, `ai_messages`, `ai_actions`, `knowledge_chunks` with `vector(384)`, `ai_review_summaries`), versioned prompts (`apps/api/src/modules/ai/prompts/`), PII-scrubbing & prompt-injection/SQL guardrails + per-user rate limiter, `AiGateway` (Ollama `qwen3.5:4b` primary, non-personal Gemini/Groq fallback, deterministic offline fallbacks), property-filtered RAG (`RagService`), typed RBAC tools (`searchListings`, `compareListings`, `getMyDues`, `getTodayMenu`, `getMyComplaints`, `getNotices`, and confirmation-gated `createComplaint`/`requestOutpass`/`skipMeal`), public AI Search Concierge, Complaint Auto-Triage, Owner Listing Assistant, PII-free Verified Review Summaries, Promptfoo eval config + 5/5 eval assertions passing, P-04l AI Assistant UI (`/assistant` + `AiAssistantWorkspace`) reviewed via Playwright at 360/768/1280px, 14 AI tests + 3 new isolation checks (232/232 tests passing across 25 suites) |
 
 ## 4. In Progress
 
-| Task | Started | State | Next step                            |
-| ---- | ------- | ----- | ------------------------------------ |
-| —    | —       | Idle  | Ready for Phase 13 (13.1 AI Gateway) |
+| Task | Started | State | Next step                                                      |
+| ---- | ------- | ----- | -------------------------------------------------------------- |
+| —    | —       | Idle  | Ready for Phase 14 (14.1 PWA manifest, service worker & shell) |
 
 ## 5. Changes Log
 

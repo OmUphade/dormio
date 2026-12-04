@@ -41,6 +41,11 @@ import {
   ReportStatus,
   ReportExportType,
   ExportFormat,
+  AiProvider,
+  AiConversationMode,
+  AiMessageRole,
+  AiActionStatus,
+  KnowledgeSourceType,
 } from './enums.js';
 
 export const PropertyKindSchema = z.nativeEnum(PropertyKind);
@@ -917,4 +922,67 @@ export const GuardianOutpassDecisionSchema = z.object({
   outpassId: z.string().uuid(),
   decision: z.enum(['APPROVED', 'REJECTED']),
   note: z.string().max(500).optional(),
+});
+
+/**
+ * Phase 13: AI Layer Schemas
+ */
+export const AiProviderSchema = z.nativeEnum(AiProvider);
+export const AiConversationModeSchema = z.nativeEnum(AiConversationMode);
+export const AiMessageRoleSchema = z.nativeEnum(AiMessageRole);
+export const AiActionStatusSchema = z.nativeEnum(AiActionStatus);
+export const KnowledgeSourceTypeSchema = z.nativeEnum(KnowledgeSourceType);
+
+export const AiChatRequestSchema = z.object({
+  conversationId: z.string().uuid().optional(),
+  propertyId: z.string().uuid().optional(),
+  mode: AiConversationModeSchema.default(AiConversationMode.RESIDENT_ASSISTANT),
+  message: z.string().min(1).max(2000),
+  stream: z.boolean().default(false),
+});
+
+export const AiConfirmActionSchema = z.object({
+  actionId: z.string().uuid(),
+  decision: z.enum(['CONFIRM', 'CANCEL']),
+  editedParams: z.record(z.any()).optional(),
+});
+
+export const AiConciergeQuerySchema = z.object({
+  query: z.string().min(2).max(500),
+  conversationId: z.string().uuid().optional(),
+  compareListingIds: z.array(z.string().uuid()).max(3).optional(),
+});
+
+export const AiKnowledgeIngestSchema = z.object({
+  propertyId: z.string().uuid(),
+  sourceType: KnowledgeSourceTypeSchema,
+  sourceId: z.string().max(120).optional(),
+  title: z.string().min(2).max(200),
+  content: z.string().min(5).max(8000),
+  metadata: z.record(z.any()).optional(),
+});
+
+export const AiComplaintTriageSchema = z.object({
+  propertyId: z.string().uuid(),
+  title: z.string().min(3).max(200),
+  description: z.string().min(5).max(2000),
+});
+
+export const AiListingAssistSchema = z.object({
+  propertyId: z.string().uuid().optional(),
+  name: z.string().min(2).max(150),
+  kind: PropertyKindSchema.default(PropertyKind.PG),
+  city: z.string().min(2).max(80),
+  locality: z.string().min(2).max(120),
+  genderPolicy: z.enum(['MALE', 'FEMALE', 'COED']).default('COED'),
+  amenities: z.array(z.string()).default([]),
+  rules: z.array(z.string()).default([]),
+  sharingTypes: z.array(z.string()).default(['DOUBLE']),
+  currentMinRentPaise: MoneyPaiseSchema.optional(),
+});
+
+export const AiFeedbackSchema = z.object({
+  messageId: z.string().uuid(),
+  rating: z.enum(['UP', 'DOWN']),
+  reason: z.string().max(500).optional(),
 });

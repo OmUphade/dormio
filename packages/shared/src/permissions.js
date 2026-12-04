@@ -33,6 +33,7 @@ export const Subjects = {
   MODERATION: 'Moderation',
   ANALYTICS: 'Analytics',
   REPORT: 'Report',
+  AI: 'AiAssistant',
 };
 
 /**
@@ -53,6 +54,8 @@ export const PermissionRules = {
     { action: Actions.READ, subject: Subjects.LISTING },
     { action: Actions.CREATE, subject: Subjects.BOOKING },
     { action: Actions.READ, subject: Subjects.BOOKING },
+    { action: Actions.CREATE, subject: Subjects.AI },
+    { action: Actions.READ, subject: Subjects.AI },
   ],
 
   // Org roles
@@ -100,6 +103,7 @@ export const PermissionRules = {
     { action: Actions.READ, subject: Subjects.AUDIT },
     { action: Actions.READ, subject: Subjects.ANALYTICS },
     { action: Actions.READ, subject: Subjects.REPORT },
+    { action: Actions.MANAGE, subject: Subjects.AI },
   ],
   [`PROP_${PropertyRole.MANAGER}`]: [
     { action: Actions.MANAGE, subject: Subjects.PROPERTY },
@@ -116,6 +120,7 @@ export const PermissionRules = {
     { action: Actions.MANAGE, subject: Subjects.REVIEW },
     { action: Actions.READ, subject: Subjects.ANALYTICS },
     { action: Actions.READ, subject: Subjects.REPORT },
+    { action: Actions.MANAGE, subject: Subjects.AI },
   ],
   [`PROP_${PropertyRole.ACCOUNTANT}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },
@@ -162,6 +167,9 @@ export const PermissionRules = {
     { action: Actions.READ, subject: Subjects.INCIDENT },
     { action: Actions.CREATE, subject: Subjects.REVIEW },
     { action: Actions.READ, subject: Subjects.REVIEW },
+    { action: Actions.CREATE, subject: Subjects.AI },
+    { action: Actions.READ, subject: Subjects.AI },
+    { action: Actions.UPDATE, subject: Subjects.AI },
   ],
   [`PROP_${PropertyRole.SUBSCRIBER}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },
@@ -169,6 +177,9 @@ export const PermissionRules = {
     { action: Actions.READ, subject: Subjects.PAYMENT },
     { action: Actions.CREATE, subject: Subjects.REVIEW },
     { action: Actions.READ, subject: Subjects.REVIEW },
+    { action: Actions.CREATE, subject: Subjects.AI },
+    { action: Actions.READ, subject: Subjects.AI },
+    { action: Actions.UPDATE, subject: Subjects.AI },
   ],
   [`PROP_${PropertyRole.GUARDIAN}`]: [
     { action: Actions.READ, subject: Subjects.PROPERTY },

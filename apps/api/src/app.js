@@ -36,6 +36,7 @@ import { securityRoutes } from './modules/security/routes.js';
 import { cctvRoutes } from './modules/cctv/routes.js';
 import { reviewsRoutes } from './modules/reviews/routes.js';
 import { analyticsRoutes } from './modules/analytics/routes.js';
+import { aiRoutes } from './modules/ai/routes.js';
 
 export function createApp() {
   const app = express();
@@ -134,6 +135,7 @@ export function createApp() {
   v1Router.use('/cctv', cctvRoutes);
   v1Router.use('/reviews', reviewsRoutes);
   v1Router.use('/analytics', analyticsRoutes);
+  v1Router.use('/ai', aiRoutes);
 
   app.use('/api/v1', v1Router);
 

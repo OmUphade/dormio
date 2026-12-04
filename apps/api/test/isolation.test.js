@@ -321,5 +321,32 @@ describe('Tenant Isolation & Public Leak Tests', () => {
       const res = await request(app).get('/api/v1/analytics/export?type=RENT_ROLL_DUES');
       expect(res.status).toBe(401);
     });
+
+    it('AI chat assistant requires authentication', async () => {
+      const res = await request(app).post('/api/v1/ai/chat').send({ message: 'Show my dues' });
+      expect(res.status).toBe(401);
+    });
+
+    it('AI action confirmation rejects unauthenticated requests', async () => {
+      const res = await request(app)
+        .post('/api/v1/ai/actions/decide')
+        .send({ actionId: '55555555-5555-4555-8555-555555555555', decision: 'CONFIRM' });
+      expect(res.status).toBe(401);
+    });
+
+    it('AI audit log viewer rejects non-admin/non-owner SEEKER role', async () => {
+      const seekerToken = await signAccessToken({
+        sub: 'user-seeker-ai-1',
+        email: 'seeker.ai@example.com',
+        role: 'SEEKER',
+        fullName: 'Seeker Only',
+      });
+
+      const res = await request(app)
+        .get('/api/v1/ai/audit')
+        .set('Authorization', `Bearer ${seekerToken}`);
+
+      expect(res.status).toBe(403);
+    });
   });
 });

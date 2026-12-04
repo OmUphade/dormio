@@ -11,11 +11,11 @@
 | Metric               | Count   |
 | -------------------- | ------- |
 | **Total tasks**      | **149** |
-| ✅ Completed         | 118     |
+| ✅ Completed         | 127     |
 | 🔄 In progress       | 0       |
-| ⬜ Not started       | 28      |
-| ⏸ Blocked / Deferred | 3       |
-| **Overall progress** | **79%** |
+| ⬜ Not started       | 16      |
+| ⏸ Blocked / Deferred | 6       |
+| **Overall progress** | **85%** |
 
 | Phase | Name                                          | Tasks   | Done    | In progress | Release |
 | ----- | --------------------------------------------- | ------- | ------- | ----------- | ------- |
@@ -32,10 +32,10 @@
 | 10    | Security, Entry/Exit & CCTV (optional module) | 11      | 8       | 0           | 🅱/🏁    |
 | 11    | Reviews, Ratings & Trust                      | 7       | 6       | 0           | 🅱       |
 | 12    | Dashboards, Analytics & Reports               | 6       | 6       | 0           | 🏁      |
-| 13    | AI Layer                                      | 12      | 0       | 0           | 🅱/🏁    |
+| 13    | AI Layer                                      | 12      | 9       | 0           | 🅱/🏁    |
 | 14    | PWA, Push & Performance                       | 4       | 0       | 0           | 🏁      |
 | 15    | Testing, Hardening & Launch                   | 11      | 0       | 0           | 🏁      |
-|       | **Total**                                     | **149** | **118** | **0**       |         |
+|       | **Total**                                     | **149** | **127** | **0**       |         |
 
 **Suggested build order:** 0 → 1 → 2 → 3 → 4 → 5 (Alpha: marketplace live) → 8 → 7 → 9 → 6 → 11 → 10 → 12 → 13 → 14 → 15.
 Reason: owners and seekers must meet first (listings + search), then money and stays, then daily-living features, then AI.
@@ -205,20 +205,20 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 12.5 Guardian portal
 - ✅ 12.6 Report exports (CSV, PDF) for key reports
 
-## Phase 13: AI Layer (0/12)
+## Phase 13: AI Layer (9/12, 🅿 skipped)
 
-- ⬜ 13.1 AI Gateway: Ollama provider, optional Gemini/Groq fallback (non-PII only), timeouts, rate limits, logging 🅱
-- ⬜ 13.2 Knowledge ingestion + pgvector RAG (property rules, FAQs, notices, menu), property-filtered 🅱
-- ⬜ 13.3 Resident assistant v1 (chat panel, streaming, source chips) 🅱
-- ⬜ 13.4 **AI search concierge**: natural language → filters, ranking, explanation, compare (public data tools)
-- ⬜ 13.5 Agentic tools with RBAC + confirmation (complaint, outpass, skip meal, dues, menu)
-- ⬜ 13.6 Complaint auto-triage (category, priority, duplicates, assignee)
-- ⬜ 13.7 Owner listing assistant: descriptions, missing-info checks, rent suggestions from nearby listings
-- ⬜ 13.8 Review summaries (pros/cons) per listing
-- ⬜ 13.9 Mess demand forecasting and waste insights 🅿
-- ⬜ 13.10 Gate anomaly detection 🅿
-- ⬜ 13.11 Natural-language analytics for owners via whitelisted tools 🅿
-- ⬜ 13.12 AI audit log, eval suite (Promptfoo), guardrails (prompt-injection tests), feedback loop
+- ✅ 13.1 AI Gateway: Ollama provider, optional Gemini/Groq fallback (non-PII only), timeouts, rate limits, logging 🅱
+- ✅ 13.2 Knowledge ingestion + pgvector RAG (property rules, FAQs, notices, menu), property-filtered 🅱
+- ✅ 13.3 Resident assistant v1 (chat panel, streaming, source chips) 🅱
+- ✅ 13.4 **AI search concierge**: natural language → filters, ranking, explanation, compare (public data tools)
+- ✅ 13.5 Agentic tools with RBAC + confirmation (complaint, outpass, skip meal, dues, menu)
+- ✅ 13.6 Complaint auto-triage (category, priority, duplicates, assignee)
+- ✅ 13.7 Owner listing assistant: descriptions, missing-info checks, rent suggestions from nearby listings
+- ✅ 13.8 Review summaries (pros/cons) per listing
+- ⏸️ 13.9 Mess demand forecasting and waste insights 🅿 (deferred)
+- ⏸️ 13.10 Gate anomaly detection 🅿 (deferred)
+- ⏸️ 13.11 Natural-language analytics for owners via whitelisted tools 🅿 (deferred)
+- ✅ 13.12 AI audit log, eval suite (Promptfoo), guardrails (prompt-injection tests), feedback loop
 
 ## Phase 14: PWA, Push & Performance (0/4)
 
