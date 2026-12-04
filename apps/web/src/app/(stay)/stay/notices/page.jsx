@@ -1,10 +1,11 @@
 // ui-spec: design-system/dormio/pages/notices.md
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { saveCachedStayResource, getCachedStayResource } from '@/lib/offline-store';
 import {
   Megaphone,
   PushPin,
@@ -26,6 +27,7 @@ export default function NoticesPage() {
   const [acknowledgedIds, setAcknowledgedIds] = useState(new Set(['notif-diwali']));
   const [emergencyAcknowledged, setEmergencyAcknowledged] = useState(false);
   const [selectedNotice, setSelectedNotice] = useState(null);
+  const [cachedOffline, setCachedOffline] = useState(false);
 
   // Demo notices data conforming to P-04h spec
   const emergencyAlert = {
@@ -94,6 +96,25 @@ export default function NoticesPage() {
     },
   ];
 
+  useEffect(() => {
+    const syncNoticesCache = async () => {
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        setCachedOffline(true);
+        await getCachedStayResource('NOTICES_LIST');
+      } else {
+        setCachedOffline(false);
+        await saveCachedStayResource('NOTICES_LIST', noticesList);
+      }
+    };
+    syncNoticesCache();
+    window.addEventListener('online', syncNoticesCache);
+    window.addEventListener('offline', syncNoticesCache);
+    return () => {
+      window.removeEventListener('online', syncNoticesCache);
+      window.removeEventListener('offline', syncNoticesCache);
+    };
+  }, []);
+
   const handleAcknowledge = (id) => {
     setAcknowledgedIds((prev) => new Set([...prev, id]));
   };
@@ -112,6 +133,11 @@ export default function NoticesPage() {
       <Navbar />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {cachedOffline && (
+          <div className="p-3 rounded-lg bg-warning/10 border border-warning text-xs font-semibold text-foreground">
+            Offline Mode: Displaying last cached hostel notices and circulars from local storage.
+          </div>
+        )}
         {/* Breadcrumb Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-border">
           <div className="flex items-center gap-3">

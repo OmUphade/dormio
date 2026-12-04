@@ -16,6 +16,7 @@ import { eq, and, sql, desc, or, isNull } from 'drizzle-orm';
 import nodemailer from 'nodemailer';
 import { env } from '../../config/env.js';
 import pino from 'pino';
+import { pushService } from './pushService.js';
 
 const logger = pino({ name: 'communication-service' });
 
@@ -370,6 +371,11 @@ export const communicationService = {
         // client closed
       }
     }
+
+    // 4. Broadcast high-urgency VAPID Web Push emergency notification (non-blocking)
+    pushService.broadcastEmergencyPush(propertyId, alert).catch((err) => {
+      logger.warn({ err: err.message, propertyId }, 'Emergency web push broadcast failed');
+    });
 
     return alert;
   },

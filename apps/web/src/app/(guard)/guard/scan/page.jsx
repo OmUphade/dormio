@@ -2,6 +2,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { getGuardOfflineQueue, saveGuardOfflineQueue } from '@/lib/offline-store';
 import {
   ShieldCheck,
   QrCode,
@@ -85,23 +86,20 @@ export default function GuardScanPage() {
     roomNumber: '',
   });
 
-  // Track online/offline status
+  // Track online/offline status & restore durable IndexedDB guard queue
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
 
+    setIsOnline(typeof navigator !== 'undefined' ? navigator.onLine : true);
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    // Load offline queue from localStorage if available
-    try {
-      const stored = localStorage.getItem('DORMIO_GUARD_OFFLINE_QUEUE');
-      if (stored) {
-        setOfflineQueue(JSON.parse(stored));
+    getGuardOfflineQueue().then((stored) => {
+      if (Array.isArray(stored) && stored.length > 0) {
+        setOfflineQueue(stored);
       }
-    } catch {
-      // Local storage disabled or SSR
-    }
+    });
 
     return () => {
       window.removeEventListener('online', handleOnline);
@@ -112,25 +110,17 @@ export default function GuardScanPage() {
   const queueOfflineScan = (event) => {
     const updated = [event, ...offlineQueue];
     setOfflineQueue(updated);
-    try {
-      localStorage.setItem('DORMIO_GUARD_OFFLINE_QUEUE', JSON.stringify(updated));
-    } catch {
-      // Ignore storage errors
-    }
+    saveGuardOfflineQueue(updated);
   };
 
   const handleSyncOfflineQueue = () => {
     if (offlineQueue.length === 0) return;
     setSyncingQueue(true);
-    setTimeout(() => {
+    setTimeout(async () => {
+      await saveGuardOfflineQueue([]);
       setSyncingQueue(false);
       setOfflineQueue([]);
-      try {
-        localStorage.removeItem('DORMIO_GUARD_OFFLINE_QUEUE');
-      } catch {
-        // Ignore storage errors
-      }
-    }, 1200);
+    }, 600);
   };
 
   const processResidentScan = (tokenOrCode, roomNumber = '204', name = 'Rahul Sharma') => {

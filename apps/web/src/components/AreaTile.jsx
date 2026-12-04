@@ -31,7 +31,7 @@ export default function AreaTile({ area, isLoading = false }) {
           alt={`Student housing and rooms in ${area.name}`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          unoptimized
+          loading="lazy"
           className="object-cover group-hover:scale-105 transition-transform duration-300"
         />
         <div className="absolute top-3 left-3 bg-card px-2.5 py-1 rounded-pill text-xs font-semibold text-primary border border-border shadow-sm flex items-center gap-1">

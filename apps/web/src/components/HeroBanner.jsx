@@ -66,7 +66,6 @@ export default function HeroBanner({ activeCategory, onSelectCategory, onSearch,
                   fill
                   sizes="(max-width: 768px) 100vw, 400px"
                   priority
-                  unoptimized
                   className="object-cover"
                 />
 

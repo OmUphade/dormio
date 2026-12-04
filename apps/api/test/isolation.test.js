@@ -348,5 +348,17 @@ describe('Tenant Isolation & Public Leak Tests', () => {
 
       expect(res.status).toBe(403);
     });
+
+    it('Web Push subscription endpoint requires authentication', async () => {
+      const res = await request(app)
+        .post('/api/v1/communication/push/subscribe')
+        .send({
+          subscription: {
+            endpoint: 'https://fcm.googleapis.com/fcm/send/demo-unauth',
+            keys: { p256dh: 'BOr6Z7-mock-p256dh-key', auth: 'mock-auth' },
+          },
+        });
+      expect(res.status).toBe(401);
+    });
   });
 });

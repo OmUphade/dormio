@@ -1,4 +1,5 @@
 import { communicationService } from './service.js';
+import { pushService } from './pushService.js';
 
 export const communicationController = {
   // 9.1 & 9.2 Notices
@@ -451,6 +452,47 @@ export const communicationController = {
         gateGuardUserId,
         status
       );
+      res.json(result);
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  // 14.2 Web Push (VAPID)
+  async getVapidPublicKey(_req, res, next) {
+    try {
+      const publicKey = pushService.getPublicKey();
+      res.json({ publicKey });
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  async subscribePush(req, res, next) {
+    try {
+      const userId = req.user.id;
+      const { subscription, propertyId, userAgent } = req.body;
+      const saved = await pushService.subscribe(userId, {
+        subscription,
+        propertyId: propertyId || req.scope?.propertyId || null,
+        userAgent: userAgent || req.headers['user-agent'] || '',
+      });
+      res.status(201).json({ success: true, subscription: saved });
+    } catch (err) {
+      next(err);
+    }
+  },
+
+  async unsubscribePush(req, res, next) {
+    try {
+      const userId = req.user.id;
+      const { endpoint } = req.body;
+      if (!endpoint) {
+        return res
+          .status(400)
+          .json({ error: { code: 'BAD_REQUEST', message: 'endpoint is required' } });
+      }
+      const result = await pushService.unsubscribe(userId, endpoint);
       res.json(result);
     } catch (err) {
       next(err);

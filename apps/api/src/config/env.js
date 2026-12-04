@@ -37,6 +37,9 @@ const envSchema = z.object({
   AI_RATE_LIMIT_PER_MIN: z.coerce.number().int().default(20),
   GEMINI_API_KEY: z.string().optional().default(''),
   GROQ_API_KEY: z.string().optional().default(''),
+  VAPID_PUBLIC_KEY: z.string().optional().default(''),
+  VAPID_PRIVATE_KEY: z.string().optional().default(''),
+  VAPID_SUBJECT: z.string().default('mailto:support@dormio.in'),
 });
 
 const parsed = envSchema.safeParse(process.env);

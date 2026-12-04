@@ -11,11 +11,11 @@
 | Metric               | Count   |
 | -------------------- | ------- |
 | **Total tasks**      | **149** |
-| ✅ Completed         | 127     |
+| ✅ Completed         | 131     |
 | 🔄 In progress       | 0       |
-| ⬜ Not started       | 16      |
+| ⬜ Not started       | 12      |
 | ⏸ Blocked / Deferred | 6       |
-| **Overall progress** | **85%** |
+| **Overall progress** | **88%** |
 
 | Phase | Name                                          | Tasks   | Done    | In progress | Release |
 | ----- | --------------------------------------------- | ------- | ------- | ----------- | ------- |
@@ -33,9 +33,9 @@
 | 11    | Reviews, Ratings & Trust                      | 7       | 6       | 0           | 🅱       |
 | 12    | Dashboards, Analytics & Reports               | 6       | 6       | 0           | 🏁      |
 | 13    | AI Layer                                      | 12      | 9       | 0           | 🅱/🏁    |
-| 14    | PWA, Push & Performance                       | 4       | 0       | 0           | 🏁      |
+| 14    | PWA, Push & Performance                       | 4       | 4       | 0           | 🏁      |
 | 15    | Testing, Hardening & Launch                   | 11      | 0       | 0           | 🏁      |
-|       | **Total**                                     | **149** | **127** | **0**       |         |
+|       | **Total**                                     | **149** | **131** | **0**       |         |
 
 **Suggested build order:** 0 → 1 → 2 → 3 → 4 → 5 (Alpha: marketplace live) → 8 → 7 → 9 → 6 → 11 → 10 → 12 → 13 → 14 → 15.
 Reason: owners and seekers must meet first (listings + search), then money and stays, then daily-living features, then AI.
@@ -222,10 +222,10 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 
 ## Phase 14: PWA, Push & Performance (0/4)
 
-- ⬜ 14.1 PWA manifest, service worker, install prompt, offline shell
-- ⬜ 14.2 Web push notifications (VAPID) incl. emergency alerts
-- ⬜ 14.3 Offline-safe flows (guard queue, cached menu/notices/QR)
-- ⬜ 14.4 Performance pass (Lighthouse budgets, image optimization, bundle analysis)
+- ✅ 14.1 PWA manifest, service worker, install prompt, offline shell
+- ✅ 14.2 Web push notifications (VAPID) incl. emergency alerts
+- ✅ 14.3 Offline-safe flows (guard queue, cached menu/notices/QR)
+- ✅ 14.4 Performance pass (Lighthouse budgets, image optimization, bundle analysis)
 
 ## Phase 15: Testing, Hardening & Launch (0/11)
 

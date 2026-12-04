@@ -6,6 +6,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ResidentTodayMenu from '@/components/ResidentTodayMenu';
+import { saveCachedStayResource, getCachedStayResource } from '@/lib/offline-store';
 import {
   QrCode,
   ForkKnife,
@@ -35,6 +36,27 @@ export default function MyStayPage() {
   const [showVacateModal, setShowVacateModal] = useState(false);
   const [qrSecondsLeft, setQrSecondsLeft] = useState(58);
   const [qrToken, setQrToken] = useState('DRM-PASS-8888-A9F2');
+  const [isOffline, setIsOffline] = useState(false);
+
+  useEffect(() => {
+    const syncOfflineCache = async () => {
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        setIsOffline(true);
+        const cached = await getCachedStayResource('STAY_QR_AND_MENU');
+        if (cached?.data?.qrToken) setQrToken(cached.data.qrToken);
+      } else {
+        setIsOffline(false);
+        await saveCachedStayResource('STAY_QR_AND_MENU', { qrToken, propertyId: 'hostel-001' });
+      }
+    };
+    syncOfflineCache();
+    window.addEventListener('online', syncOfflineCache);
+    window.addEventListener('offline', syncOfflineCache);
+    return () => {
+      window.removeEventListener('online', syncOfflineCache);
+      window.removeEventListener('offline', syncOfflineCache);
+    };
+  }, [qrToken]);
 
   useEffect(() => {
     if (!showQrModal) return;

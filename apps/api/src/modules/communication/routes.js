@@ -18,6 +18,7 @@ import {
   OutpassApprovalSchema,
   CreateVisitorPreRegistrationSchema,
   UpdateVisitorStatusSchema,
+  PushSubscribeSchema,
 } from '@dormio/shared';
 
 const router = Router();
@@ -227,6 +228,19 @@ router.patch(
   requireAuth,
   validate(UpdateVisitorStatusSchema),
   (req, res, next) => communicationController.updateVisitorStatus(req, res, next)
+);
+
+// --- 14.2 Web Push Notifications (VAPID) ---
+router.get('/push/vapid-public-key', (req, res, next) =>
+  communicationController.getVapidPublicKey(req, res, next)
+);
+
+router.post('/push/subscribe', requireAuth, validate(PushSubscribeSchema), (req, res, next) =>
+  communicationController.subscribePush(req, res, next)
+);
+
+router.post('/push/unsubscribe', requireAuth, (req, res, next) =>
+  communicationController.unsubscribePush(req, res, next)
 );
 
 export const communicationRoutes = router;
