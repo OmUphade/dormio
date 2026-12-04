@@ -11,11 +11,11 @@
 | Metric               | Count   |
 | -------------------- | ------- |
 | **Total tasks**      | **149** |
-| ✅ Completed         | 131     |
+| ✅ Completed         | 140     |
 | 🔄 In progress       | 0       |
-| ⬜ Not started       | 12      |
-| ⏸ Blocked / Deferred | 6       |
-| **Overall progress** | **88%** |
+| ⬜ Not started       | 0       |
+| ⏸ Blocked / Deferred | 9       |
+| **Overall progress** | **94%** |
 
 | Phase | Name                                          | Tasks   | Done    | In progress | Release |
 | ----- | --------------------------------------------- | ------- | ------- | ----------- | ------- |
@@ -34,8 +34,8 @@
 | 12    | Dashboards, Analytics & Reports               | 6       | 6       | 0           | 🏁      |
 | 13    | AI Layer                                      | 12      | 9       | 0           | 🅱/🏁    |
 | 14    | PWA, Push & Performance                       | 4       | 4       | 0           | 🏁      |
-| 15    | Testing, Hardening & Launch                   | 11      | 0       | 0           | 🏁      |
-|       | **Total**                                     | **149** | **131** | **0**       |         |
+| 15    | Testing, Hardening & Launch                   | 11      | 9       | 0           | 🏁      |
+|       | **Total**                                     | **149** | **140** | **0**       |         |
 
 **Suggested build order:** 0 → 1 → 2 → 3 → 4 → 5 (Alpha: marketplace live) → 8 → 7 → 9 → 6 → 11 → 10 → 12 → 13 → 14 → 15.
 Reason: owners and seekers must meet first (listings + search), then money and stays, then daily-living features, then AI.
@@ -227,19 +227,19 @@ Reason: owners and seekers must meet first (listings + search), then money and s
 - ✅ 14.3 Offline-safe flows (guard queue, cached menu/notices/QR)
 - ✅ 14.4 Performance pass (Lighthouse budgets, image optimization, bundle analysis)
 
-## Phase 15: Testing, Hardening & Launch (0/11)
+## Phase 15: Testing, Hardening & Launch (9/11; 15.8 & 15.11 awaiting owner cloud account & launch signoff)
 
-- ⬜ 15.1 Unit tests for critical logic (fees, fines, curfew, refunds, permissions, ranking)
-- ⬜ 15.2 Integration tests with real Postgres; isolation + public-leak suites for all modules
-- ⬜ 15.3 Playwright E2E: search → book → pay → My Stay; owner list → approve; complaint; gate scan; mess scan
-- ⬜ 15.4 Security review (OWASP checklist, dependency audit, secrets scan)
-- ⬜ 15.5 DPDP compliance pass (consent, retention jobs, export/delete flows, privacy policy, terms)
-- ⬜ 15.6 Load test (k6) at target scale; fix hotspots
-- ⬜ 15.7 Production Docker setup + Caddy TLS + hardening
-- ⬜ 15.8 Free online deployment (Oracle Always Free VM, or PC/college server + Cloudflare Tunnel) + domain/subdomain
-- ⬜ 15.9 Backups, restore drill, monitoring, uptime check, Sentry
-- ⬜ 15.10 Demo seed data (hostels, PGs, messes, residents), user guides per role, owner handbook
-- ⬜ 15.11 Pilot launch in one area; seed ≥ 30 listings; feedback loop; bug triage
+- ✅ 15.1 Unit tests for critical logic (fees, fines, curfew, refunds, permissions, ranking)
+- ✅ 15.2 Integration tests with real Postgres; isolation + public-leak suites for all modules
+- ✅ 15.3 Playwright E2E: search → book → pay → My Stay; owner list → approve; complaint; gate scan; mess scan
+- ✅ 15.4 Security review (OWASP checklist, dependency audit, secrets scan)
+- ✅ 15.5 DPDP compliance pass (consent, retention jobs, export/delete flows, privacy policy, terms)
+- ✅ 15.6 Load test (k6) at target scale; fix hotspots
+- ✅ 15.7 Production Docker setup + Caddy TLS + hardening
+- ⏸ 15.8 Free online deployment (Oracle Always Free VM, or PC/college server + Cloudflare Tunnel) + domain/subdomain
+- ✅ 15.9 Backups, restore drill, monitoring, uptime check, Sentry
+- ✅ 15.10 Demo seed data (hostels, PGs, messes, residents), user guides per role, owner handbook
+- ⏸ 15.11 Pilot launch in one area; seed ≥ 30 listings; feedback loop; bug triage
 
 ---
 

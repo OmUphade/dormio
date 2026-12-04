@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { securityController } from './controller.js';
 import { requireAuth } from '../../middleware/auth.js';
+import { scope } from '../../middleware/scope.js';
+import { policies } from '../../middleware/policies.js';
 import { validate } from '../../middleware/validate.js';
 import {
   GateScanRequestSchema,
@@ -20,23 +22,34 @@ router.get('/resident-pass/token', requireAuth, (req, res, next) =>
 );
 
 // Gate Scans
-router.post('/gate/scan', requireAuth, validate(GateScanRequestSchema), (req, res, next) =>
-  securityController.scanPass(req, res, next)
+router.post(
+  '/gate/scan',
+  requireAuth,
+  scope,
+  policies('create', 'Gate'),
+  validate(GateScanRequestSchema),
+  (req, res, next) => securityController.scanPass(req, res, next)
 );
 
 router.post(
   '/gate/manual-scan',
   requireAuth,
+  scope,
+  policies('create', 'Gate'),
   validate(GateManualScanRequestSchema),
   (req, res, next) => securityController.manualScan(req, res, next)
 );
 
-router.get('/gate/events', requireAuth, (req, res, next) =>
+router.get('/gate/events', requireAuth, scope, policies('create', 'Gate'), (req, res, next) =>
   securityController.getGateEvents(req, res, next)
 );
 
-router.get('/gate/events/:propertyId', requireAuth, (req, res, next) =>
-  securityController.getGateEvents(req, res, next)
+router.get(
+  '/gate/events/:propertyId',
+  requireAuth,
+  scope,
+  policies('create', 'Gate'),
+  (req, res, next) => securityController.getGateEvents(req, res, next)
 );
 
 // Curfew Configuration
@@ -47,6 +60,8 @@ router.get('/curfew/:propertyId', requireAuth, (req, res, next) =>
 router.put(
   '/curfew/:propertyId',
   requireAuth,
+  scope,
+  policies('manage', 'Gate'),
   validate(UpdateCurfewConfigSchema),
   (req, res, next) => securityController.updateCurfewConfig(req, res, next)
 );

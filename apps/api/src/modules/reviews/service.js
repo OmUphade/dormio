@@ -19,6 +19,23 @@ const logger = pino({ name: 'reviews-service' });
 const PRIOR_WEIGHT_C = 5; // Minimum reviews weight
 const PRIOR_MEAN_M = 40; // Default prior rating: 4.0 (scaled x10 = 40)
 
+/**
+ * Computes raw average and Bayesian weighted aggregate from scaled (x10) ratings.
+ * @param {number[]} overallRatings
+ */
+export function computeBayesianAggregate(overallRatings = []) {
+  const n = overallRatings.length;
+  if (n === 0) {
+    return { ratingCount: 0, ratingAvgScaled: 0, bayesianScaled: PRIOR_MEAN_M };
+  }
+  const sumRatings = overallRatings.reduce((acc, val) => acc + val, 0);
+  const ratingAvgScaled = Math.round(sumRatings / n);
+  const bayesianScaled = Math.round(
+    (PRIOR_WEIGHT_C * PRIOR_MEAN_M + sumRatings) / (PRIOR_WEIGHT_C + n)
+  );
+  return { ratingCount: n, ratingAvgScaled, bayesianScaled };
+}
+
 export const reviewsService = {
   // ==========================================
   // Task 11.1: Verified Reviews Creation
@@ -277,17 +294,11 @@ export const reviewsService = {
       .from(reviews)
       .where(and(eq(reviews.propertyId, propertyId), eq(reviews.status, 'PUBLISHED')));
 
-    const n = publishedReviews.length;
-    let actualAvgScaled = 0;
-    let bayesianScaled = PRIOR_MEAN_M;
-
-    if (n > 0) {
-      const sumRatings = publishedReviews.reduce((acc, r) => acc + r.overallRating, 0);
-      actualAvgScaled = Math.round(sumRatings / n);
-      bayesianScaled = Math.round(
-        (PRIOR_WEIGHT_C * PRIOR_MEAN_M + sumRatings) / (PRIOR_WEIGHT_C + n)
-      );
-    }
+    const {
+      ratingCount: n,
+      ratingAvgScaled: actualAvgScaled,
+      bayesianScaled,
+    } = computeBayesianAggregate(publishedReviews.map((r) => r.overallRating));
 
     // Update listing
     await db

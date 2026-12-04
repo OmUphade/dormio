@@ -30,11 +30,23 @@ export function csrfProtection(req, res, next) {
     allowedOrigins.push(process.env.APP_URL);
   }
 
-  // Verify origin if present
+  // Verify origin if present using exact origin equality (prevents prefix spoofing)
   if (origin) {
-    const isAllowed = allowedOrigins.some(
-      (allowed) => origin === allowed || origin.startsWith(allowed)
-    );
+    let parsedOrigin = null;
+    try {
+      parsedOrigin = new URL(origin).origin;
+    } catch {
+      parsedOrigin = null;
+    }
+    const isAllowed =
+      parsedOrigin !== null &&
+      allowedOrigins.some((allowed) => {
+        try {
+          return parsedOrigin === new URL(allowed).origin;
+        } catch {
+          return false;
+        }
+      });
     if (!isAllowed) {
       return res.status(403).json({
         type: 'https://dormio.in/errors/forbidden',
@@ -49,7 +61,21 @@ export function csrfProtection(req, res, next) {
 
   // Fallback to referer verification if origin header is omitted by browser
   if (referer) {
-    const isAllowed = allowedOrigins.some((allowed) => referer.startsWith(allowed));
+    let parsedRefererOrigin = null;
+    try {
+      parsedRefererOrigin = new URL(referer).origin;
+    } catch {
+      parsedRefererOrigin = null;
+    }
+    const isAllowed =
+      parsedRefererOrigin !== null &&
+      allowedOrigins.some((allowed) => {
+        try {
+          return parsedRefererOrigin === new URL(allowed).origin;
+        } catch {
+          return false;
+        }
+      });
     if (!isAllowed) {
       return res.status(403).json({
         type: 'https://dormio.in/errors/forbidden',

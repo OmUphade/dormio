@@ -5,11 +5,11 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#EA580C',
+          DEFAULT: '#C2410C',
           foreground: '#FFFFFF',
         },
         secondary: {
-          DEFAULT: '#F97316',
+          DEFAULT: '#9A3412',
           foreground: '#FFFFFF',
         },
         accent: {
@@ -41,21 +41,21 @@ export default {
           DEFAULT: '#FCEAE1',
         },
         ring: {
-          DEFAULT: '#EA580C',
+          DEFAULT: '#C2410C',
         },
         success: {
           DEFAULT: '#16A34A',
           foreground: '#FFFFFF',
         },
         warning: {
-          DEFAULT: '#D97706',
+          DEFAULT: '#B45309',
           foreground: '#FFFFFF',
         },
         destructive: {
           DEFAULT: '#DC2626',
           foreground: '#FFFFFF',
         },
-        hostel: '#EA580C',
+        hostel: '#C2410C',
         mess: '#059669',
         payment: '#0D9488',
         security: '#0369A1',

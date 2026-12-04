@@ -40,6 +40,7 @@ const envSchema = z.object({
   VAPID_PUBLIC_KEY: z.string().optional().default(''),
   VAPID_PRIVATE_KEY: z.string().optional().default(''),
   VAPID_SUBJECT: z.string().default('mailto:support@dormio.in'),
+  SENTRY_DSN: z.string().optional().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -47,6 +48,25 @@ const parsed = envSchema.safeParse(process.env);
 if (!parsed.success) {
   console.error('Invalid environment configuration:', parsed.error.format());
   process.exit(1);
+}
+
+if (parsed.data.NODE_ENV === 'production') {
+  const defaultSecrets = [
+    'dormio_dev_jwt_secret_must_be_at_least_32_chars_long',
+    'dormio_dev_jwt_access_secret_must_be_at_least_32_chars_long',
+    'dormio_dev_jwt_refresh_secret_must_be_at_least_32_chars_long',
+    'change-me-access',
+    'change-me-refresh',
+  ];
+  if (
+    defaultSecrets.includes(parsed.data.JWT_ACCESS_SECRET) ||
+    defaultSecrets.includes(parsed.data.JWT_REFRESH_SECRET) ||
+    parsed.data.JWT_ACCESS_SECRET.length < 32 ||
+    parsed.data.JWT_REFRESH_SECRET.length < 32
+  ) {
+    console.error('FATAL: Production JWT secrets must be custom >=32 char random strings.');
+    process.exit(1);
+  }
 }
 
 export const env = parsed.data;

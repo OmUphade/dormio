@@ -1,9 +1,9 @@
 :root {
-  /* Brand Core */
-  --color-primary: #ea580c;
+  /* Brand Core (WCAG AA >= 4.5:1 verified Terracotta shades with #ffffff) */
+  --color-primary: #c2410c;
   --color-on-primary: #ffffff;
   --color-primary-foreground: #ffffff;
-  --color-secondary: #f97316;
+  --color-secondary: #9a3412;
   --color-on-secondary: #ffffff;
   --color-secondary-foreground: #ffffff;
   --color-accent: #2563eb;
@@ -32,7 +32,7 @@
   --color-on-destructive: #ffffff;
 
   /* Module Specific Hues */
-  --color-hostel: #ea580c;
+  --color-hostel: #c2410c;
   --color-mess: #059669;
   --color-payment: #0d9488;
   --color-security: #0369a1;

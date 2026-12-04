@@ -1001,3 +1001,33 @@ export const PushSubscribeSchema = z.object({
   }),
   userAgent: z.string().max(300).optional(),
 });
+
+/**
+ * Phase 15: DPDP Act 2023 Compliance Schemas
+ */
+export const DpdpConsentPurposeSchema = z.enum([
+  'CORE_SERVICE',
+  'GUARDIAN_COMMUNICATIONS',
+  'AI_ASSISTANT',
+  'MARKETING_UPDATES',
+]);
+
+export const DpdpConsentUpdateSchema = z.object({
+  isMinor: z.boolean().default(false),
+  guardianName: z.string().min(2).max(120).optional(),
+  guardianPhone: z.string().min(8).max(20).optional(),
+  consents: z
+    .array(
+      z.object({
+        purpose: DpdpConsentPurposeSchema,
+        granted: z.boolean(),
+        policyVersion: z.string().max(32).default('2026-12-v1'),
+      })
+    )
+    .min(1),
+});
+
+export const DpdpDeletionRequestSchema = z.object({
+  reason: z.string().min(5).max(500),
+  confirmPhrase: z.literal('ERASE MY DATA'),
+});

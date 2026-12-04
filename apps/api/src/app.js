@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import pinoHttp from 'pino-http';
 
+import { env } from './config/env.js';
 import { logger } from './infra/logger.js';
 import { client } from './infra/db.js';
 import { requestId } from './middleware/request-id.js';
@@ -37,9 +38,12 @@ import { cctvRoutes } from './modules/cctv/routes.js';
 import { reviewsRoutes } from './modules/reviews/routes.js';
 import { analyticsRoutes } from './modules/analytics/routes.js';
 import { aiRoutes } from './modules/ai/routes.js';
+import { privacyRoutes } from './modules/privacy/routes.js';
 
 export function createApp() {
   const app = express();
+  // Trust 1 reverse-proxy hop (Caddy in production / X-Forwarded-For isolation)
+  app.set('trust proxy', 1);
 
   // Core security and parsing
   app.use(
@@ -58,7 +62,39 @@ export function createApp() {
     })
   );
 
-  app.use(cors({ origin: true, credentials: true }));
+  const allowedCorsOrigins = new Set(
+    [
+      process.env.APP_URL,
+      ...(env.NODE_ENV !== 'production'
+        ? [
+            'http://localhost:3000',
+            'http://127.0.0.1:3000',
+            'http://localhost:4000',
+            'http://127.0.0.1:4000',
+          ]
+        : []),
+    ]
+      .filter(Boolean)
+      .map((u) => {
+        try {
+          return new URL(u).origin;
+        } catch {
+          return u;
+        }
+      })
+  );
+
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin) return callback(null, true);
+        if (allowedCorsOrigins.has(origin)) return callback(null, true);
+        // Omit CORS headers for disallowed origins cleanly; csrfProtection handles 403 JSON on mutations
+        return callback(null, false);
+      },
+      credentials: true,
+    })
+  );
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: true, limit: '2mb' }));
   app.use(cookieParser());
@@ -103,8 +139,20 @@ export function createApp() {
     });
   });
 
-  // OpenAPI Documentation (/api/docs)
-  setupOpenApi(app);
+  // Readiness probe (verified DB connection required before serving traffic)
+  app.get('/ready', async (_req, res) => {
+    try {
+      await client`SELECT 1;`;
+      return res.status(200).json({ ready: true, timestamp: new Date().toISOString() });
+    } catch {
+      return res.status(503).json({ ready: false, timestamp: new Date().toISOString() });
+    }
+  });
+
+  // OpenAPI Documentation (/api/docs) - restricted outside development/staging unless explicitly enabled
+  if (env.NODE_ENV !== 'production' || process.env.ENABLE_API_DOCS === 'true') {
+    setupOpenApi(app);
+  }
 
   // API v1 router
   const v1Router = express.Router();
@@ -136,6 +184,7 @@ export function createApp() {
   v1Router.use('/reviews', reviewsRoutes);
   v1Router.use('/analytics', analyticsRoutes);
   v1Router.use('/ai', aiRoutes);
+  v1Router.use('/privacy', privacyRoutes);
 
   app.use('/api/v1', v1Router);
 

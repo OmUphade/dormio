@@ -50,4 +50,21 @@ describe('Security Hardening & Headers', () => {
     expect(res.status).toBe(400);
     expect(res.body.title).toBe('Validation Error');
   });
+
+  it('CSRF protection rejects domain prefix spoofing attempts (e.g. localhost:3000.evil.com)', async () => {
+    const res = await request(app)
+      .post('/api/v1/auth/signup')
+      .set('Origin', 'http://localhost:3000.evil.com')
+      .send({ email: 'spoof@evil.com' });
+
+    expect(res.status).toBe(403);
+    expect(res.body.detail).toContain('CSRF');
+  });
+
+  it('Readiness probe /ready returns expected 200 or 503 JSON without leaking secrets', async () => {
+    const res = await request(app).get('/ready');
+    expect([200, 503]).toContain(res.status);
+    expect(res.body).toHaveProperty('ready');
+    expect(JSON.stringify(res.body)).not.toContain('postgresql://');
+  });
 });

@@ -30,7 +30,7 @@ const TOKEN_VALIDITY_SECONDS = 60; // 60s rotation for dynamic QR
  * @param {number} graceMinutes - e.g. 15
  * @returns {{ isLate: boolean, minutesLate: number }}
  */
-function evaluateCurfew(
+export function evaluateCurfew(
   scanDate,
   curfewTime = '22:00',
   morningUnlockTime = '06:00',

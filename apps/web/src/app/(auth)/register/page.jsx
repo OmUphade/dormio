@@ -14,6 +14,8 @@ export default function RegisterPage() {
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [agreeTerms, setAgreeTerms] = useState(false);
+  const [guardianConsent, setGuardianConsent] = useState(true);
+  const [isMinor, setIsMinor] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -197,30 +199,67 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            <div className="flex items-start pt-1">
-              <input
-                id="agree-terms"
-                name="agree-terms"
-                type="checkbox"
-                required
-                checked={agreeTerms}
-                onChange={(e) => setAgreeTerms(e.target.checked)}
-                className="h-4 w-4 mt-0.5 text-primary focus:ring-primary border-slate-300 rounded"
-              />
-              <label
-                htmlFor="agree-terms"
-                className="ml-2 block text-xs text-slate-600 select-none leading-relaxed"
-              >
-                I agree to the{' '}
-                <a href="/terms" className="text-accent hover:underline">
-                  Terms of Service
-                </a>{' '}
-                and{' '}
-                <a href="/privacy" className="text-accent hover:underline">
-                  Privacy Policy
-                </a>
-                .
-              </label>
+            <div className="space-y-2 pt-1">
+              <div className="flex items-start">
+                <input
+                  id="agree-terms"
+                  name="agree-terms"
+                  type="checkbox"
+                  required
+                  checked={agreeTerms}
+                  onChange={(e) => setAgreeTerms(e.target.checked)}
+                  className="h-4 w-4 mt-0.5 text-primary focus:ring-primary border-border rounded"
+                />
+                <label
+                  htmlFor="agree-terms"
+                  className="ml-2 block text-xs text-muted-foreground select-none leading-relaxed"
+                >
+                  I explicitly consent under the DPDP Act 2023 and agree to the{' '}
+                  <a href="/terms" className="text-accent hover:underline">
+                    Terms of Service
+                  </a>{' '}
+                  and{' '}
+                  <a href="/privacy" className="text-accent hover:underline">
+                    Privacy Policy
+                  </a>
+                  .
+                </label>
+              </div>
+
+              <div className="flex items-start">
+                <input
+                  id="guardian-consent"
+                  name="guardian-consent"
+                  type="checkbox"
+                  checked={guardianConsent}
+                  onChange={(e) => setGuardianConsent(e.target.checked)}
+                  className="h-4 w-4 mt-0.5 text-primary focus:ring-primary border-border rounded"
+                />
+                <label
+                  htmlFor="guardian-consent"
+                  className="ml-2 block text-xs text-muted-foreground select-none leading-relaxed"
+                >
+                  Allow outpass, gate &amp; emergency alerts to my designated guardian (separate
+                  DPDP consent).
+                </label>
+              </div>
+
+              <div className="flex items-start">
+                <input
+                  id="is-minor"
+                  name="is-minor"
+                  type="checkbox"
+                  checked={isMinor}
+                  onChange={(e) => setIsMinor(e.target.checked)}
+                  className="h-4 w-4 mt-0.5 text-primary focus:ring-primary border-border rounded"
+                />
+                <label
+                  htmlFor="is-minor"
+                  className="ml-2 block text-xs text-muted-foreground select-none leading-relaxed"
+                >
+                  I am under 18 years old (guardian verification required before stay check-in).
+                </label>
+              </div>
             </div>
 
             <Button

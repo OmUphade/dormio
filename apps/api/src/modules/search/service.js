@@ -1,4 +1,4 @@
-import { eq, and, sql, desc, asc, ilike, or } from 'drizzle-orm';
+import { eq, and, sql, desc, asc, ilike, or, inArray } from 'drizzle-orm';
 import { db } from '../../infra/db.js';
 import { listings } from '../../db/schema/listings.js';
 import { properties } from '../../db/schema/properties.js';
@@ -15,11 +15,25 @@ import { organizations } from '../../db/schema/orgs.js';
 import { ListingStatus } from '@dormio/shared';
 import { logger } from '../../infra/logger.js';
 
+const SEARCH_CACHE_TTL_MS = 60 * 1000;
+const hotSearchCache = new Map();
+
 export class SearchService {
   /**
    * Search published public listings using PostGIS and multi-parameter filters
    */
   async search(filters = {}) {
+    const safeLimit = Math.min(Math.max(1, Number(filters.limit) || 20), 100);
+    const safeOffset = Math.max(0, Number(filters.offset) || 0);
+    const cacheKey = JSON.stringify({ ...filters, limit: safeLimit, offset: safeOffset });
+
+    if (process.env.NODE_ENV !== 'test') {
+      const cached = hotSearchCache.get(cacheKey);
+      if (cached && cached.expiresAt > Date.now()) {
+        return cached.payload;
+      }
+    }
+
     const {
       query = '',
       city,
@@ -31,9 +45,9 @@ export class SearchService {
       cctvMonitored,
       verifiedOnly,
       sort = 'relevance',
-      limit = 20,
-      offset = 0,
     } = filters;
+    const limit = safeLimit;
+    const offset = safeOffset;
 
     // Base conditions: MUST be APPROVED and NOT institution-only
     const conditions = [
@@ -118,14 +132,18 @@ export class SearchService {
       .limit(Number(limit))
       .offset(Number(offset));
 
-    // Fetch cover photos for results
+    // Fetch cover photos strictly scoped to returned listingIds (eliminates full-table media scan hotspot)
     const listingIds = rows.map((r) => r.id);
     let coverPhotos = [];
     if (listingIds.length > 0) {
       coverPhotos = await db
-        .select()
+        .select({
+          listingId: media.listingId,
+          webpUrl: media.webpUrl,
+          url: media.url,
+        })
         .from(media)
-        .where(and(eq(media.isCover, true)));
+        .where(and(eq(media.isCover, true), inArray(media.listingId, listingIds)));
     }
     const coverMap = new Map();
     for (const c of coverPhotos) {
@@ -152,12 +170,21 @@ export class SearchService {
       location: r.location,
     }));
 
-    return {
+    const payload = {
       listings: publicListings,
       totalCount: publicListings.length,
       limit: Number(limit),
       offset: Number(offset),
     };
+
+    if (process.env.NODE_ENV !== 'test') {
+      if (hotSearchCache.size > 200) {
+        hotSearchCache.clear();
+      }
+      hotSearchCache.set(cacheKey, { expiresAt: Date.now() + SEARCH_CACHE_TTL_MS, payload });
+    }
+
+    return payload;
   }
 
   /**

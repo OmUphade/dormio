@@ -2,6 +2,7 @@ import { eq, and } from 'drizzle-orm';
 import { db, client } from '../infra/db.js';
 import { propertyMembers, orgMembers } from '../db/schema/index.js';
 import { defineAbilityFor } from '../modules/auth/policies.js';
+import { env } from '../config/env.js';
 
 /**
  * 4. Scope Middleware
@@ -18,8 +19,9 @@ export async function scope(req, res, next) {
     req.query?.organizationId ||
     null;
 
-  let propertyRole = req.headers['x-property-role'] || null;
-  let orgRole = req.headers['x-org-role'] || null;
+  // NEVER trust client-supplied role headers outside automated unit test mode
+  let propertyRole = env.NODE_ENV === 'test' ? req.headers['x-property-role'] || null : null;
+  let orgRole = env.NODE_ENV === 'test' ? req.headers['x-org-role'] || null : null;
 
   // If user is authenticated and tenancy scope is requested, resolve roles from DB
   if (req.user?.id) {

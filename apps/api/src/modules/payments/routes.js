@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { paymentController } from './controller.js';
 import { requireAuth } from '../../middleware/auth.js';
+import { scope } from '../../middleware/scope.js';
+import { policies } from '../../middleware/policies.js';
 import { validate } from '../../middleware/validate.js';
 import {
   CreateFeeStructureSchema,
@@ -77,22 +79,38 @@ router.post('/submit-utr', requireAuth, validate(SubmitPaymentUtrSchema), (req, 
   paymentController.submitPaymentUtr(req, res, next)
 );
 
-router.get('/verification-queue/:propertyId', requireAuth, (req, res, next) =>
-  paymentController.getVerificationQueue(req, res, next)
+router.get(
+  '/verification-queue/:propertyId',
+  requireAuth,
+  scope,
+  policies('update', 'Payment'),
+  (req, res, next) => paymentController.getVerificationQueue(req, res, next)
 );
 
-router.post('/:id/verify', requireAuth, validate(VerifyPaymentSchema), (req, res, next) =>
-  paymentController.verifyPayment(req, res, next)
+router.post(
+  '/:id/verify',
+  requireAuth,
+  scope,
+  policies('update', 'Payment'),
+  validate(VerifyPaymentSchema),
+  (req, res, next) => paymentController.verifyPayment(req, res, next)
 );
 
-router.post('/:id/reject', requireAuth, validate(RejectPaymentSchema), (req, res, next) =>
-  paymentController.rejectPayment(req, res, next)
+router.post(
+  '/:id/reject',
+  requireAuth,
+  scope,
+  policies('update', 'Payment'),
+  validate(RejectPaymentSchema),
+  (req, res, next) => paymentController.rejectPayment(req, res, next)
 );
 
 // --- 8.4 Offline Payments ---
 router.post(
   '/record-offline',
   requireAuth,
+  scope,
+  policies('update', 'Payment'),
   validate(RecordOfflinePaymentSchema),
   (req, res, next) => paymentController.recordOfflinePayment(req, res, next)
 );

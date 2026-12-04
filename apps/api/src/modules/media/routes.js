@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { mediaController } from './controller.js';
-import { auth } from '../../middleware/auth.js';
+import { requireAuth } from '../../middleware/auth.js';
 import { scope } from '../../middleware/scope.js';
 import { policies } from '../../middleware/policies.js';
 
@@ -10,7 +10,7 @@ router.get('/:listingId', (req, res, next) => mediaController.listMedia(req, res
 
 router.post(
   '/:propertyId/:listingId/upload-url',
-  auth,
+  requireAuth,
   scope,
   policies('update', 'Listing'),
   (req, res, next) => mediaController.getPresignedUpload(req, res, next)
@@ -18,7 +18,7 @@ router.post(
 
 router.post(
   '/:propertyId/:listingId/reorder',
-  auth,
+  requireAuth,
   scope,
   policies('update', 'Listing'),
   (req, res, next) => mediaController.reorderMedia(req, res, next)
@@ -26,7 +26,7 @@ router.post(
 
 router.delete(
   '/:propertyId/:listingId/:mediaId',
-  auth,
+  requireAuth,
   scope,
   policies('update', 'Listing'),
   (req, res, next) => mediaController.deleteMedia(req, res, next)
