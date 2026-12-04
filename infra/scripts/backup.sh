@@ -15,8 +15,12 @@ sha256sum "${OUT_FILE}" > "${OUT_FILE}.sha256"
 echo "[backup] Checksum recorded: $(cat "${OUT_FILE}.sha256")"
 
 if [ -n "${BACKUP_S3_URI:-}" ] && command -v aws >/dev/null 2>&1; then
-  aws s3 cp "${OUT_FILE}" "${BACKUP_S3_URI}/"
-  aws s3 cp "${OUT_FILE}.sha256" "${BACKUP_S3_URI}/"
+  ENDPOINT_ARG=""
+  if [ -n "${BACKUP_S3_ENDPOINT:-}" ]; then
+    ENDPOINT_ARG="--endpoint-url ${BACKUP_S3_ENDPOINT}"
+  fi
+  aws ${ENDPOINT_ARG} s3 cp "${OUT_FILE}" "${BACKUP_S3_URI}/"
+  aws ${ENDPOINT_ARG} s3 cp "${OUT_FILE}.sha256" "${BACKUP_S3_URI}/"
   echo "[backup] Uploaded to off-site object storage: ${BACKUP_S3_URI}"
 fi
 
